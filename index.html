@@ -1903,8 +1903,6 @@ body.mode-kid .brand-sub{color:#A08B74}
 #studyHwBoard .hwb-head b{font-size:14.5px;font-weight:900;color:#1E293B}
 #studyHwBoard #hwBoardCount{background:#DCFCE7;color:#15803D;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
 #studyHwBoard .hwb-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
-#studyHwBoard .stamp-slot .stamp-disc{width:40px;height:40px;border-radius:999px;border:2px dashed #CBD5E1;background:rgba(255,255,255,.7);margin:0 auto 3px;display:flex;align-items:center;justify-content:center}
-#studyHwBoard .stamp-slot.on .stamp-disc{border:2.5px solid #A855F7;background:linear-gradient(135deg,#F3E8FF 0%,#DDD6FE 100%);box-shadow:0 2px 6px rgba(168,85,247,.2)}
 .study-group-head{display:flex;align-items:center;gap:7px;margin:12px 0 0;padding:0 2px;list-style:none}
 #basicList .study-group-head:first-child{margin-top:0}
 .study-group-head .sg-ico{font-size:14px;line-height:1;flex:0 0 auto}
@@ -2482,6 +2480,13 @@ body.mode-kid .tuition-btn{display:none !important}
 .tu-cmp-name input{width:100%;min-width:0;font-size:11px;font-weight:800;padding:4px 5px;border-radius:7px;border:1px solid var(--line);background:#fff}
 .tu-cmp-cell{padding:6px 6px;border-left:1px dashed var(--line);display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
 .tu-cmp-cell.empty{background:rgba(248,250,252,.55)}
+button.tu-cmp-cell.empty.tap-add{appearance:none;border:0;border-left:1px dashed var(--line);width:100%;height:100%;min-height:46px;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;color:#94A3B8;transition:background .15s,color .15s}
+button.tu-cmp-cell.empty.tap-add:active,button.tu-cmp-cell.empty.tap-add:hover{background:#F1F5F9;color:#2E6E97}
+.tu-cmp-top-bar{display:flex;justify-content:flex-end;margin:8px 0 6px}
+.tu-cmp-top-bar .tu-add{padding:7px 14px;border-radius:11px;font-size:12px;font-weight:900;border:1.5px solid #C8DFEE;background:#EFF8FF;color:#245C7E;cursor:pointer}
+.tu-add-kids{display:flex;gap:12px;margin-top:4px}
+.tu-add-kid{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:#F8FAFC;font-size:13px;font-weight:900;color:var(--ink);cursor:pointer}
+.tu-add-kid input{width:16px;height:16px;accent-color:#2E6E97;margin:0}
 .tu-cmp-top{display:flex;align-items:center;gap:3px;min-width:0}
 .tu-cmp-top input.tu-amount{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;padding:3px 5px;min-height:26px;border-radius:7px;text-align:right}
 .tu-cmp-bot{display:flex;align-items:center;gap:3px;min-width:0}
@@ -2758,6 +2763,7 @@ body.mode-viewer .rl-form{display:none !important}
 .rgf-bonus{border-radius:0 999px 999px 0;background:linear-gradient(90deg,#7FD9FF 0%,#3CAAFF 45%,#1B6BE0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.62)}
 .rgf-shine{position:absolute;inset:0;pointer-events:none;z-index:2;
   background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.05) 46%,rgba(80,30,0,.1))}
+.rgf-div{position:absolute;top:0;bottom:0;left:66.67%;width:3px;transform:translateX(-50%);background:#1D4ED8;z-index:4;box-shadow:0 0 4px rgba(29,78,216,.55);pointer-events:none}
 .rgf-spark{position:absolute;z-index:3;font-size:7px;line-height:1;color:#fff;text-shadow:0 0 4px rgba(255,255,255,.95);pointer-events:none}
 /* 목표 지점 — 금빛 마커 + 별 + 아래 화살표 */
 .rgf-mark{position:absolute;bottom:100%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:1px;pointer-events:none}
@@ -3026,7 +3032,7 @@ body.mode-viewer .rl-form{display:none !important}
 .swl-head span{font-weight:800;font-size:9.5px;color:#7C6BA8;background:#fff;border:1px solid rgba(160,140,220,.28);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .swl-block.swl-fun .swl-head,.swl-block:nth-child(2) .swl-head{color:#2F6B5B}
 .swl-block.swl-fun .swl-head span,.swl-block:nth-child(2) .swl-head span{color:#3D7F6B;border-color:rgba(120,190,180,.35)}
-.swl-list{display:flex;flex-direction:column;gap:4px;max-height:162px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
+.swl-list{display:flex;flex-direction:column;gap:4px;max-height:142px;overflow-y:auto;overflow-x:hidden;padding-right:3px;-webkit-overflow-scrolling:touch}
 .swl-list::-webkit-scrollbar{width:4px}
 .swl-list::-webkit-scrollbar-thumb{background:#E2D8F6;border-radius:99px}
 .swl-pill{display:flex;align-items:center;gap:5px;width:100%;padding:4px 9px;border-radius:999px;background:#fff;
@@ -4273,8 +4279,8 @@ body.mode-kid .fmr-edit{display:none !important}
 .hh-name{font-size:15px;font-weight:900;letter-spacing:-.02em;color:#26333F}
 .hh-date{font-size:10px;font-weight:800;color:#7A8DA4}
 .hh-chev{font-size:15px;font-weight:900;color:#93A7BF;margin-left:1px;line-height:1}
-.hh-greet-wrap{margin-top:9px;min-height:38px;display:flex;align-items:center}
-.hh-greet{margin:0;font-size:clamp(12.5px,3.4vw,13.8px);font-weight:900;letter-spacing:-.03em;line-height:1.4;color:#22303D;max-width:none;word-break:keep-all}
+.hh-greet-wrap{margin-top:9px;min-height:40px;padding-left:11px;display:flex;align-items:center}
+.hh-greet{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.38;color:#22303D;max-width:none;word-break:keep-all}
 .hh-ro{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:900;color:#4E7387;
   background:rgba(255,255,255,.82);border:1px solid rgba(120,160,220,.22);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .hh-ro.preview{display:none}
@@ -5393,11 +5399,18 @@ body.mode-kid .home-more{display:none}
     </div>
     <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17289) -->
     <div class="sched-kidbar-slot" id="studyKidBarSlot"></div>
-    <div class="study-pagedots" id="studyPageDots" aria-hidden="true"><i class="on" data-dot="1"></i><i data-dot="2"></i><i data-dot="3"></i></div>
     <div class="rwd-pager" id="studyPager">
     <div class="rwd-page on" data-study-page="1">
     <div class="study-grid">
       <section class="card missions" id="missionsCard">
+        <!-- ⭐ 이번 주 공부 스탬프 (최상단 배치 · #17965) -->
+        <div class="hw-board" id="studyHwBoard" style="margin-top:0;margin-bottom:12px">
+          <div class="hwb-head"><b>⭐ 이번 주 공부 스탬프</b><span id="hwBoardCount">0/5회</span></div>
+          <div class="hwb-days" id="hwBoardDays"></div>
+          <div id="hwBoardMonth"></div>
+          <p class="hwb-note">월 15회 +1,000원 · 20회 +2,000원 보너스 🎉</p>
+        </div>
+
         <div class="card-head">
           <div>
             <h2>🎯 오늘의 학습 확인</h2>
@@ -5414,14 +5427,6 @@ body.mode-kid .home-more{display:none}
 
         <div class="study-weekend-note" id="studyWeekendNote" hidden></div>
         <div id="basicList"></div>
-
-        <!-- ⭐ 이번 주 공부 스탬프 (시안 순서: 하단 노란 박스) -->
-        <div class="hw-board" id="studyHwBoard">
-          <div class="hwb-head"><b>⭐ 이번 주 공부 스탬프</b><span id="hwBoardCount">0/5회</span></div>
-          <div class="hwb-days" id="hwBoardDays"></div>
-          <div id="hwBoardMonth"></div>
-          <p class="hwb-note">월 15회 +1,000원 · 20회 +2,000원 보너스 🎉</p>
-        </div>
       </section>
 
     </div>
@@ -12248,11 +12253,11 @@ function monthGoalGaugeHtml(kidKey, me, mmax, idSuffix){
   var parts = '이번 달 월 최대 ' + fmt(max) + ' · 주 ' + fmt(WEEK_MAX) + '×' + mmax.weeks + '주(월요일 기준)';
   var extra = '💯 100점·🎁 보너스는 파란 칸으로 이어져요';
   var extra2 = '매달 일수·주 수·방학에 따라 달라져요';
-  /* 70,000원을 넘으면 끝에서 멈춤 */
-  var basePct = Math.max(0, Math.min(100, base / GAUGE_SCALE * 100));
-  if(base > 0) basePct = Math.max(basePct, 2.5);          /* 조금 벌어도 색이 보이게 */
-  var bonusPct = Math.max(0, Math.min(100 - basePct, bonus / GAUGE_SCALE * 100));
-  var markPct = Math.max(2, Math.min(98, max / GAUGE_SCALE * 100));
+  /* 이번 달 용돈 목표(max) = 게이지의 2/3(66.67%) 지점 · 오른쪽 끝은 MAX (#17965) */
+  var markPct = 66.67;
+  var basePct = max > 0 ? Math.max(0, Math.min(markPct, base / max * markPct)) : 0;
+  if(base > 0) basePct = Math.max(basePct, 2.5);
+  var bonusPct = max > 0 ? Math.max(0, Math.min(100 - basePct, bonus / (max * 0.5) * (100 - markPct))) : 0;
   var blueMid = basePct + bonusPct / 2;
   var btagLeft = Math.max(20, Math.min(80, blueMid));
   var btag = (bonusPct >= 3 && Math.abs(btagLeft - markPct) > 21)
@@ -12266,15 +12271,16 @@ function monthGoalGaugeHtml(kidKey, me, mmax, idSuffix){
         '<div class="rgf-row">' +
           '<span class="rgf-pill zero">0원</span>' +
           '<div class="rgf-wire">' +
-            '<span class="rgf-mark" style="left:' + markPct.toFixed(1) + '%"><b>이번 달 용돈 <span class="rgf-amt">' + fmt(max) + '</span></b><i></i></span>' +
+            '<span class="rgf-mark" style="left:' + markPct.toFixed(2) + '%"><b>이번 달 용돈 <span class="rgf-amt">' + fmt(max) + '</span></b><i></i></span>' +
             btag +
             '<div class="rwd-goal-bar">' +
               '<i class="rgf-base" style="width:' + basePct.toFixed(1) + '%"></i>' +
               '<i class="rgf-bonus" style="left:' + basePct.toFixed(1) + '%;width:' + bonusPct.toFixed(1) + '%"></i>' +
+              '<span class="rgf-div" aria-hidden="true"></span>' +
               '<span class="rgf-shine"></span>' + sparks +
             '</div>' +
           '</div>' +
-          '<span class="rgf-pill max">' + fmt(GAUGE_SCALE) + '</span>' +
+          '<span class="rgf-pill max">MAX</span>' +
         '</div>' +
         '<img class="rgf-chest" src="' + RGD_BONUS_CHEST + '" alt="" aria-hidden="true">' +
       '</div>' +
@@ -15749,6 +15755,9 @@ function weekEarnRows(kidKey, wk){
     if(basicDone(kidKey, dk)){
       rows.push({ date:dk, icon:'📚', text:'매일 공부 완료', amount:REWARD_DAILY, cat:'study' });
     }
+    if(morningMoneyOn(kidKey, dk)){
+      rows.push({ date:dk, icon:'☀️', text:'아침 미션 (오전 12시 전)', amount:MORNING_MONEY, cat:'study' });
+    }
     familyMissionsOn(kidKey, dk).forEach(function(id){
       var info = familyMissionInfo(kidKey, dk, id);
       if(!info) return;
@@ -15791,11 +15800,12 @@ function mnyPageHtml(kidKey, st, earn, page){
   });
   var head, rows;
   if(page === 1){
-    head = '<div class="rws-ph"><b>📚 공부 보상</b><span>' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번</span></div>';
+    head = '<div class="rws-ph"><b>📚 공부 · ☀️ 아침 보상</b><span>' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번</span></div>';
     rows = '<div class="mny-rows">' +
-      '<div class="mny-row"><span>매일 공부</span><span class="amt">' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번 · ' + fmt(st.daily) + ' / ' + fmt(REWARD_DAILY * STUDY_WEEK_GOALS) + '</span></div>' +
+      '<div class="mny-row"><span>📚 매일 공부</span><span class="amt">' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번 · ' + fmt(st.daily) + ' / ' + fmt(REWARD_DAILY * STUDY_WEEK_GOALS) + '</span></div>' +
+      '<div class="mny-row"><span>☀️ 아침 미션 (오전 100원)</span><span class="amt">' + fmt(st.morningWon || 0) + ' / ' + fmt(WEEK_MAX_MORNING) + '</span></div>' +
     '</div>' +
-    '<p class="rws-note" style="text-align:left;margin:2px 0 0">매일 공부 = ' + fmt(REWARD_DAILY) + ' (월~목은 각 1번 · 금~일은 합쳐서 1번)</p>';
+    '<p class="rws-note" style="text-align:left;margin:2px 0 0">매일 공부 = ' + fmt(REWARD_DAILY) + ' (월~목 각 1번 · 금~일 합쳐서 1번) · 아침 미션 = 오전 12시 전 +' + fmt(MORNING_MONEY) + '</p>';
   }else if(page === 2){
     head = '<div class="rws-ph"><b>' + (st.vacWeek ? '🏖️ 방학 미션' : '🏠 가족 미션·미니알바') + '</b><span>' + st.familyCount + '건</span></div>';
     rows = st.vacWeek
@@ -16687,7 +16697,7 @@ function syncPagerDuringScroll(){}
   document.addEventListener('touchstart', function(ev){
     if(!ev.touches || ev.touches.length !== 1) { activePager = null; return; }
     var tg = ev.target;
-    if(tg && tg.closest && tg.closest('input,select,textarea')){ activePager = null; return; }
+    if(tg && tg.closest && tg.closest('input,select,textarea,.rws-card,.rws-view,.rws-track')){ activePager = null; return; }
     var pg = tg && tg.closest ? tg.closest('.rwd-pager') : null;
     if(!pg){ activePager = null; return; }
     activePager = pg;
@@ -16958,8 +16968,13 @@ function renderSchedulePages(force){
 function renderTuition(){
   renderTuitionModalBody();
 }
-function tuitionCmpCellHtml(kidKey, it, editable){
-  if(!it) return '<div class="tu-cmp-cell empty"></div>';
+function tuitionCmpCellHtml(kidKey, it, editable, rowName){
+  if(!it){
+    if(editable && rowName){
+      return '<button type="button" class="tu-cmp-cell empty tap-add" data-action="add-tuition-cell" data-tk="' + kidKey + '" data-name="' + esc(rowName) + '" aria-label="' + esc(kidDef(kidKey).name + ' ' + rowName) + ' 입력">＋ 입력</button>';
+    }
+    return '<div class="tu-cmp-cell empty"></div>';
+  }
   var statusCls = it.status === 'done' ? 'done' : 'due';
   var statusTxt = it.status === 'done' ? '완료' : '예정';
   if(!editable){
@@ -16978,6 +16993,9 @@ function tuitionCmpCellHtml(kidKey, it, editable){
       '<button type="button" class="tu-status ' + statusCls + '" data-action="toggle-tuition-status" data-tk="' + kidKey + '" data-ti="' + it.id + '">' + statusTxt + '</button>' +
     '</div>' +
   '</div>';
+}
+function tuitionNormName(s){
+  return String(s || '').replace(/\s+/g, '').trim().toLowerCase();
 }
 function renderTuitionModalBody(){
   var totalBox = $('#tuitionTotal');
@@ -16998,11 +17016,11 @@ function renderTuitionModalBody(){
   var rows = [];
   var usedJw = {};
   swList.forEach(function(sw){
-    var key = (sw.name || '').trim();
+    var key = tuitionNormName(sw.name);
     var matchJw = null;
-    if(key && key !== '새 학원'){
+    if(key && key !== '새학원'){
       for(var i = 0; i < jwList.length; i++){
-        if(!usedJw[i] && (jwList[i].name || '').trim() === key){
+        if(!usedJw[i] && tuitionNormName(jwList[i].name) === key){
           matchJw = jwList[i];
           usedJw[i] = true;
           break;
@@ -17014,7 +17032,11 @@ function renderTuitionModalBody(){
   jwList.forEach(function(jw, i){
     if(!usedJw[i]) rows.push({ name: jw.name || '', sw: null, jw: jw });
   });
-  var html = '<div class="tu-cmp-table">' +
+  var html = '';
+  if(editable){
+    html += '<div class="tu-cmp-top-bar"><button type="button" class="tu-add" data-action="open-tuition-add">＋ 학원비 입력</button></div>';
+  }
+  html += '<div class="tu-cmp-table">' +
     '<div class="tu-cmp-row tu-cmp-head"><div>학원 항목</div><div>' + kidAvHtml('seonwoo') + ' 선우</div><div>' + kidAvHtml('jiwoo') + ' 지우</div></div>';
   if(!rows.length){
     html += '<div class="tu-empty" style="padding:12px">등록된 학원비 항목이 없어요.</div>';
@@ -17026,23 +17048,66 @@ function renderTuitionModalBody(){
       }else{
         var tk = r.sw ? 'seonwoo' : 'jiwoo';
         var ti = r.sw ? r.sw.id : r.jw.id;
-        nameHtml = '<input type="text" maxlength="20" value="' + esc(r.name) + '" data-tuition="name" data-tk="' + tk + '" data-ti="' + ti + '" aria-label="학원 이름">';
+        var ti2 = (r.sw && r.jw) ? r.jw.id : '';
+        nameHtml = '<input type="text" maxlength="20" value="' + esc(r.name) + '" data-tuition="name" data-tk="' + tk + '" data-ti="' + ti + '"' + (ti2 ? ' data-ti2="' + ti2 + '"' : '') + ' aria-label="학원 이름">';
       }
       return '<div class="tu-cmp-row">' +
         '<div class="tu-cmp-name">' + nameHtml + '</div>' +
-        tuitionCmpCellHtml('seonwoo', r.sw, editable) +
-        tuitionCmpCellHtml('jiwoo', r.jw, editable) +
+        tuitionCmpCellHtml('seonwoo', r.sw, editable, r.name) +
+        tuitionCmpCellHtml('jiwoo', r.jw, editable, r.name) +
       '</div>';
     }).join('');
   }
   html += '</div>';
-  if(editable){
-    html += '<div class="tu-cmp-adds">' +
-      '<button type="button" class="tu-add" data-action="add-tuition" data-tk="seonwoo">＋ 선우 학원비 추가</button>' +
-      '<button type="button" class="tu-add" data-action="add-tuition" data-tk="jiwoo">＋ 지우 학원비 추가</button>' +
-    '</div>';
-  }
   box.innerHTML = html;
+}
+function openTuitionAddModal(){
+  if(!isParentMode()) return;
+  openModal(
+    '<div class="modal-head"><h3>💳 학원비 입력</h3><button type="button" class="m-close" data-action="close-modal" aria-label="닫기">✕</button></div>' +
+    '<form class="m-form" id="tuitionAddForm">' +
+      '<label><span>학원명</span><input id="tuAddName" type="text" maxlength="20" placeholder="예: 영어, 태권도, 미술" required></label>' +
+      '<label><span>학원비 (월 수강료)</span><input id="tuAddAmt" type="number" min="0" step="1000" placeholder="예: 200000" inputmode="numeric"></label>' +
+      '<label><span>결제일</span><input id="tuAddPay" type="text" maxlength="10" placeholder="예: 매월 10일 또는 10"></label>' +
+      '<div class="tu-add-kids">' +
+        '<label class="tu-add-kid"><input type="checkbox" id="tuAddSw" checked><span>' + kidAvHtml('seonwoo') + ' 선우</span></label>' +
+        '<label class="tu-add-kid"><input type="checkbox" id="tuAddJw"><span>' + kidAvHtml('jiwoo') + ' 지우</span></label>' +
+      '</div>' +
+      '<div class="m-actions">' +
+        '<button type="button" class="m-btn ghost" data-action="close-modal">취소</button>' +
+        '<button type="submit" class="m-btn primary">저장하기</button>' +
+      '</div>' +
+    '</form>'
+  );
+  setTimeout(function(){ var n = $('#tuAddName'); if(n) try{ n.focus(); }catch(e){} }, 50);
+  var f = $('#tuitionAddForm');
+  if(f) f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = String(($('#tuAddName') && $('#tuAddName').value) || '').trim().slice(0, 20);
+    if(!name){ toast('학원명을 입력해 주세요'); return; }
+    var amt = num($('#tuAddAmt') && $('#tuAddAmt').value, 0, 0, 10000000);
+    var pay = String(($('#tuAddPay') && $('#tuAddPay').value) || '').trim().slice(0, 10);
+    var addSw = !!($('#tuAddSw') && $('#tuAddSw').checked);
+    var addJw = !!($('#tuAddJw') && $('#tuAddJw').checked);
+    if(!addSw && !addJw){ toast('선우 또는 지우를 선택해 주세요'); return; }
+    if(addSw) tuitionList('seonwoo').push({ id: uid(), name: name, amount: amt, payDate: pay, status: 'due' });
+    if(addJw) tuitionList('jiwoo').push({ id: uid(), name: name, amount: amt, payDate: pay, status: 'due' });
+    saveState();
+    closeModal();
+    renderTuition();
+    toast('💳 학원비를 추가했어요!');
+  });
+}
+function addTuitionCell(kidKey, rowName){
+  if(!isParentMode()) return;
+  var name = String(rowName || '').trim().slice(0, 20) || '새 학원';
+  var list = tuitionList(kidKey);
+  var item = { id: uid(), name: name, amount: 0, payDate: '', status: 'due' };
+  list.push(item);
+  saveState();
+  renderTuition();
+  var inp = document.querySelector('[data-tuition="amount"][data-tk="' + kidKey + '"][data-ti="' + item.id + '"]');
+  if(inp){ try{ inp.focus(); inp.select(); }catch(e){} }
 }
 function openTuitionModal(){
   if(isKidMode()) return;
@@ -22452,6 +22517,8 @@ document.addEventListener('click', function(e){
     case 'toggle-ticket': toggleSpecialTicket(); break;
     case 'funpass-use': setFunpassUsedFor(target.getAttribute('data-kid') || state.current, target.getAttribute('data-used') === '1'); break;
     case 'tuition-status': toggleTuitionStatus(target.getAttribute('data-tk'), target.getAttribute('data-ti')); break;
+    case 'open-tuition-add': openTuitionAddModal(); break;
+    case 'add-tuition-cell': addTuitionCell(target.getAttribute('data-tk'), target.getAttribute('data-name')); break;
     case 'add-tuition': addTuition(target.getAttribute('data-tk')); break;
     case 'del-tuition': delTuition(target.getAttribute('data-tk'), target.getAttribute('data-ti')); break;
     case 'add-self': addSelfModal(target.getAttribute('data-cat') || 'family'); break;
@@ -23165,7 +23232,15 @@ document.addEventListener('change', function(e){
     var tlist = tuitionList(tk);
     var tit = tlist.filter(function(x){ return x.id === ti; })[0];
     if(tit && isParentMode()){
-      if(tf === 'name') tit.name = String(t.value || '').trim().slice(0, 20) || '새 학원';
+      if(tf === 'name'){
+        var newN = String(t.value || '').trim().slice(0, 20) || '새 학원';
+        tit.name = newN;
+        var ti2 = t.getAttribute('data-ti2');
+        if(ti2){
+          var jwIt = tuitionList('jiwoo').filter(function(x){ return x.id === ti2; })[0];
+          if(jwIt) jwIt.name = newN;
+        }
+      }
       else if(tf === 'amount') tit.amount = num(t.value, 0, 0, 10000000);
       else if(tf === 'payDate') tit.payDate = String(t.value || '').trim().slice(0, 10);
       saveState();
