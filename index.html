@@ -2747,8 +2747,8 @@ body.mode-viewer .rl-form{display:none !important}
 .rwd-goal-nums strong{font-size:19px;font-weight:900;letter-spacing:-.03em;color:#0F1E33;font-variant-numeric:tabular-nums}
 .rwd-goal-nums span{font-size:10.5px;font-weight:800;color:#8A9CB0}
 /* 🎮 용돈 피버 게이지 — 0원 ↔ 100,000원 · 금빛 테두리 · 레드(일반)+파랑(보너스) · 보너스 상자 (#17838) */
-.rwd-goal-gauge{position:relative;margin:34px 0 6px;padding:0}
-.rgf-chest{position:absolute;right:0;bottom:100%;height:48px;width:auto;margin-bottom:-4px;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 6px rgba(180,120,20,.22))}
+.rwd-goal-gauge{position:relative;margin:40px 0 6px;padding:0}
+.rgf-chest{position:absolute;right:0;bottom:calc(100% - 4px);height:42px;width:auto;margin-bottom:0;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 6px rgba(180,120,20,.22))}
 .rgf-row{display:flex;align-items:center;gap:5px}
 .rgf-pill{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:21px;padding:2px 8px;
   border-radius:999px;font-size:9px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -2769,6 +2769,7 @@ body.mode-viewer .rl-form{display:none !important}
 .rgf-shine{position:absolute;inset:0;pointer-events:none;z-index:2;
   background:linear-gradient(90deg,transparent 66.67%,rgba(192,132,252,.22) 66.67%,rgba(147,51,234,.28) 100%),linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.05) 46%,rgba(80,30,0,.1))}
 .rgf-div{position:absolute;top:0;bottom:0;left:66.67%;width:3px;transform:translateX(-50%);background:#7C3AED;z-index:4;box-shadow:0 0 4px rgba(124,58,237,.55);pointer-events:none}
+.rgf-div-lbl{position:absolute;top:calc(100% + 3px);left:66.67%;transform:translateX(-50%);font-size:9px;font-weight:900;color:#6D28D9;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
 .rgf-spark{position:absolute;z-index:3;font-size:9px;line-height:1;color:#fff;text-shadow:0 0 4px rgba(255,255,255,.95);pointer-events:none}
 /* 목표 지점 — 금빛 마커 + 별 + 아래 화살표 */
 .rgf-mark{position:absolute;bottom:100%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:1px;pointer-events:none}
@@ -2784,7 +2785,7 @@ body.mode-viewer .rl-form{display:none !important}
   padding:1px 6px;border-radius:999px;font-size:7.4px;font-weight:900;color:#fff;white-space:nowrap;
   background:linear-gradient(160deg,#6EC0FF,#1F6FE0);border:1px solid rgba(255,255,255,.85);
   box-shadow:0 2px 7px -3px rgba(31,111,224,.85)}
-.rwd-goal-foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;margin-top:6px}
+.rwd-goal-foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;margin-top:16px}
 .rwd-goal-foot small{font-size:11.5px;font-weight:900;color:#3E3368}
 .rwd-goal-foot small b{color:#7C3AED;font-weight:900}
 .rwd-goal-foot em{font-style:normal;font-size:8px;font-weight:700;color:#8B84A8;line-height:1.25}
@@ -3200,8 +3201,10 @@ body.mode-viewer .rl-form{display:none !important}
   text-align:center;line-height:1.15;box-shadow:0 3px 8px -5px rgba(236,72,153,.5)}
 .rgd-fp-bub small{display:block;font-size:8px;font-weight:800;color:#9D4EDD}
 .rgd-fp-bub b{font-size:12px;font-weight:900;color:#DB2777}
-.rgd-fp-gauge{position:relative;margin:26px 0 6px}
-.rgd-fp-gift{position:absolute;right:0;bottom:100%;height:40px;width:auto;margin-bottom:-4px;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 6px rgba(124,58,237,.28))}
+.rgd-fp-gauge{position:relative;margin:42px 0 6px}
+.rgd-fp-gift{position:absolute;right:0;bottom:calc(100% - 4px);height:36px;width:auto;margin-bottom:0;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 6px rgba(124,58,237,.28))}
+.rgd-fp-shine{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.04) 48%,rgba(80,30,0,.08))}
 .rgd-fp-bar{position:relative;height:22px;border-radius:999px;overflow:hidden;
   background:linear-gradient(180deg,#FFF8E8,#FFEBC4);
   background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.42) 0 5px,rgba(255,255,255,0) 5px 11px);
@@ -12301,13 +12304,14 @@ function monthGoalGaugeHtml(kidKey, me, mmax, idSuffix){
   var sparks = [[14, 3], [34, 12], [55, 4], [74, 13], [88, 5]].map(function(s){
     return '<span class="rgf-spark" style="left:' + s[0] + '%;top:' + s[1] + 'px">✦</span>';
   }).join('');
+  var markLeft = Math.max(16, Math.min(82, basePct + bonusPct));
   return '<div class="rwd-goal' + (done ? ' done' : '') + '" id="rwdGoal' + (idSuffix ? '-' + idSuffix : '') + '" role="group" aria-label="이번 달 용돈 목표 게이지">' +
       '<div class="rwd-goal-h"><span>🏆 이번 달 용돈 목표</span><b>' + (over ? '🎉 목표 달성!' : pct.toFixed(0) + '% 달성') + '</b></div>' +
       '<div class="rwd-goal-gauge">' +
         '<div class="rgf-row">' +
           '<span class="rgf-pill zero">0원</span>' +
           '<div class="rgf-wire">' +
-            '<span class="rgf-mark" style="left:' + markPct.toFixed(2) + '%"><b>' + (over ? '⭐ 이번 달 용돈 <span class="rgf-amt">' + fmt(rawTotal) + '!</span>' : '이번 달 용돈 <span class="rgf-amt">' + fmt(max) + '</span>') + '</b><i></i></span>' +
+            '<span class="rgf-mark" style="left:' + markLeft.toFixed(2) + '%"><b>이번 달 용돈 <span class="rgf-amt">' + fmt(rawTotal) + '!</span></b><i></i></span>' +
             btag +
             '<div class="rwd-goal-bar">' +
               '<i class="rgf-base" style="width:' + basePct.toFixed(1) + '%"></i>' +
@@ -12315,8 +12319,9 @@ function monthGoalGaugeHtml(kidKey, me, mmax, idSuffix){
               '<span class="rgf-div" aria-hidden="true"></span>' +
               '<span class="rgf-shine"></span>' + sparks +
             '</div>' +
+            '<span class="rgf-div-lbl">' + fmt(max) + '</span>' +
           '</div>' +
-          '<span class="rgf-pill max"><b>MAX</b><small>' + fmt(max) + '</small></span>' +
+          '<span class="rgf-pill max"><b>MAX</b></span>' +
         '</div>' +
         '<img class="rgf-chest" src="' + RGD_BONUS_CHEST + '" alt="" aria-hidden="true">' +
       '</div>' +
@@ -14727,7 +14732,7 @@ function rewardGuideStampsPageHtml(kidKey){
           '<span class="rgf-pill zero">0개</span>' +
           '<div class="rgf-wire">' +
             '<span class="rgf-mark" style="left:' + markLeft + '%"><b>지금까지 <span class="rgf-amt">' + numFmt(cyc.pos) + '개!</span></b><i></i></span>' +
-            '<div class="rgd-fp-bar"><i class="rgd-fp-fill" style="width:' + pct + '%"></i><span class="rgf-shine"></span>' + fpSparks + '</div>' +
+            '<div class="rgd-fp-bar"><i class="rgd-fp-fill" style="width:' + pct + '%"></i><span class="rgd-fp-shine"></span>' + fpSparks + '</div>' +
           '</div>' +
           '<span class="rgf-pill max"><b>FUN PASS</b><small>1,000개</small></span>' +
         '</div>' +
