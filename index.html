@@ -773,6 +773,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
   display:flex;align-items:center;justify-content:center;transition:opacity .15s}
 .ac-wk-btn:disabled{opacity:.3;cursor:default}
 .ac-wk-btn:not(:disabled):active{transform:scale(.95)}
+body[data-face="seonwoo"] .ac-wk-btn,body[data-face="jiwoo"] .ac-wk-btn,body[data-face="dad"] .ac-wk-btn{display:none !important}
 .ac-daybar{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0}
 .ac-day{position:relative;height:44px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--row-bg);
   color:var(--soft-ink);font:inherit;font-size:12px;font-weight:900;cursor:pointer;padding:2px 0;letter-spacing:-.02em;
@@ -16402,8 +16403,10 @@ function acWeekDateOf(day, base, weekOffset){
 function renderAcademyDayBar(todayDow, viewDow){
   var bar = $('#acDayBar');
   if(!bar) return;
+  var thisWeekOnly = !isParentMode();
+  if(thisWeekOnly && AC_WEEK_OFFSET !== 0) AC_WEEK_OFFSET = 0;
   var now = new Date();
-  var wk = AC_WEEK_OFFSET;
+  var wk = thisWeekOnly ? 0 : AC_WEEK_OFFSET;
   bar.innerHTML = DAY_ORDER.map(function(d){
     var dt = acWeekDateOf(d, now, wk);
     var on = (d === viewDow);
@@ -16415,8 +16418,14 @@ function renderAcademyDayBar(todayDow, viewDow){
       (isToday ? '<i aria-hidden="true"></i>' : '') + '</button>';
   }).join('');
   var prevBtn = $('#acWkPrev'), nextBtn = $('#acWkNext');
-  if(prevBtn) prevBtn.disabled = (wk <= -1);
-  if(nextBtn) nextBtn.disabled = (wk >= 1);
+  if(prevBtn){
+    prevBtn.style.display = thisWeekOnly ? 'none' : '';
+    prevBtn.disabled = (wk <= -1);
+  }
+  if(nextBtn){
+    nextBtn.style.display = thisWeekOnly ? 'none' : '';
+    nextBtn.disabled = (wk >= 1);
+  }
 }
 function syncAcDayBarScroll(){}
 function renderAcademy(){
@@ -22769,6 +22778,7 @@ document.addEventListener('click', function(e){
     case 'del-academy': deleteAcademy(target.getAttribute('data-id')); break;
     case 'del-ac-via': deleteAcVia(target.getAttribute('data-id')); break;
     case 'ac-week':
+      if(!isParentMode()) break;
       AC_WEEK_OFFSET = Math.max(-1, Math.min(1, AC_WEEK_OFFSET + (Number(target.getAttribute('data-delta')) || 0)));
       renderAcademy();
       break;
