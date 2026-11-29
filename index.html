@@ -15756,7 +15756,7 @@ function weekEarnRows(kidKey, wk){
       rows.push({ date:dk, icon:'📚', text:'매일 공부 완료', amount:REWARD_DAILY, cat:'study' });
     }
     if(morningMoneyOn(kidKey, dk)){
-      rows.push({ date:dk, icon:'☀️', text:'아침 미션 (오전 12시 전)', amount:MORNING_MONEY, cat:'study' });
+      rows.push({ date:dk, icon:'☀️', text:'아침 미션 (오전 12시 전)', amount:MORNING_MONEY, cat:'bonus' });
     }
     familyMissionsOn(kidKey, dk).forEach(function(id){
       var info = familyMissionInfo(kidKey, dk, id);
@@ -15800,12 +15800,11 @@ function mnyPageHtml(kidKey, st, earn, page){
   });
   var head, rows;
   if(page === 1){
-    head = '<div class="rws-ph"><b>📚 공부 · ☀️ 아침 보상</b><span>' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번</span></div>';
+    head = '<div class="rws-ph"><b>📚 공부 보상</b><span>' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번</span></div>';
     rows = '<div class="mny-rows">' +
-      '<div class="mny-row"><span>📚 매일 공부</span><span class="amt">' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번 · ' + fmt(st.daily) + ' / ' + fmt(REWARD_DAILY * STUDY_WEEK_GOALS) + '</span></div>' +
-      '<div class="mny-row"><span>☀️ 아침 미션 (오전 100원)</span><span class="amt">' + fmt(st.morningWon || 0) + ' / ' + fmt(WEEK_MAX_MORNING) + '</span></div>' +
+      '<div class="mny-row"><span>매일 공부</span><span class="amt">' + st.doneDays + '/' + STUDY_WEEK_GOALS + '번 · ' + fmt(st.daily) + ' / ' + fmt(REWARD_DAILY * STUDY_WEEK_GOALS) + '</span></div>' +
     '</div>' +
-    '<p class="rws-note" style="text-align:left;margin:2px 0 0">매일 공부 = ' + fmt(REWARD_DAILY) + ' (월~목 각 1번 · 금~일 합쳐서 1번) · 아침 미션 = 오전 12시 전 +' + fmt(MORNING_MONEY) + '</p>';
+    '<p class="rws-note" style="text-align:left;margin:2px 0 0">매일 공부 = ' + fmt(REWARD_DAILY) + ' (월~목은 각 1번 · 금~일은 합쳐서 1번)</p>';
   }else if(page === 2){
     head = '<div class="rws-ph"><b>' + (st.vacWeek ? '🏖️ 방학 미션' : '🏠 가족 미션·미니알바') + '</b><span>' + st.familyCount + '건</span></div>';
     rows = st.vacWeek
@@ -15814,8 +15813,9 @@ function mnyPageHtml(kidKey, st, earn, page){
           '<div class="mny-row"><span>가족 미션 + 100원 미니알바</span><span class="amt">' + st.familyCount + '건 · ' + fmt(st.familyEarned) + ' / 최대 ' + fmt(FAMILY_WEEK_MAX) + '</span></div>' +
         '</div>';
   }else{
-    head = '<div class="rws-ph"><b>🎁 추가 보너스</b><span>' + fmt(st.mom + st.dad + st.hundred) + '</span></div>';
+    head = '<div class="rws-ph"><b>🎁 추가 보너스</b><span>' + fmt(st.mom + st.dad + st.hundred + (st.morning || 0)) + '</span></div>';
     rows = '<div class="mny-rows">' +
+      '<div class="mny-row"><span>☀️ 아침 미션 (오전 100원)</span><span class="amt">' + fmt(st.morning || 0) + '</span></div>' +
       '<div class="mny-row"><span>👩 엄마 보너스</span><span class="amt">' + fmt(st.mom) + '</span></div>' +
       '<div class="mny-row"><span>🧔 아빠 보너스</span><span class="amt">' + fmt(st.dad) + '</span></div>' +
       '<div class="mny-row"><span>💯 100점 현금</span><span class="amt">' + fmt(st.hundred) + '</span></div>' +
