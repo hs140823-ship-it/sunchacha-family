@@ -766,12 +766,15 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 }
 .ac-del:hover{background:#FFE3DA;color:#B8432A;border-color:#F0BFAF}
 .ac-del:active{transform:scale(.94)}
-/* 🗓 SCHEDULE 3주 요일 바 (#v36 · #18798) — 지난주·이번주·다음주 좌우 슬라이드, 기본은 이번주 오늘 */
-.ac-daybar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;scrollbar-width:none;margin:0 0 11px}
-.ac-daybar::-webkit-scrollbar{display:none}
-.ac-week-page{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;box-sizing:border-box}
-.ac-day{position:relative;height:44px;border-radius:13px;border:1.5px solid var(--line-strong);background:var(--row-bg);
+/* 🗓 SCHEDULE 3주 요일 바 (#v36 · #18798 · #18925) — < 월 화 수 목 금 토 일 > */
+.ac-daybar-wrap{display:flex;align-items:center;gap:4px;margin:0 0 11px}
+.ac-wk-btn{flex:0 0 24px;height:44px;border-radius:11px;border:1.5px solid var(--line-strong);background:var(--row-bg);
+  color:var(--soft-ink);font:inherit;font-size:13px;font-weight:900;cursor:pointer;padding:0;
+  display:flex;align-items:center;justify-content:center;transition:opacity .15s}
+.ac-wk-btn:disabled{opacity:.3;cursor:default}
+.ac-wk-btn:not(:disabled):active{transform:scale(.95)}
+.ac-daybar{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0}
+.ac-day{position:relative;height:44px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--row-bg);
   color:var(--soft-ink);font:inherit;font-size:12px;font-weight:900;cursor:pointer;padding:2px 0;letter-spacing:-.02em;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1}
 .ac-day small{font-size:8.5px;font-weight:800;opacity:.72;font-variant-numeric:tabular-nums}
@@ -5312,7 +5315,11 @@ body.mode-kid .home-more{display:none}
         </div>
       </details>
       <!-- 🗓 월~일 요일 바 — 기본은 오늘, 누르면 이번 주 그 요일 동선 (#v36) -->
-      <div class="ac-daybar" id="acDayBar" role="group" aria-label="동선 볼 요일 고르기"></div>
+      <div class="ac-daybar-wrap" id="acDayBarWrap">
+        <button type="button" class="ac-wk-btn" id="acWkPrev" data-action="ac-week" data-delta="-1" aria-label="지난주 보기">‹</button>
+        <div class="ac-daybar" id="acDayBar" role="group" aria-label="동선 볼 요일 고르기"></div>
+        <button type="button" class="ac-wk-btn" id="acWkNext" data-action="ac-week" data-delta="1" aria-label="다음주 보기">›</button>
+      </div>
       <div id="todayRoute"></div>
       <div id="todayAcademy"></div>
       <p class="ac-ro-hint">👀 학원 시간표와 동선은 보기만 해요 · 엄마 화면에서 고칠 수 있어요</p>
@@ -16396,46 +16403,22 @@ function renderAcademyDayBar(todayDow, viewDow){
   var bar = $('#acDayBar');
   if(!bar) return;
   var now = new Date();
-  bar.innerHTML = [-1, 0, 1].map(function(wk){
-    var btns = DAY_ORDER.map(function(d){
-      var dt = acWeekDateOf(d, now, wk);
-      var on = (wk === AC_WEEK_OFFSET && d === viewDow);
-      var isToday = (wk === 0 && d === todayDow);
-      return '<button type="button" class="ac-day' + (on ? ' on' : '') + (isToday ? ' today' : '') + '"' +
-        ' data-action="ac-day" data-week="' + wk + '" data-day="' + d + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
-        ' aria-label="' + (wk === -1 ? '지난주 ' : (wk === 1 ? '다음주 ' : '이번주 ')) + WEEK[d] + '요일 동선">' +
-        '<span>' + WEEK[d] + '</span><small>' + dt.getDate() + '</small>' +
-        (isToday ? '<i aria-hidden="true"></i>' : '') + '</button>';
-    }).join('');
-    return '<div class="ac-week-page" data-week="' + wk + '">' + btns + '</div>';
+  var wk = AC_WEEK_OFFSET;
+  bar.innerHTML = DAY_ORDER.map(function(d){
+    var dt = acWeekDateOf(d, now, wk);
+    var on = (d === viewDow);
+    var isToday = (wk === 0 && d === todayDow);
+    return '<button type="button" class="ac-day' + (on ? ' on' : '') + (isToday ? ' today' : '') + '"' +
+      ' data-action="ac-day" data-week="' + wk + '" data-day="' + d + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+      ' aria-label="' + (wk === -1 ? '지난주 ' : (wk === 1 ? '다음주 ' : '이번주 ')) + WEEK[d] + '요일 동선">' +
+      '<span>' + WEEK[d] + '</span><small>' + dt.getDate() + '</small>' +
+      (isToday ? '<i aria-hidden="true"></i>' : '') + '</button>';
   }).join('');
-  if(!bar.__acSwipeBound){
-    bar.__acSwipeBound = true;
-    var timer = null;
-    bar.addEventListener('scroll', function(){
-      if(bar.__programScroll) return;
-      clearTimeout(timer);
-      timer = setTimeout(function(){
-        var w = bar.clientWidth || 0;
-        if(!w) return;
-        var idx = Math.round(bar.scrollLeft / w);
-        var nextWk = Math.max(-1, Math.min(1, idx - 1));
-        if(nextWk !== AC_WEEK_OFFSET){
-          AC_WEEK_OFFSET = nextWk;
-          renderAcademy();
-        }
-      }, 140);
-    }, { passive: true });
-  }
-  requestAnimationFrame(syncAcDayBarScroll);
+  var prevBtn = $('#acWkPrev'), nextBtn = $('#acWkNext');
+  if(prevBtn) prevBtn.disabled = (wk <= -1);
+  if(nextBtn) nextBtn.disabled = (wk >= 1);
 }
-function syncAcDayBarScroll(){
-  var bar = $('#acDayBar');
-  if(!bar || !(bar.clientWidth > 0)) return;
-  bar.__programScroll = true;
-  bar.scrollLeft = (AC_WEEK_OFFSET + 1) * bar.clientWidth;
-  setTimeout(function(){ bar.__programScroll = false; }, 60);
-}
+function syncAcDayBarScroll(){}
 function renderAcademy(){
   var kidKey = state.current;
   var kd = kidDef(kidKey);  var now = new Date();
@@ -22785,6 +22768,10 @@ document.addEventListener('click', function(e){
     case 'save-academy': saveAcademyEdit(target.getAttribute('data-id')); break;
     case 'del-academy': deleteAcademy(target.getAttribute('data-id')); break;
     case 'del-ac-via': deleteAcVia(target.getAttribute('data-id')); break;
+    case 'ac-week':
+      AC_WEEK_OFFSET = Math.max(-1, Math.min(1, AC_WEEK_OFFSET + (Number(target.getAttribute('data-delta')) || 0)));
+      renderAcademy();
+      break;
     /* 🗓️ 요일 바 — 전주·이번주·다음주 그 요일 동선 보기 (#v36 · #18798) */
     case 'ac-day':
       if(target.hasAttribute('data-week')) AC_WEEK_OFFSET = Number(target.getAttribute('data-week')) || 0;
