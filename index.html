@@ -16377,13 +16377,13 @@ function acStopCardHtml(a, isNext){
   if(memo && titleFlat && acMemoNorm(memo).indexOf(titleFlat) === 0) memo = '';
   var time = (a.start || a.end) ? fmtRangePretty(a) : '';
   return '<li class="ac-item stop-card ' + (home ? 'home-stop' : 'place-stop') + (isNext ? ' next' : '') + '"' +
-    ' data-action="edit-academy" data-id="' + a.id + '" role="button" tabindex="0">' +
+    ' data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" role="button" tabindex="0">' +
     (time ? '<span class="ac-time">' + esc(time) + '</span>' : '') +
     '<span class="ac-main"><b><span class="ac-ico" aria-hidden="true">' + ico + '</span> ' + esc(title) + '</b>' +
       (memo ? '<small class="ac-place">' + (home ? '📍 ' : '') + esc(memo) + '</small>' : '') +
     '</span>' +
     (isNext ? '<span class="ac-badge">다음</span>' : '') +
-    (isParentMode() ? '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" aria-label="' + esc(title) + ' 삭제">✕</button>' : '') +
+    (isParentMode() ? '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" aria-label="' + esc(title) + ' 삭제">✕</button>' : '') +
   '</li>';
 }
 /* 🗓 SCHEDULE 요일 바 (#v36) — 화면에서만 쓰는 값, 새로 열면 오늘로 돌아온다 */
@@ -16446,6 +16446,7 @@ function renderAcademy(){
   var offKey = dayKey(viewDate);
   var off = isSchoolOffDay(offKey);
   renderAcademyDayBar(todayDow, dow);
+  updateAcFormHint();
 
   var routeEl = $('#todayRoute');
   if(routeEl){
@@ -16512,7 +16513,7 @@ function renderAcademy(){
       if(isNext) marked = true;
       /* 🏫 방과후 · 🅿️ 주차장 · 📍 장소 — 얇은 한 줄 박스 (#v31) */
       if(a.stop === 'school'){
-        html += '<li class="ac-thin stop school" data-action="edit-academy" data-id="' + a.id + '" role="button" tabindex="0">' +
+        html += '<li class="ac-thin stop school" data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" role="button" tabindex="0">' +
           '🏫 <span>' + esc(String(a.name) + ' 방과후') + '</span>' +
           (a.end ? '<small>' + esc(a.start + '~' + a.end) + '</small>' : '') + '</li>';
         return;   /* 방과후는 학교 줄로 이미 보인다 */
@@ -16525,7 +16526,7 @@ function renderAcademy(){
       }
       /* 🚌 학원 카드 안에는 학원 이름과 장소만 — 갈 때·올 때 이동수단 요약 줄은
          위아래 세로 동선 칩이 이미 보여주므로 넣지 않는다 (#13592) */
-      html += '<li class="ac-item' + (isNext ? ' next' : '') + (isHomeStop(a.name) ? ' home-stop' : '') + '" data-action="edit-academy" data-id="' + a.id + '" role="button" tabindex="0">' +
+      html += '<li class="ac-item' + (isNext ? ' next' : '') + (isHomeStop(a.name) ? ' home-stop' : '') + '" data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" role="button" tabindex="0">' +
         '<span class="ac-time">' + esc(fmtRangePretty(a)) + '</span>' +
         '<span class="ac-main"><b>' + entryEmoji(a) + ' ' + esc(a.name) + '</b>' +
           acMemoLines(a).map(function(m){
@@ -16534,7 +16535,7 @@ function renderAcademy(){
           (entryMemo(a) ? '<small class="ac-memo">📝 ' + esc(entryMemo(a)) + '</small>' : '') +
         '</span>' +
         (isNext ? '<span class="ac-badge">다음</span>' : '') +
-        '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-parent-only="1" aria-label="' + esc(a.name) + ' 삭제">✕</button>' +
+        '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" data-parent-only="1" aria-label="' + esc(a.name) + ' 삭제">✕</button>' +
       '</li>';
       /* 들렀다 가는 곳 (via) — 다음 학원으로 가기 전 한 줄 (#v31) */
       html += acViaHtml(a, aIdx === todayList.length - 1);
@@ -21603,6 +21604,24 @@ function findAcademy(id){
       });
     });
   });
+  if(!found){
+    var extraMonths = [state.month];
+    try{
+      extraMonths.push(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET)));
+    }catch(_e){}
+    KID_DEFS.forEach(function(kd){
+      extraMonths.forEach(function(mk){
+        if(found || !mk) return;
+        var md = monthData(kd.key, mk);
+        var hit = (md && md.entries || []).filter(function(e){ return e && e.id === id; })[0];
+        if(hit){
+          ensureMonth(kd.key, mk);
+          var realHit = (state.academies[kd.key][mk].entries || []).filter(function(e){ return e && e.id === id; })[0];
+          if(realHit) found = { kid: kd.key, month: mk, entry: realHit };
+        }
+      });
+    });
+  }
   return found;
 }
 function addAcademy(){
@@ -21649,7 +21668,7 @@ function addAcademy(){
   var stopPlace = (stop === 'parking' || stop === 'place') ? name.slice(0, 20) : '';
   if((stop === 'parking' || stop === 'place') && !pickup) pickup = stopPlace;
   var kidKey = state.current;
-  var mk = state.month;
+  var mk = acFormTargetMonth(day);
   var box = ensureMonth(kidKey, mk);
   box.entries.push({ id: uid(), day: day, start: start, end: end, name: name.slice(0, 24), memo: memo, place: place, move: move, backMove: backMove, pickup: pickup, pickupTime: pickupTime, goBusTime: goBusTime, backBusTime: backBusTime, pickupKind: pickupKind, homeTask: '', emoji: AC_FORM_EMOJI, stop: stop, stopPlace: stopPlace, goPlace: goPlace, backPlace: backPlace });
   /* 🏫 학교 프리셋 — 그날 하교 시간을 이 방과후가 끝나는 시각으로 */
@@ -21658,13 +21677,19 @@ function addAcademy(){
     box.school[day] = name.slice(0, 24) + ' 방과후 ' + end;
   }
   saveState();
+  var taskEl = $('#acHomeTask'), pickupEl = $('#acPickup'), pTimeEl = $('#acPickupTime');
   if(nameEl) nameEl.value = '';
   if(memoEl) memoEl.value = '';
   if(taskEl) taskEl.value = '';
   if(placeEl) placeEl.value = '';
+  if(startEl) startEl.value = '';
   if(endEl) endEl.value = '';
   if(pickupEl) pickupEl.value = '';
   if(pTimeEl) pTimeEl.value = '';
+  if(goPlaceEl) goPlaceEl.value = '';
+  if(backPlaceEl) backPlaceEl.value = '';
+  if(goTimeEl) goTimeEl.value = '';
+  if(backTimeEl) backTimeEl.value = '';
   if(moveEl) moveEl.value = '';
   if(backEl) backEl.value = '';
   if(kindEl) kindEl.value = '';
@@ -21683,7 +21708,11 @@ function editAcademyModal(id, kidArg, mkArg){
   if(kidArg && mkArg){
     var md = monthData(kidArg, mkArg);
     var hit = (md && md.entries || []).filter(function(x){ return x && x.id === id; })[0];
-    if(hit) found = { kid: kidArg, month: mkArg, entry: hit };
+    if(hit){
+      ensureMonth(kidArg, mkArg);
+      var realHit = (state.academies[kidArg][mkArg].entries || []).filter(function(x){ return x && x.id === id; })[0];
+      found = { kid: kidArg, month: mkArg, entry: realHit || hit };
+    }
   }
   if(!found) found = findAcademy(id);
   if(!found) return;
@@ -21838,9 +21867,18 @@ function deleteAcVia(id){
   renderHome();
   toast('🚏 ' + label + ' 경유지를 지웠어요');
 }
-function deleteAcademy(id){
+function deleteAcademy(id, kidArg, mkArg){
   if(!isParentMode()) return;
-  var found = findAcademy(id);
+  var found = null;
+  if(kidArg && mkArg){
+    var md = monthData(kidArg, mkArg);
+    var hit = (md && md.entries || []).filter(function(x){ return x && x.id === id; })[0];
+    if(hit){
+      ensureMonth(kidArg, mkArg);
+      found = { kid: kidArg, month: mkArg, entry: hit };
+    }
+  }
+  if(!found) found = findAcademy(id);
   if(!found) return;
   var e = found.entry;
   confirmModal({
@@ -21875,9 +21913,18 @@ function quickAdd(day){
   var nameEl = $('#acName');
   if(nameEl){ try{ nameEl.focus(); }catch(e){} }
 }
+function acFormTargetMonth(day){
+  if(typeof SCHED_PAGE !== 'undefined' && SCHED_PAGE === 0){
+    var d = (day === 0 || day) ? Number(day) : AC_VIEW_DAY;
+    return monthKeyOf(acWeekDateOf(d, new Date(), AC_WEEK_OFFSET));
+  }
+  return state.month;
+}
 function updateAcFormHint(){
   var hint = $('#acFormHint');
-  if(hint) hint.textContent = monthLabel(state.month) + ' ' + kidDef(state.current).name + ' 시간표에 추가돼요';
+  var sel = $('#acDay');
+  var d = sel ? Number(sel.value) : AC_VIEW_DAY;
+  if(hint) hint.textContent = monthLabel(acFormTargetMonth(d)) + ' ' + kidDef(state.current).name + ' 시간표에 추가돼요';
 }
 /* 🏫 학교 하교 시간 폼 — 아이별 월~금 (#3661) */
 var SCHOOL_PERIOD_KEYS = ['4교시', '5교시', '6교시'];
@@ -22775,7 +22822,7 @@ document.addEventListener('click', function(e){
     case 'edit-ac-preset': setAcPreset(target.getAttribute('data-preset'), 'edit'); break;
     case 'edit-academy': editAcademyModal(target.getAttribute('data-id'), target.getAttribute('data-kid'), target.getAttribute('data-month')); break;
     case 'save-academy': saveAcademyEdit(target.getAttribute('data-id')); break;
-    case 'del-academy': deleteAcademy(target.getAttribute('data-id')); break;
+    case 'del-academy': deleteAcademy(target.getAttribute('data-id'), target.getAttribute('data-kid'), target.getAttribute('data-month')); break;
     case 'del-ac-via': deleteAcVia(target.getAttribute('data-id')); break;
     case 'ac-week':
       if(!isParentMode()) break;
