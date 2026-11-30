@@ -749,11 +749,11 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-item.stop-card{padding:7px 9px;gap:7px}
 .ac-item.place-stop{background:#FBFDFF;border-style:dashed;border-color:var(--line-strong)}
 .ac-item.home-stop .ac-main,
-.ac-item.place-stop .ac-main{flex-direction:row;align-items:center;gap:6px;flex-wrap:wrap}
+.ac-item.place-stop .ac-main{flex-direction:row;align-items:center;gap:5px;flex-wrap:nowrap}
 .ac-item.home-stop .ac-main b,
 .ac-item.place-stop .ac-main b{flex:0 0 auto;color:var(--ink-2)}
 .ac-item.home-stop .ac-main small.ac-place,
-.ac-item.place-stop .ac-main small.ac-place{flex:1 1 auto;min-width:0;line-height:1.3}
+.ac-item.place-stop .ac-main small.ac-place{flex:1 1 auto;min-width:0;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-badge{
   flex:0 0 auto;font-size:10px;font-weight:900;color:#fff;
   background:linear-gradient(160deg,#67A8F0,#3D7FD8);
@@ -854,10 +854,18 @@ details.ac-add[open] summary{margin-bottom:9px}
 .ac-thin{position:relative}
 .ac-thin .ac-del{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:23px;height:23px;font-size:11px}
 .ac-thin .ac-del:active{transform:translateY(-50%) scale(.94)}
-.ac-leg.veh{justify-content:center;font-size:10.5px;font-weight:900;color:#3D6FA8;background:#F2F8FF;border:1px dashed #CFE3F7;
-  border-radius:999px;padding:2px 9px;margin:2px auto;max-width:100%}
-.ac-leg.veh small{font-size:9.5px;color:#6F8CAD;font-weight:800}
+.ac-leg.veh{display:inline-flex;align-items:center;gap:6px;justify-content:center;font-size:13px;font-weight:900;color:#2F649F;background:#E8F4FF;border:1.5px dashed #B5D7FA;
+  border-radius:999px;padding:7px 16px;margin:3px auto;max-width:94%}
+.ac-leg.veh small{font-size:11px;color:#6F8CAD;font-weight:800}
 .ac-leg.veh b{font-weight:900}
+.ac-leg.veh .ac-bus-time{color:#E11D48;font-weight:900;font-variant-numeric:tabular-nums}
+.ac-leg.veh .ac-bus-place{color:#3D6FA8;font-weight:900}
+.ac-vp-wrap{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 0}
+.ac-vp-wrap[hidden]{display:none}
+.ac-vp-wrap input{flex:1 1 auto;min-width:0}
+.ac-vp-ico{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+.ac-vp-btn{min-width:26px;height:28px;padding:0 5px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;font-size:13px;line-height:1;cursor:pointer}
+.ac-vp-btn.on{border-color:#7FB8DE;background:#EAF6FF;box-shadow:0 0 0 1px rgba(127,184,222,.35)}
 /* ➕ 학원 · 셔틀 동선 추가 — 시작/종료 시간 2열 고정 (#v31 · 360px 겹침 없음) */
 .ac-time-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
 .ac-time-row > .ac-time-field{flex:0 0 auto;width:100%;min-width:0}
@@ -5276,34 +5284,44 @@ body.mode-kid .home-more{display:none}
             <label class="ac-time-field">시작<input id="acStart" type="time" value="16:00" aria-label="시작 시간"></label>
             <label class="ac-time-field">종료<input id="acEnd" type="time" aria-label="종료 시간 (모르면 비워 두세요)"></label>
           </div>
-          <input id="acPlace" type="text" maxlength="40" placeholder="학원 장소 · 주소 입력 (선택 · 예: 양원역로10길)" aria-label="학원 장소나 주소">
-          <input id="acMemo" type="text" maxlength="40" placeholder="메모 · 학원/장소에서 할 일 (선택 · 예: 간식, 준비물)" aria-label="메모">
+          <input id="acPlace" type="text" maxlength="80" placeholder="학원 장소 · 주소 입력 (선택 · 예: 양원역로10길)" aria-label="학원 장소나 주소">
+          <input id="acMemo" type="text" maxlength="80" placeholder="메모 · 학원/장소에서 할 일 (선택 · 예: 간식, 준비물)" aria-label="메모">
           <div class="ac-form-row">
             <select id="acMove" aria-label="갈 때 이동 방식">
               <option value="">갈 때 (선택)</option>
-              <option value="mom">🚗 엄마차</option>
-              <option value="dad">🚙 아빠차</option>
-              <option value="bus">🚌 학원차</option>
               <option value="walk">🚶 도보</option>
-              <option value="garage">🅿️ 지하주차장</option>
+              <option value="mom">🚗 엄마차</option>
+              <option value="bus">🚌 학원차</option>
+              <option value="dad">🚙 아빠차</option>
             </select>
             <select id="acBackMove" aria-label="올 때 이동 방식">
               <option value="">올 때 (선택)</option>
-              <option value="mom">🚗 엄마차</option>
-              <option value="dad">🚙 아빠차</option>
-              <option value="bus">🚌 학원차</option>
               <option value="walk">🚶 도보</option>
-              <option value="garage">🅿️ 지하주차장</option>
+              <option value="mom">🚗 엄마차</option>
+              <option value="bus">🚌 학원차</option>
+              <option value="dad">🚙 아빠차</option>
             </select>
           </div>
           <p class="ac-form-hint" id="acMoveHint">갈 때·올 때를 따로 고를 수 있어요 · 도보는 동선에 쓰지 않아요</p>
           <div class="ac-form-row ac-bus-row" id="acBusRow" hidden>
-            <input id="acGoPlace" type="text" maxlength="20" placeholder="갈 때 승차장소 (예: 양원성당)" aria-label="갈 때 학원차 승차장소" hidden>
-            <input id="acBackPlace" type="text" maxlength="20" placeholder="올 때 하차장소 (예: 학원 앞)" aria-label="올 때 학원차 하차장소" hidden>
+            <div class="ac-vp-wrap" id="acGoPlaceWrap" hidden>
+              <div class="ac-vp-ico" role="group" aria-label="갈 때 장소 아이콘">
+                <button type="button" class="ac-vp-btn" data-action="ac-vp-ico" data-scope="add" data-dir="go" data-ico="🅿️" aria-pressed="false" title="주차장">🅿️</button>
+                <button type="button" class="ac-vp-btn on" data-action="ac-vp-ico" data-scope="add" data-dir="go" data-ico="📍" aria-pressed="true" title="장소">📍</button>
+              </div>
+              <input id="acGoPlace" type="text" maxlength="40" placeholder="갈 때 탑승장소 (예: 양원성당)" aria-label="갈 때 탑승장소">
+            </div>
+            <div class="ac-vp-wrap" id="acBackPlaceWrap" hidden>
+              <div class="ac-vp-ico" role="group" aria-label="올 때 장소 아이콘">
+                <button type="button" class="ac-vp-btn" data-action="ac-vp-ico" data-scope="add" data-dir="back" data-ico="🅿️" aria-pressed="false" title="주차장">🅿️</button>
+                <button type="button" class="ac-vp-btn on" data-action="ac-vp-ico" data-scope="add" data-dir="back" data-ico="📍" aria-pressed="true" title="장소">📍</button>
+              </div>
+              <input id="acBackPlace" type="text" maxlength="40" placeholder="올 때 하차장소 (예: 학원 앞)" aria-label="올 때 하차장소">
+            </div>
           </div>
           <div class="ac-form-row ac-bus-time-row" id="acBusTimeRow" hidden>
-            <label class="ac-time-field" id="acGoBusTimeWrap" hidden>갈 때 학원차 시간<input id="acGoBusTime" type="time" aria-label="갈 때 학원차 탑승 시각"></label>
-            <label class="ac-time-field" id="acBackBusTimeWrap" hidden>올 때 학원차 시간<input id="acBackBusTime" type="time" aria-label="올 때 학원차 탑승 시각"></label>
+            <label class="ac-time-field" id="acGoBusTimeWrap" hidden>갈 때 시간<input id="acGoBusTime" type="time" aria-label="갈 때 탑승 시각"></label>
+            <label class="ac-time-field" id="acBackBusTimeWrap" hidden>올 때 시간<input id="acBackBusTime" type="time" aria-label="올 때 하차 시각"></label>
           </div>
           <div class="ac-hide" aria-hidden="true">
             <select id="acPickupKind" aria-label="승차·하차 구분" tabindex="-1">
@@ -5925,19 +5943,18 @@ function defaultBonusItems(){
 
 /* 학원 이동/픽업 방식 — 갈 때·올 때 같은 목록을 쓴다 (#3611) */
 var MOVE_MODES = [
-  { key:'mom',    label:'엄마차',     icon:'🚗' },
-  { key:'dad',    label:'아빠차',     icon:'🚙' },
-  { key:'bus',    label:'학원차',     icon:'🚌' },
   { key:'walk',   label:'도보',       icon:'🚶' },
-  { key:'garage', label:'지하주차장', icon:'🅿️' }
+  { key:'mom',    label:'엄마차',     icon:'🚗' },
+  { key:'bus',    label:'학원차',     icon:'🚌' },
+  { key:'dad',    label:'아빠차',     icon:'🚙' }
 ];
 function moveModeOf(key){
   for(var i = 0; i < MOVE_MODES.length; i++){ if(MOVE_MODES[i].key === key) return MOVE_MODES[i]; }
   return null;
 }
-/* 자차 픽업(엄마차 · 아빠차 · 지하주차장)은 시각을 받지 않는다 — 이름만 보여 준다 (#3631) */
-function isCarMove(key){ return key === 'mom' || key === 'dad' || key === 'garage'; }
+function isCarMove(key){ return key === 'mom' || key === 'dad'; }
 function isBusMove(key){ return key === 'bus'; }
+function isVehMove(key){ return key === 'bus' || key === 'mom' || key === 'dad'; }
 /* 화면에 그리는 이동 이름: 도보는 동선에서 빼고, 학원차만 탑승 시각·장소까지 (#3631) */
 function moveChipText(key, e){
   var m = moveModeOf(key);
@@ -10992,8 +11009,8 @@ function cleanEntries(list){
       start: start,
       end: end,
       name: String(e.name).slice(0, 24),
-      memo: e.memo ? String(e.memo).slice(0, 40) : '',
-      place: e.place ? String(e.place).slice(0, 40) : '',
+      memo: e.memo ? String(e.memo).slice(0, 80) : '',
+      place: e.place ? String(e.place).slice(0, 80) : '',
       move: moveModeOf(e.move) ? e.move : '',
       pickup: e.pickup ? String(e.pickup).trim().slice(0, 20) : '',
       pickupTime: /^\d{1,2}:\d{2}$/.test(e.pickupTime || '') ? normalizeHHMM(e.pickupTime) : '',
@@ -11005,8 +11022,10 @@ function cleanEntries(list){
       viaNote: e.viaNote ? String(e.viaNote).trim().slice(0, 24) : '',
       backMove: moveModeOf(e.backMove) ? e.backMove : '',
       homeMove: moveModeOf(e.homeMove) ? e.homeMove : '',
+      goPlaceIcon: e.goPlaceIcon ? String(e.goPlaceIcon).slice(0, 8) : '',
+      backPlaceIcon: e.backPlaceIcon ? String(e.backPlaceIcon).slice(0, 8) : '',
       homeNote: e.homeNote ? String(e.homeNote).trim().slice(0, 24) : '',
-      homeTask: e.homeTask ? String(e.homeTask).trim().slice(0, 40) : '',
+      homeTask: e.homeTask ? String(e.homeTask).trim().slice(0, 80) : '',
       /* 🏫 학원 이모지 · 정류장 프리셋 · 학원차 승하차 장소 (#v31) */
       emoji: e.emoji ? String(e.emoji).trim().slice(0, 4) : '',
       stop: ['parking', 'place', 'school', 'home'].indexOf(e.stop) >= 0 ? e.stop : '',
@@ -14907,21 +14926,10 @@ function openStampRewards(kidKey){
   var k = (kidKey === 'seonwoo' || kidKey === 'jiwoo') ? kidKey : (kidKeys[0] || state.current);
   var kd = kidDef(k);
   var tot = totalStamps(k);
-  var cyc = stampCycleOf(tot);
-  var fp = funpassInfo(k);
   openModal(
     '<h2 class="modal-title">🎁 스탬프 리워드</h2>' +
     '<p class="modal-sub">' + kidAvHtml(kd.key) + ' ' + esc(kd.name) + ' · MY SPACE 도장 ' + numFmt(tot) + '개</p>' +
-    '<div class="rg-top">' +
-      '<span>⭐ 누적 스탬프 <b>' + numFmt(tot) + '개</b></span>' +
-      '<span>🎟️ FUN PASS까지 <b>' + (fp.used ? '사용 완료' : (fp.available ? '사용 가능 · ' + fmt(fp.amount) : numFmt(Math.max(0, STAMP_CYCLE - cyc.pos)) + '개 남음')) + '</b></span>' +
-    '</div>' +
-    '<div class="set-section">' +
-      '<div class="set-h">🏆 10단계 도장 로드맵 <span class="set-hint">' + numFmt(cyc.pos) + ' / ' + numFmt(STAMP_CYCLE) + '</span></div>' +
-      stampRoadmapHtml(k) +
-      '<p class="set-hint">100 · 400 · 700개는 1,000원, 200 · 500 · 800개는 2,000원 사용권, 300 · 600 · 900개는 책 1권 📚, 1,000개는 FUN PASS ' + fmt(STAMP_FUNPASS_AMOUNT) + ' 🎟️</p>' +
-    '</div>' +
-    '<p class="set-hint">도장은 MY SPACE에서 혼자 하는 일을 스스로 체크할 때 쌓여요. 사용한 리워드는 아래 「최근 내역」에 기록해 두세요.</p>' +
+    rewardGuideStampsPageHtml(k) +
     '<div class="modal-actions">' +
       '<button class="btn btn-ghost" data-action="close-modal">닫기</button>' +
       '<button class="btn btn-soft" data-action="stamp-to-myspace">MY SPACE에서 모으기</button>' +
@@ -15506,7 +15514,6 @@ function rewardKidCardHtml(kidKey, primary, multi){
       bonusTabs +
       '<div class="bonus-pane" data-who="mom"' + (bwho === 'mom' ? '' : ' hidden') + '>' + bonusRow('mom', '👩‍💼', '엄마 보너스', st.mom) + '</div>' +
       '<div class="bonus-pane" data-who="dad"' + (bwho === 'dad' ? '' : ' hidden') + '>' + bonusRow('dad', '🧔', '아빠 보너스', st.dad) + '</div>' +
-      (isKidMode() ? '' : hundredCashBoxHtml()) +
       (isKidMode() ? '' : settlementBoxHtml()) +
       '<p class="bonus-hint">이번 주 <b>' + name + '</b>에게 주는 보너스 · 원하는 금액을 넣어 주세요<span class="bh-sub">(0원부터, 주마다 새로 정해요)</span></p>' +
     '</div>' +
@@ -15624,7 +15631,6 @@ function parentBonusCardHtml(){
         '<span class="pm-targets" role="group" aria-label="보너스 대상">' + KID_DEFS.map(function(kd, i){ return targetBtn(kd, i === 0); }).join('') + '</span>' +
       '</div>' +
       allTabs + allPanes +
-      hundredCashBoxHtml() +
       settlementBoxHtml() +
       '<p class="bonus-hint">대상 아이를 고르고 금액을 넣어 주세요 · 이번 주에 새로 정해요 (0원으로 지우면 취소)</p>' +
     '</div>' +
@@ -16320,22 +16326,21 @@ function weekRouteHtml(kidKey, mk, day){
 function acVehLegHtml(key, e, dir){
   var m = moveModeOf(key);
   if(!m || key === 'walk') return '';
-  var sub = '';
-  if(isBusMove(key)){
-    var bits = [];
+  if(isBusMove(key) || isCarMove(key)){
     var isGo = dir ? (dir === 'go') : (key === e.move);
     var place = e ? (isGo ? (e.goPlace || e.pickup) : (e.backPlace || e.pickup)) : '';
     var btime = e ? (isGo ? (e.goBusTime || e.pickupTime) : (e.backBusTime || e.pickupTime)) : '';
-    if(place) bits.push(place);
-    if(btime) bits.push(btime);
-    if(bits.length) sub = bits.join(' ');
-  }else if(e && e.pickup && isCarMove(key)){
-    sub = e.pickup;
+    var savedIco = e ? (isGo ? e.goPlaceIcon : e.backPlaceIcon) : '';
+    var pre = [];
+    if(btime) pre.push('<span class="ac-bus-time">' + esc(btime) + '</span>');
+    if(place){
+      var pIco = /^[\u{1F300}-\u{1FAFF}]/u.test(place) ? '' : (savedIco || (/주차장/.test(place) ? '🅿️' : '📍'));
+      pre.push('<span class="ac-bus-place">' + pIco + esc(place) + '</span>');
+    }
+    return '<li class="ac-leg veh veh-' + esc(key) + '">' + (pre.length ? pre.join(' ') + ' ' : '') + '↓ <b>' + m.icon + ' ' + esc(m.label) + '</b></li>';
   }
   /* ↓ 화살표가 이미 아래로 가는 길을 나타내므로 「갈 때·올 때」 글자는 쓰지 않는다 (#13570) */
-  return '<li class="ac-leg veh">↓ ' +
-    '<b>' + m.icon + ' ' + esc(m.label) + '</b>' +
-    (sub ? ' <small>' + esc(sub) + '</small>' : '') + '</li>';
+  return '<li class="ac-leg veh">↓ <b>' + m.icon + ' ' + esc(m.label) + '</b></li>';
 }
 /* 학원 박스 안 이동 줄 — 위아래 차량 줄로 이미 보이는 한쪽짜리 줄은 겹치지 않게 뺄다 (#v31) */
 function acItemMoveLine(e){
@@ -21663,19 +21668,19 @@ function addAcademy(){
   var start = startEl && /^\d{2}:\d{2}$/.test(startEl.value) ? startEl.value : '';
   var end = endEl && /^\d{2}:\d{2}$/.test(endEl.value) ? endEl.value : '';
   if(start && end && toMin(end) <= toMin(start)){ toast('종료 시간은 시작보다 늦어야 해요'); return; }
-  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 40) : '';
+  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 80) : '';
   var placeEl = $('#acPlace');
-  var place = placeEl ? String(placeEl.value || '').trim().slice(0, 40) : '';
+  var place = placeEl ? String(placeEl.value || '').trim().slice(0, 80) : '';
   var moveEl = $('#acMove');
   var backEl = $('#acBackMove');
   var goPlaceEl = $('#acGoPlace'), backPlaceEl = $('#acBackPlace');
   var goTimeEl = $('#acGoBusTime'), backTimeEl = $('#acBackBusTime');
   var move = (moveEl && moveModeOf(moveEl.value)) ? moveEl.value : '';
   var backMove = (backEl && moveModeOf(backEl.value)) ? backEl.value : '';
-  var goPlace = (move === 'bus' && goPlaceEl) ? String(goPlaceEl.value || '').trim().slice(0, 20) : '';
-  var backPlace = (backMove === 'bus' && backPlaceEl) ? String(backPlaceEl.value || '').trim().slice(0, 20) : '';
-  var goBusTime = (move === 'bus' && goTimeEl && /^\d{2}:\d{2}$/.test(goTimeEl.value)) ? goTimeEl.value : '';
-  var backBusTime = (backMove === 'bus' && backTimeEl && /^\d{2}:\d{2}$/.test(backTimeEl.value)) ? backTimeEl.value : '';
+  var goPlace = (isVehMove(move) && goPlaceEl) ? String(goPlaceEl.value || '').trim().slice(0, 40) : '';
+  var backPlace = (isVehMove(backMove) && backPlaceEl) ? String(backPlaceEl.value || '').trim().slice(0, 40) : '';
+  var goBusTime = (isVehMove(move) && goTimeEl && /^\d{2}:\d{2}$/.test(goTimeEl.value)) ? goTimeEl.value : '';
+  var backBusTime = (isVehMove(backMove) && backTimeEl && /^\d{2}:\d{2}$/.test(backTimeEl.value)) ? backTimeEl.value : '';
   var pickup = goPlace || backPlace;
   var pickupTime = goBusTime || backBusTime;
   var kindEl = $('#acPickupKind');
@@ -21687,12 +21692,14 @@ function addAcademy(){
   else pickupKind = '';
   var stopPlace = (stop === 'parking' || stop === 'place') ? name.slice(0, 20) : '';
   if((stop === 'parking' || stop === 'place') && !pickup) pickup = stopPlace;
+  var goPlaceIcon = AC_FORM_GO_ICO || '';
+  var backPlaceIcon = AC_FORM_BACK_ICO || '';
   var isAllScope = (editScopeNow() === 'all');
   var targetKids = isAllScope ? bothKidKeys() : [state.current];
   var mk = acFormTargetMonth(day);
   targetKids.forEach(function(kKey){
     var box = ensureMonth(kKey, mk);
-    box.entries.push({ id: uid(), day: day, start: start, end: end, name: name.slice(0, 24), memo: memo, place: place, move: move, backMove: backMove, pickup: pickup, pickupTime: pickupTime, goBusTime: goBusTime, backBusTime: backBusTime, pickupKind: pickupKind, homeTask: '', emoji: AC_FORM_EMOJI, stop: stop, stopPlace: stopPlace, goPlace: goPlace, backPlace: backPlace });
+    box.entries.push({ id: uid(), day: day, start: start, end: end, name: name.slice(0, 24), memo: memo, place: place, move: move, backMove: backMove, pickup: pickup, pickupTime: pickupTime, goBusTime: goBusTime, backBusTime: backBusTime, pickupKind: pickupKind, homeTask: '', emoji: AC_FORM_EMOJI, stop: stop, stopPlace: stopPlace, goPlace: goPlace, backPlace: backPlace, goPlaceIcon: goPlaceIcon, backPlaceIcon: backPlaceIcon });
     /* 🏫 학교 프리셋 — 그날 하교 시간을 이 방과후가 끝나는 시각으로 */
     if(stop === 'school' && end){
       if(!box.school || typeof box.school !== 'object') box.school = {};
@@ -21745,11 +21752,23 @@ function editAcademyModal(id, kidArg, mkArg){
   AC_EDIT_EMOJI = e.emoji || '';
   AC_EDIT_STOP = e.stop || '';
   var go = e.move || '', back = entryBackMove(e);
-  var bus = (go === 'bus' || back === 'bus');
+  var bus = (isVehMove(go) || isVehMove(back));
+  AC_EDIT_GO_ICO = e.goPlaceIcon || (/주차장/.test(e.goPlace || e.pickup || '') ? '🅿️' : '📍');
+  AC_EDIT_BACK_ICO = e.backPlaceIcon || (/주차장/.test(e.backPlace || e.pickup || '') ? '🅿️' : '📍');
   var busLabel = (go === 'bus' && back === 'bus') ? '승하차 장소' : (back === 'bus' ? '하차 장소' : '승차 장소');
+  var isAllScope = editScopeNow() === 'all';
   openModal(
     '<h2 class="modal-title">✏️ 학원 일정 수정</h2>' +
     '<p class="modal-sub">' + kidAvHtml(kd.key) + ' ' + esc(kd.name) + ' · ' + monthTitle(found.month) + '</p>' +
+    '<div class="edit-ac-kids" style="display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 11px;border-radius:12px;background:#F4F7FC;border:1px solid #E2EAF5">' +
+      '<span style="font-size:11.5px;font-weight:800;color:#64748B">적용 대상</span>' +
+      '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer">' +
+        '<input type="checkbox" id="editAcKidSeonwoo"' + ((isAllScope || found.kid === 'seonwoo') ? ' checked' : '') + '>' + kidAvHtml('seonwoo') + ' 선우' +
+      '</label>' +
+      '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer">' +
+        '<input type="checkbox" id="editAcKidJiwoo"' + ((isAllScope || found.kid === 'jiwoo') ? ' checked' : '') + '>' + kidAvHtml('jiwoo') + ' 지우' +
+      '</label>' +
+    '</div>' +
     '<div class="set-section ac-edit">' +
       '<div class="set-grid">' +
         '<label class="set-field">요일<select id="editAcDay">' +
@@ -21772,8 +21791,8 @@ function editAcademyModal(id, kidArg, mkArg){
         '<div class="ac-stop-row">' + acStopRowHtml(AC_EDIT_STOP, 'edit-ac-preset') + '</div>' +
       '</div>' +
       '<div class="set-grid" style="margin-top:7px">' +
-        '<label class="set-field">장소·주소<input type="text" id="editAcPlace" maxlength="40" value="' + esc(e.place || '') + '" placeholder="예: 양원역로10길 · 집이면 비워 두세요"></label>' +
-        '<label class="set-field">메모 (선택)<input type="text" id="editAcMemo" maxlength="40" value="' + esc(e.memo || e.homeTask || '') + '" placeholder="예: 간식 · 가방 챙기기"></label>' +
+        '<label class="set-field">장소·주소<input type="text" id="editAcPlace" maxlength="80" value="' + esc(e.place || '') + '" placeholder="예: 양원역로10길 · 집이면 비워 두세요"></label>' +
+        '<label class="set-field">메모 (선택)<input type="text" id="editAcMemo" maxlength="80" value="' + esc(e.memo || e.homeTask || '') + '" placeholder="예: 간식 · 가방 챙기기"></label>' +
       '</div>' +
       '<div class="set-grid" style="margin-top:7px">' +
         '<label class="set-field">갈 때 이동<select id="editAcMove">' +
@@ -21791,12 +21810,24 @@ function editAcademyModal(id, kidArg, mkArg){
       '</div>' +
       '<p class="set-hint" id="editAcMoveHint" style="margin-top:5px">갈 때·올 때를 따로 고를 수 있어요 · 도보는 동선에 그리지 않아요</p>' +
       '<div class="ac-form-row ac-bus-row" id="editAcBusRow"' + (bus ? '' : ' hidden') + ' style="margin-top:7px">' +
-        '<input type="text" id="editAcGoPlace" maxlength="20" value="' + esc(e.goPlace || e.pickup || '') + '" placeholder="갈 때 승차장소 (예: 양원성당)"' + (e.move === 'bus' ? '' : ' hidden') + '>' +
-        '<input type="text" id="editAcBackPlace" maxlength="20" value="' + esc(e.backPlace || e.pickup || '') + '" placeholder="올 때 하차장소 (예: 학원 앞)"' + (entryBackMove(e) === 'bus' ? '' : ' hidden') + '>' +
+        '<div class="ac-vp-wrap" id="editAcGoPlaceWrap"' + (isVehMove(go) ? '' : ' hidden') + '>' +
+          '<div class="ac-vp-ico" role="group" aria-label="갈 때 장소 아이콘">' +
+            '<button type="button" class="ac-vp-btn' + (AC_EDIT_GO_ICO === '🅿️' ? ' on' : '') + '" data-action="ac-vp-ico" data-scope="edit" data-dir="go" data-ico="🅿️" aria-pressed="' + (AC_EDIT_GO_ICO === '🅿️' ? 'true' : 'false') + '" title="주차장">🅿️</button>' +
+            '<button type="button" class="ac-vp-btn' + (AC_EDIT_GO_ICO !== '🅿️' ? ' on' : '') + '" data-action="ac-vp-ico" data-scope="edit" data-dir="go" data-ico="📍" aria-pressed="' + (AC_EDIT_GO_ICO !== '🅿️' ? 'true' : 'false') + '" title="장소">📍</button>' +
+          '</div>' +
+          '<input type="text" id="editAcGoPlace" maxlength="40" value="' + esc(e.goPlace || e.pickup || '') + '" placeholder="갈 때 탑승장소 (예: 양원성당)">' +
+        '</div>' +
+        '<div class="ac-vp-wrap" id="editAcBackPlaceWrap"' + (isVehMove(back) ? '' : ' hidden') + '>' +
+          '<div class="ac-vp-ico" role="group" aria-label="올 때 장소 아이콘">' +
+            '<button type="button" class="ac-vp-btn' + (AC_EDIT_BACK_ICO === '🅿️' ? ' on' : '') + '" data-action="ac-vp-ico" data-scope="edit" data-dir="back" data-ico="🅿️" aria-pressed="' + (AC_EDIT_BACK_ICO === '🅿️' ? 'true' : 'false') + '" title="주차장">🅿️</button>' +
+            '<button type="button" class="ac-vp-btn' + (AC_EDIT_BACK_ICO !== '🅿️' ? ' on' : '') + '" data-action="ac-vp-ico" data-scope="edit" data-dir="back" data-ico="📍" aria-pressed="' + (AC_EDIT_BACK_ICO !== '🅿️' ? 'true' : 'false') + '" title="장소">📍</button>' +
+          '</div>' +
+          '<input type="text" id="editAcBackPlace" maxlength="40" value="' + esc(e.backPlace || e.pickup || '') + '" placeholder="올 때 하차장소 (예: 학원 앞)">' +
+        '</div>' +
       '</div>' +
       '<div class="ac-form-row ac-bus-time-row" id="editAcBusTimeRow"' + (bus ? '' : ' hidden') + ' style="margin-top:7px">' +
-        '<label class="ac-time-field" id="editAcGoBusTimeWrap"' + (e.move === 'bus' ? '' : ' hidden') + '>갈 때 학원차 시간<input type="time" id="editAcGoBusTime" value="' + esc(e.goBusTime || e.pickupTime || '') + '"></label>' +
-        '<label class="ac-time-field" id="editAcBackBusTimeWrap"' + (entryBackMove(e) === 'bus' ? '' : ' hidden') + '>올 때 학원차 시간<input type="time" id="editAcBackBusTime" value="' + esc(e.backBusTime || e.pickupTime || '') + '"></label>' +
+        '<label class="ac-time-field" id="editAcGoBusTimeWrap"' + (isVehMove(go) ? '' : ' hidden') + '>갈 때 시간<input type="time" id="editAcGoBusTime" value="' + esc(e.goBusTime || e.pickupTime || '') + '"></label>' +
+        '<label class="ac-time-field" id="editAcBackBusTimeWrap"' + (isVehMove(back) ? '' : ' hidden') + '>올 때 시간<input type="time" id="editAcBackBusTime" value="' + esc(e.backBusTime || e.pickupTime || '') + '"></label>' +
       '</div>' +
       '<div class="ac-hide" aria-hidden="true">' +
         '<select id="editAcPickupKind" tabindex="-1"><option value=""' + (!e.pickupKind ? ' selected' : '') + '>미입력</option>' +
@@ -21807,16 +21838,24 @@ function editAcademyModal(id, kidArg, mkArg){
       '</div>' +
     '</div>' +
     '<div class="modal-actions">' +
-      '<button class="btn btn-danger btn-sm" data-action="del-academy" data-id="' + e.id + '" style="margin-right:auto">삭제</button>' +
+      '<button class="btn btn-danger btn-sm" data-action="del-academy" data-id="' + e.id + '" data-kid="' + esc(found.kid) + '" data-month="' + esc(found.month) + '" style="margin-right:auto">삭제</button>' +
       '<button class="btn btn-ghost" data-action="close-modal">취소</button>' +
       '<button class="btn btn-primary" data-action="save-academy" data-id="' + e.id + '">저장</button>' +
     '</div>'
   );
+  AC_EDIT_FOUND = found;
 }
+var AC_EDIT_FOUND = null;
 function saveAcademyEdit(id){
   if(!isParentMode()) return;
-  var found = findAcademy(id);
+  var found = (AC_EDIT_FOUND && AC_EDIT_FOUND.entry && AC_EDIT_FOUND.entry.id === id) ? AC_EDIT_FOUND : findAcademy(id);
   if(!found) return;
+  var targets = [];
+  var chkSw = $('#editAcKidSeonwoo'), chkJw = $('#editAcKidJiwoo');
+  if(chkSw && chkSw.checked) targets.push('seonwoo');
+  if(chkJw && chkJw.checked) targets.push('jiwoo');
+  if(!chkSw && !chkJw) targets.push(found.kid);
+  if(!targets.length){ toast('적용할 아이를 하나 이상 골라 주세요'); return; }
   var nameEl = $('#editAcName');
   var name = nameEl ? String(nameEl.value || '').trim() : '';
   if(!name){ toast('학원 이름을 적어 주세요'); if(nameEl) nameEl.focus(); return; }
@@ -21826,51 +21865,87 @@ function saveAcademyEdit(id){
   var start = startEl && /^\d{2}:\d{2}$/.test(startEl.value) ? startEl.value : '';
   var end = endEl && /^\d{2}:\d{2}$/.test(endEl.value) ? endEl.value : '';
   if(start && end && toMin(end) <= toMin(start)){ toast('종료 시간은 시작보다 늦어야 해요'); return; }
-  found.entry.day = dayEl ? Number(dayEl.value) : found.entry.day;
-  found.entry.start = start;
-  found.entry.end = end;
-  found.entry.name = name.slice(0, 24);
+  var origDay = Number(found.entry.day);
+  var origName = String(found.entry.name || '');
+  var origStart = String(found.entry.start || '');
   var placeEl = $('#editAcPlace');
   var memoEl = $('#editAcMemo');
-  found.entry.place = placeEl ? String(placeEl.value || '').trim().slice(0, 40) : '';
-  found.entry.memo = memoEl ? String(memoEl.value || '').trim().slice(0, 40) : '';
-  found.entry.homeTask = '';
   var moveEl = $('#editAcMove');
   var backEl = $('#editAcBackMove');
   var goPlaceEl = $('#editAcGoPlace'), backPlaceEl = $('#editAcBackPlace');
   var goTimeEl = $('#editAcGoBusTime'), backTimeEl = $('#editAcBackBusTime');
-  found.entry.move = (moveEl && moveModeOf(moveEl.value)) ? moveEl.value : '';
-  /* 올 때는 backMove로 저장하고, 예전 homeMove(하원) 칸도 같이 맞춰 둔다 (#3611) */
-  found.entry.backMove = (backEl && moveModeOf(backEl.value)) ? backEl.value : '';
-  found.entry.homeMove = found.entry.backMove;
-  found.entry.goPlace = (found.entry.move === 'bus' && goPlaceEl) ? String(goPlaceEl.value || '').trim().slice(0, 20) : '';
-  found.entry.backPlace = (found.entry.backMove === 'bus' && backPlaceEl) ? String(backPlaceEl.value || '').trim().slice(0, 20) : '';
-  found.entry.goBusTime = (found.entry.move === 'bus' && goTimeEl && /^\d{2}:\d{2}$/.test(goTimeEl.value)) ? goTimeEl.value : '';
-  found.entry.backBusTime = (found.entry.backMove === 'bus' && backTimeEl && /^\d{2}:\d{2}$/.test(backTimeEl.value)) ? backTimeEl.value : '';
-  found.entry.pickup = found.entry.goPlace || found.entry.backPlace;
-  found.entry.pickupTime = found.entry.goBusTime || found.entry.backBusTime;
   var kindEl = $('#editAcPickupKind');
-  found.entry.pickupKind = (kindEl && pickupKindOf(kindEl.value)) ? kindEl.value : '';
-  if(found.entry.move === 'bus' && found.entry.backMove === 'bus') found.entry.pickupKind = '';
-  else if(found.entry.move === 'bus') found.entry.pickupKind = '승차';
-  else if(found.entry.backMove === 'bus') found.entry.pickupKind = '하차';
-  else found.entry.pickupKind = '';
-  /* 🏫 학원 이모지 · 정류장 프리셋 (#v31) */
-  found.entry.emoji = AC_EDIT_EMOJI || '';
-  found.entry.stop = acStopDef(AC_EDIT_STOP) ? AC_EDIT_STOP : '';
-  /* 🏫 학교 프리셋은 그날 하교 시간을 이 일정이 끝나는 시각으로 */
-  if(found.entry.stop === 'school' && found.entry.end){
-    var mm = ensureMonth(found.kid, found.month);
-    if(!mm.school) mm.school = {};
-    mm.school[found.entry.day] = String(found.entry.name) + ' 방과후 ' + found.entry.end;
+  var nextDay = dayEl ? Number(dayEl.value) : found.entry.day;
+  var nextName = name.slice(0, 24);
+  var nextPlace = placeEl ? String(placeEl.value || '').trim().slice(0, 80) : '';
+  var nextMemo = memoEl ? String(memoEl.value || '').trim().slice(0, 80) : '';
+  var nextMove = (moveEl && moveModeOf(moveEl.value)) ? moveEl.value : '';
+  var nextBack = (backEl && moveModeOf(backEl.value)) ? backEl.value : '';
+  var nextGoPlace = (isVehMove(nextMove) && goPlaceEl) ? String(goPlaceEl.value || '').trim().slice(0, 40) : '';
+  var nextBackPlace = (isVehMove(nextBack) && backPlaceEl) ? String(backPlaceEl.value || '').trim().slice(0, 40) : '';
+  var nextGoBusTime = (isVehMove(nextMove) && goTimeEl && /^\d{2}:\d{2}$/.test(goTimeEl.value)) ? goTimeEl.value : '';
+  var nextBackBusTime = (isVehMove(nextBack) && backTimeEl && /^\d{2}:\d{2}$/.test(backTimeEl.value)) ? backTimeEl.value : '';
+  var nextPickupKind = (kindEl && pickupKindOf(kindEl.value)) ? kindEl.value : '';
+  if(nextMove === 'bus' && nextBack === 'bus') nextPickupKind = '';
+  else if(nextMove === 'bus') nextPickupKind = '승차';
+  else if(nextBack === 'bus') nextPickupKind = '하차';
+  else nextPickupKind = '';
+  var nextEmoji = AC_EDIT_EMOJI || '';
+  var nextStop = acStopDef(AC_EDIT_STOP) ? AC_EDIT_STOP : '';
+  function applyFields(target){
+    target.day = nextDay;
+    target.start = start;
+    target.end = end;
+    target.name = nextName;
+    target.place = nextPlace;
+    target.memo = nextMemo;
+    target.homeTask = '';
+    target.move = nextMove;
+    target.backMove = nextBack;
+    target.homeMove = nextBack;
+    target.goPlace = nextGoPlace;
+    target.backPlace = nextBackPlace;
+    target.goPlaceIcon = AC_EDIT_GO_ICO || '';
+    target.backPlaceIcon = AC_EDIT_BACK_ICO || '';
+    target.goBusTime = nextGoBusTime;
+    target.backBusTime = nextBackBusTime;
+    target.pickup = nextGoPlace || nextBackPlace;
+    target.pickupTime = nextGoBusTime || nextBackBusTime;
+    target.pickupKind = nextPickupKind;
+    target.emoji = nextEmoji;
+    target.stop = nextStop;
   }
+  targets.forEach(function(tk){
+    var mm = ensureMonth(tk, found.month);
+    if(tk === found.kid){
+      applyFields(found.entry);
+    }else{
+      var peer = (mm.entries || []).filter(function(x){
+        return x && Number(x.day) === origDay && (
+          tuitionNormName(x.name) === tuitionNormName(origName) ||
+          (origStart && String(x.start || '') === origStart && String(x.name || '') === origName)
+        );
+      })[0];
+      if(peer){
+        applyFields(peer);
+      }else{
+        var copy = { id: uid('ac') };
+        applyFields(copy);
+        mm.entries.push(copy);
+      }
+    }
+    if(nextStop === 'school' && end){
+      if(!mm.school) mm.school = {};
+      mm.school[nextDay] = String(nextName) + ' 방과후 ' + end;
+    }
+  });
   saveState();
   closeModal();
   renderAcademy();
   renderWeek();
   renderGlance();
   renderHome();
-  toast('학원 일정을 수정했어요');
+  toast(targets.length > 1 ? '선우·지우 학원 일정을 함께 수정했어요' : '학원 일정을 수정했어요');
 }
 /* 🚏 중간 경유지(🏠 집 · 🅿️ 지하주차장 · 📍 장소)만 지운다 — 학원 일정은 그대로 (#12975)
    · 자동으로 생긴 경유지와 엄마가 직접 넣은 경유지 모두 e.via 를 비워 저장한다 */
@@ -22180,16 +22255,17 @@ function setAcPreset(key, target){
   renderAcStopRow();
 }
 /* 갈 때·올 때 중 하나라도 학원차(🚌)일 때만 승·하차 장소·시각 칸 (#v31) */
+var AC_FORM_GO_ICO = '📍', AC_FORM_BACK_ICO = '📍', AC_EDIT_GO_ICO = '📍', AC_EDIT_BACK_ICO = '📍';
 function acBusSync(scope){
   var isEdit = (scope === 'edit');
   var p = isEdit ? '#editAc' : '#ac';
   var goEl = $(p + 'Move'), backEl = $(p + 'BackMove');
   var go = goEl ? goEl.value : '';
   var back = backEl ? backEl.value : '';
-  var goBus = (go === 'bus'), backBus = (back === 'bus');
+  var goBus = isVehMove(go), backBus = isVehMove(back);
   var bus = (goBus || backBus);
   var row = $(p + 'BusRow'), timeRow = $(p + 'BusTimeRow');
-  var gp = $(p + 'GoPlace'), bp = $(p + 'BackPlace');
+  var gp = $(p + 'GoPlaceWrap') || $(p + 'GoPlace'), bp = $(p + 'BackPlaceWrap') || $(p + 'BackPlace');
   var gt = $(p + 'GoBusTimeWrap'), bt = $(p + 'BackBusTimeWrap');
   if(row) row.hidden = !bus;
   if(timeRow) timeRow.hidden = !bus;
@@ -22199,10 +22275,8 @@ function acBusSync(scope){
   if(bt) bt.hidden = !backBus;
   var hint = $(p + 'MoveHint');
   if(hint){
-    if(bus) hint.textContent = (go === 'bus' && back === 'bus')
-      ? '학원차는 승하차 장소와 탑승 시각을 함께 보여 줘요'
-      : (go === 'bus' ? '가는 학원차 — 승차 장소·시각을 적어 주세요' : '오는 학원차 — 하차 장소·시각을 적어 주세요');
-    else if(go || back) hint.textContent = '엄마차·아빠차·지하주차장은 차 이름만 보여 줘요 (시각은 필요 없어요)';
+    if(bus) hint.textContent = '차량 탑승·하차 장소와 시각을 함께 보여 줘요';
+    else if(go === 'walk' || back === 'walk') hint.textContent = '도보는 동선에 그리지 않아요';
     else hint.textContent = '갈 때·올 때를 따로 고를 수 있어요 · 도보는 동선에 쓰지 않아요';
   }
 }
@@ -22842,6 +22916,25 @@ document.addEventListener('click', function(e){
     case 'ac-mode': setAcFormMode(target.getAttribute('data-mode')); break;
     case 'ac-emoji': pickAcEmoji(target.getAttribute('data-emoji'), 'form'); break;
     case 'ac-preset': setAcPreset(target.getAttribute('data-preset'), 'form'); break;
+    case 'ac-vp-ico': {
+      var sc = target.getAttribute('data-scope'), dr = target.getAttribute('data-dir'), ic = target.getAttribute('data-ico') || '📍';
+      if(sc === 'edit'){
+        if(dr === 'go') AC_EDIT_GO_ICO = ic;
+        else AC_EDIT_BACK_ICO = ic;
+      }else{
+        if(dr === 'go') AC_FORM_GO_ICO = ic;
+        else AC_FORM_BACK_ICO = ic;
+      }
+      var grp = target.parentNode;
+      if(grp){
+        Array.prototype.forEach.call(grp.querySelectorAll('.ac-vp-btn'), function(b){
+          var on = (b === target);
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      break;
+    }
     case 'edit-ac-emoji': pickAcEmoji(target.getAttribute('data-emoji'), 'edit'); break;
     case 'edit-ac-preset': setAcPreset(target.getAttribute('data-preset'), 'edit'); break;
     case 'edit-academy': editAcademyModal(target.getAttribute('data-id'), target.getAttribute('data-kid'), target.getAttribute('data-month')); break;
