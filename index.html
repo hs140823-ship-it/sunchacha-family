@@ -854,8 +854,8 @@ details.ac-add[open] summary{margin-bottom:9px}
 .ac-thin{position:relative}
 .ac-thin .ac-del{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:23px;height:23px;font-size:11px}
 .ac-thin .ac-del:active{transform:translateY(-50%) scale(.94)}
-.ac-leg.veh{display:inline-flex;align-items:center;gap:6px;justify-content:center;font-size:13px;font-weight:900;color:#2F649F;background:#E8F4FF;border:1.5px dashed #B5D7FA;
-  border-radius:999px;padding:7px 16px;margin:3px auto;max-width:94%}
+.ac-leg.veh{display:inline-flex;align-items:center;gap:5px;justify-content:center;font-size:11.5px;font-weight:900;color:#2F649F;background:#E8F4FF;border:1.5px solid #B5D7FA;
+  border-radius:999px;padding:4px 14px;margin:3px auto;max-width:94%}
 .ac-leg.veh small{font-size:11px;color:#6F8CAD;font-weight:800}
 .ac-leg.veh b{font-weight:900}
 .ac-leg.veh .ac-bus-time{color:#E11D48;font-weight:900;font-variant-numeric:tabular-nums}
@@ -5588,6 +5588,7 @@ body.mode-kid .home-more{display:none}
         <h2 id="sec5Title" class="sr-only">REWARD</h2>
       </div>
       <div class="rwd-tools">
+        <button type="button" class="tab-mini head-sched" data-action="open-bonus-modal" data-parent-only="1" aria-label="보너스 주기"><span class="tm-ico" aria-hidden="true">🎁</span><span class="tm-label">보너스 주기</span></button>
         <button type="button" class="tab-mini head-sched" data-action="pay" data-parent-only="1" aria-label="이번 달 용돈 정산하기"><span class="tm-ico" aria-hidden="true">💵</span><span class="tm-label">정산하기</span></button>
         <button type="button" class="tab-mini head-sched" data-action="open-settings" data-parent-only="1" aria-label="부모님 설정 열기"><span class="tm-ico" aria-hidden="true">⚙️</span><span class="tm-label">부모님 설정</span></button>
       </div>
@@ -5809,6 +5810,24 @@ var MONTH_BONUS_STUDY = [[20, 2000], [15, 1000]];
 var MONTH_BONUS_MORNING = [[30, 1000], [20, 500]];
 var MONTH_BONUS_SPACE = [[4, 1000], [2, 500]];
 var WEEK_MAX = WEEK_MAX_STUDY_ALL + 3000; // 6,200 (공부 2,500 + 아침 700 + 가족 미션·미니알바 주간 상한 FAMILY_WEEK_MAX 3,000)
+function syncRewardSettings(){
+  var s = (typeof state === 'object' && state && state.settings) ? state.settings : {};
+  var n = function(v, d, lo, hi){
+    var x = Number(v);
+    if(!isFinite(x) || v === '' || v == null) return d;
+    return Math.min(hi, Math.max(lo, Math.round(x)));
+  };
+  HUNDRED_AMOUNT = n(s.hundredAmount, 5000, 100, 100000);
+  REWARD_DAILY = n(s.studyDaily, 500, 100, 50000);
+  MORNING_MONEY = n(s.morningMoney, 100, 0, 10000);
+  WEEK_MAX_STUDY = REWARD_DAILY * STUDY_WEEK_GOALS;
+  WEEK_MAX_MORNING = MORNING_MONEY * 7;
+  WEEK_MAX_STUDY_ALL = WEEK_MAX_STUDY + WEEK_MAX_MORNING;
+  WEEK_MAX = WEEK_MAX_STUDY_ALL + 3000;
+  MONTH_BONUS_STUDY = [[n(s.bs2n, 20, 1, 31), n(s.bs2w, 2000, 0, 50000)], [n(s.bs1n, 15, 1, 31), n(s.bs1w, 1000, 0, 50000)]];
+  MONTH_BONUS_MORNING = [[n(s.bm2n, 30, 1, 31), n(s.bm2w, 1000, 0, 50000)], [n(s.bm1n, 20, 1, 31), n(s.bm1w, 500, 0, 50000)]];
+  MONTH_BONUS_SPACE = [[n(s.bp2n, 4, 1, 6), n(s.bp2w, 1000, 0, 50000)], [n(s.bp1n, 2, 1, 6), n(s.bp1w, 500, 0, 50000)]];
+}
 
 /* 🏫📚🌱 매일 공부 분류 — 엄마가 넣은 항목을 이 세 묶음으로 보여 준다 */
 var STUDY_CATS = [
@@ -12375,13 +12394,14 @@ function monthBonusBlockHtml(kidKey, key){
   rows.forEach(function(x){ if(x.key === key) r = x; });
   if(!r || !MNB_INLINE_HEAD[key]) return '';
   var pct = r.amount ? 100 : Math.max(4, Math.min(100, Math.round(r.count / r.top * 100)));
+  var t1 = r.tiers[1] || r.tiers[0], t0 = r.tiers[0];
   var tierHtml = '';
   if(key === 'morning'){
-    tierHtml = '<span style="white-space:nowrap">20일 +500원 · 30일 +1,000원 🎉</span>';
+    tierHtml = '<span style="white-space:nowrap">' + t1[0] + '일 +' + fmt(t1[1]) + ' · ' + t0[0] + '일 +' + fmt(t0[1]) + ' 🎉</span>';
   }else if(key === 'space'){
-    tierHtml = '<span style="white-space:nowrap">2주 +500원 · 4주 +1,000원 🎉</span>';
+    tierHtml = '<span style="white-space:nowrap">' + t1[0] + '주 +' + fmt(t1[1]) + ' · ' + t0[0] + '주 +' + fmt(t0[1]) + ' 🎉</span>';
   }else{
-    tierHtml = '<span style="white-space:nowrap">월 15회 +1,000원 · 20회 +2,000원 보너스 🎉</span>';
+    tierHtml = '<span style="white-space:nowrap">월 ' + t1[0] + '회 +' + fmt(t1[1]) + ' · ' + t0[0] + '회 +' + fmt(t0[1]) + ' 보너스 🎉</span>';
   }
   return '<div class="mnb-inline' + (r.amount ? ' done' : '') + '" data-mb-key="' + key + '">' +
       '<div class="mnb-inline-h"><b>' + MNB_INLINE_HEAD[key] + '</b>' +
@@ -14793,9 +14813,9 @@ function rewardGuideMoneyPageHtml(kidKey){
         '<span class="rgd-ribbon-pill">' + rgdArt('moCoins', 'ico') + ' 이번 주 용돈은 최대 <b>' + fmt(WEEK_MAX) + '</b>!</span>' +
       '</div>' +
       '<div class="rgd-pillars">' +
-        '<div class="rgd-pil"><span class="rgd-pil-ico">' + rgdArt('wkStudy') + '</span><span class="rgd-pil-lbl">공부</span><b class="rgd-pil-val">' + fmt(WEEK_MAX_STUDY) + '</b><span class="rgd-pil-sub">500원 × 5회</span></div>' +
+        '<div class="rgd-pil"><span class="rgd-pil-ico">' + rgdArt('wkStudy') + '</span><span class="rgd-pil-lbl">공부</span><b class="rgd-pil-val">' + fmt(WEEK_MAX_STUDY) + '</b><span class="rgd-pil-sub">' + fmt(REWARD_DAILY) + ' × ' + STUDY_WEEK_GOALS + '회</span></div>' +
         '<span class="rgd-plus">+</span>' +
-        '<div class="rgd-pil green"><span class="rgd-pil-ico">' + rgdArt('wkMorning') + '</span><span class="rgd-pil-lbl">아침 습관</span><b class="rgd-pil-val">' + fmt(WEEK_MAX_MORNING) + '</b><span class="rgd-pil-sub"><em>오전 12시 전</em> 100원</span></div>' +
+        '<div class="rgd-pil green"><span class="rgd-pil-ico">' + rgdArt('wkMorning') + '</span><span class="rgd-pil-lbl">아침 습관</span><b class="rgd-pil-val">' + fmt(WEEK_MAX_MORNING) + '</b><span class="rgd-pil-sub"><em>오전 12시 전</em> ' + fmt(MORNING_MONEY) + '</span></div>' +
         '<span class="rgd-plus">+</span>' +
         '<div class="rgd-pil purple"><span class="rgd-pil-ico">' + ico3d('handshake','i3d-26') + '</span><span class="rgd-pil-lbl">가족·미니알바</span><b class="rgd-pil-val">' + fmt(FAMILY_WEEK_MAX) + '</b><span class="rgd-pil-sub">스스로·함께·알바</span></div>' +
       '</div>' +
@@ -14804,7 +14824,7 @@ function rewardGuideMoneyPageHtml(kidKey){
       '</div>' +
       '<div class="rgd-split2">' +
         '<div class="rgd-mini"><b>' + rgdArt('wkCal', 'ico') + ' 달력 월에 따라</b><small>일수(28·30·31일)와 주 수(4·5주)에 따라 월 최대 금액이 달라져요</small></div>' +
-        '<div class="rgd-mini pink"><b>💯 100점 맞았어요!</b><small>100점 현금(+5,000원)과 엄마·아빠 보너스(무한대)는 별도로 추가됩니다!</small></div>' +
+        '<div class="rgd-mini pink"><b>💯 100점 맞았어요!</b><small>100점 현금(+' + fmt(HUNDRED_AMOUNT) + ')과 엄마·아빠 보너스(무한대)는 별도로 추가됩니다!</small></div>' +
       '</div>' +
     '</div>' +
     '<div class="rgd-infocard month">' +
@@ -14816,18 +14836,18 @@ function rewardGuideMoneyPageHtml(kidKey){
       '<table class="rgd-tbl" aria-label="이달 용돈 최대치 표">' +
         '<thead><tr><th>항목</th><th>이달 계산 (' + mmax.weeks + '주)</th><th>월 최대</th></tr></thead>' +
         '<tbody>' +
-          '<tr><td>🤝 <b>FAMILY</b></td><td>주 3,000원 × ' + mmax.weeks + '주</td><td><b>' + fmt(mmax.family) + '</b></td></tr>' +
-          '<tr><td>📚 <b>STUDY</b></td><td>주 2,500원 × ' + mmax.weeks + '주</td><td><b>' + fmt(WEEK_MAX_STUDY * mmax.weeks) + '</b></td></tr>' +
-          '<tr><td>☀️ <b>아침 습관</b><small>오전 12시 전 · 주 최대 700원</small></td><td>주 700원 × ' + mmax.weeks + '주</td><td><b>' + fmt(WEEK_MAX_MORNING * mmax.weeks) + '</b></td></tr>' +
-          '<tr><td>📚 <b>숙제 완료 보너스</b><small>월 15회 +1,000 · 20회 +2,000</small></td><td>20회 달성</td><td><b>' + fmt(MONTH_BONUS_STUDY[0][1]) + '</b></td></tr>' +
-          '<tr><td>☀️ <b>아침 습관 보너스</b><small>월 20일 +500 · 30일 +1,000</small></td><td>' + (dim >= 30 ? '30일 달성' : '20일 달성') + '</td><td><b>' + fmt(mmax.morningBonus) + '</b></td></tr>' +
-          '<tr><td>✨ <b>MY SPACE 보너스</b><small>2주 +500원 · 4주 +1,000원</small></td><td>4주 완성</td><td><b>' + fmt(MONTH_BONUS_SPACE[0][1]) + '</b></td></tr>' +
+          '<tr><td>🤝 <b>FAMILY</b></td><td>주 ' + fmt(FAMILY_WEEK_MAX) + ' × ' + mmax.weeks + '주</td><td><b>' + fmt(mmax.family) + '</b></td></tr>' +
+          '<tr><td>📚 <b>STUDY</b></td><td>주 ' + fmt(WEEK_MAX_STUDY) + ' × ' + mmax.weeks + '주</td><td><b>' + fmt(WEEK_MAX_STUDY * mmax.weeks) + '</b></td></tr>' +
+          '<tr><td>☀️ <b>아침 습관</b><small>오전 12시 전 · 주 최대 ' + fmt(WEEK_MAX_MORNING) + '</small></td><td>주 ' + fmt(WEEK_MAX_MORNING) + ' × ' + mmax.weeks + '주</td><td><b>' + fmt(WEEK_MAX_MORNING * mmax.weeks) + '</b></td></tr>' +
+          '<tr><td>📚 <b>숙제 완료 보너스</b><small>월 ' + MONTH_BONUS_STUDY[1][0] + '회 +' + fmt(MONTH_BONUS_STUDY[1][1]) + ' · ' + MONTH_BONUS_STUDY[0][0] + '회 +' + fmt(MONTH_BONUS_STUDY[0][1]) + '</small></td><td>' + MONTH_BONUS_STUDY[0][0] + '회 달성</td><td><b>' + fmt(MONTH_BONUS_STUDY[0][1]) + '</b></td></tr>' +
+          '<tr><td>☀️ <b>아침 습관 보너스</b><small>월 ' + MONTH_BONUS_MORNING[1][0] + '일 +' + fmt(MONTH_BONUS_MORNING[1][1]) + ' · ' + MONTH_BONUS_MORNING[0][0] + '일 +' + fmt(MONTH_BONUS_MORNING[0][1]) + '</small></td><td>' + (dim >= MONTH_BONUS_MORNING[0][0] ? MONTH_BONUS_MORNING[0][0] + '일 달성' : MONTH_BONUS_MORNING[1][0] + '일 달성') + '</td><td><b>' + fmt(mmax.morningBonus) + '</b></td></tr>' +
+          '<tr><td>✨ <b>MY SPACE 보너스</b><small>' + MONTH_BONUS_SPACE[1][0] + '주 +' + fmt(MONTH_BONUS_SPACE[1][1]) + ' · ' + MONTH_BONUS_SPACE[0][0] + '주 +' + fmt(MONTH_BONUS_SPACE[0][1]) + '</small></td><td>' + MONTH_BONUS_SPACE[0][0] + '주 완성</td><td><b>' + fmt(MONTH_BONUS_SPACE[0][1]) + '</b></td></tr>' +
           '<tr class="tot"><td>이달 총합</td><td>' + monNum + '월 (' + mmax.weeks + '주 기준)</td><td>' + fmt(mmax.total) + '</td></tr>' +
         '</tbody>' +
       '</table>' +
       '<div class="rgd-max-banner">' +
         '<div class="rgd-max-l">' + rgdArt('wkTrophy', 'xl') + '<div><b>📈 이번 달 완성 보너스</b><small>가장 높은 구간 하나만 지급해요</small></div></div>' +
-        '<span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#F472B6,#A855F7);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px -4px rgba(168,85,247,.5)">최대 +4,000원</span>' +
+        '<span style="display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#F472B6,#A855F7);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px -4px rgba(168,85,247,.5)">최대 +' + fmt(MONTH_BONUS_STUDY[0][1] + MONTH_BONUS_MORNING[0][1] + MONTH_BONUS_SPACE[0][1]) + '</span>' +
         '<img class="rgd-kid-peek" src="' + avImg + '" alt="" aria-hidden="true">' +
       '</div>' +
     '</div>';
@@ -15508,8 +15528,8 @@ function rewardKidCardHtml(kidKey, primary, multi){
     '</div>' +
     '</div>' +
 
-    /* 👩‍💼 🧔 보너스 주기 (엄마 전용) — 요약 박스 바로 아래 */
-    '<div class="bonus-box" id="' + kidId('bonusBox') + '" data-parent-only="1" data-bonus-scope="' + kidKey + '" aria-label="' + name + ' 엄마 아빠 보너스">' +
+    /* 👩‍💼 🧔 보너스 주기 (엄마 전용) — REWARD 상단 버튼으로 새창에서 열도록 숨김 (#19776) */
+    '<div class="bonus-box" id="' + kidId('bonusBox') + '" data-parent-only="1" data-bonus-scope="' + kidKey + '" aria-label="' + name + ' 엄마 아빠 보너스" hidden>' +
       '<div class="bonus-box-h"><span aria-hidden="true">' + ico3d('gift','i3d-22') + '</span><b>' + name + ' 보너스 주기</b></div>' +
       bonusTabs +
       '<div class="bonus-pane" data-who="mom"' + (bwho === 'mom' ? '' : ' hidden') + '>' + bonusRow('mom', '👩‍💼', '엄마 보너스', st.mom) + '</div>' +
@@ -15542,7 +15562,7 @@ var PM_BONUS_TARGET = 'seonwoo';
 function pmTargetSet(kidKey){
   if(kidKey !== 'seonwoo' && kidKey !== 'jiwoo') return;
   PM_BONUS_TARGET = kidKey;
-  var box = document.querySelector('#walletStack .bonus-box');
+  var box = document.querySelector('#modalRoot .bonus-box') || document.querySelector('#walletStack .bonus-box');
   if(!box) return;
   box.querySelectorAll('.pm-target').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-kid') === kidKey);
@@ -15635,6 +15655,21 @@ function parentBonusCardHtml(){
       '<p class="bonus-hint">대상 아이를 고르고 금액을 넣어 주세요 · 이번 주에 새로 정해요 (0원으로 지우면 취소)</p>' +
     '</div>' +
   '</section>';
+}
+function openBonusModal(){
+  if(isKidMode()) return;
+  if(editScopeNow() !== 'all' && (state.current === 'seonwoo' || state.current === 'jiwoo')){
+    PM_BONUS_TARGET = state.current;
+  }
+  var cardHtml = parentBonusCardHtml().replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
+  openModal(
+    '<h2 class="modal-title">🎁 보너스 주기</h2>' +
+    cardHtml +
+    '<div class="modal-actions">' +
+      '<button type="button" class="btn btn-ghost" data-action="close-modal">닫기</button>' +
+    '</div>'
+  );
+  pmTargetSet(PM_BONUS_TARGET);
 }
 /* 💯 100점 현금 요청 박스 — 보너스 주기 카드 안 (#v25) */
 function hundredCashBoxHtml(){
@@ -19963,6 +19998,7 @@ function renderHome(){
 }
 
 function renderAll(){
+  syncRewardSettings();
   renderTabs();
   renderHome();
   renderHeroHead();
@@ -21411,33 +21447,29 @@ function openSettings(){
     '</div>' +
 
     '<div class="set-section">' +
-      '<div class="set-h">🏆 MY SPACE 누적 도장 리워드 <span class="set-hint">도장 차감 없음</span></div>' +
-      '<div class="set-road">' + stampMilestones().map(function(r){ return stampPillHtml(r, -1, -1); }).join('') + '</div>' +
-      '<p class="set-hint" style="margin-top:2px">1,000도장이 한 사이클이에요. <b>100 · 400 · 700개는 1,000원, 200 · 500 · 800개는 2,000원 사용권</b>, <b>300 · 600 · 900개는 책 1권 📚</b>, <b>1,000개는 FUN PASS 10,000원 🎟️</b>. 1,000개를 채우면 새 사이클이 시작돼요.</p>' +
-      '<p class="set-hint">사용처: 빵꾸똥꾸문구점 · 다이소 · 편의점 · 올리브영 등에서 사용할 수 있어요.</p>' +
-      '<div class="set-stamp-now">' + KID_DEFS.map(function(kd){
-        var t = totalStamps(kd.key);
-        var nx = nextStampMilestone(t);
-        return kidAvHtml(kd.key) + ' ' + esc(kd.name) + ' <b>' + numFmt(t) + '개</b> · 다음 ' + numFmt(nx) + '개 → ' + esc(stampRewardOf(nx).title);
-      }).join('<br>') + '</div>' +
-      '<div class="set-funpass">' +
-        '<div class="set-h" style="margin-top:6px">🎟️ FUN PASS 사용 <span class="set-hint">1,000도장 달성 · 10,000원</span></div>' +
-        '<p class="set-hint" style="margin:0 0 2px">1,000도장 사이클을 채울 때마다 아이별 1회, <b>10,000원 FUN PASS</b>를 쓸 수 있어요. 쓴 뒤에 되돌리면 다시 사용 전으로 돌아갑니다.</p>' +
-        KID_DEFS.map(function(kd){
-          var fp = funpassInfo(kd.key);
-          var stTxt = fp.used
-            ? '사용 완료 · ' + fp.amountText
-            : (fp.available ? '사용 가능 · ' + fp.amountText : '1,000도장까지 ' + numFmt(Math.max(0, STAMP_CYCLE - stampCyclePos(totalStamps(kd.key)))) + '개 남음');
-          return '<div class="set-row"><span><b>' + kidAvHtml(kd.key) + ' ' + esc(kd.name) + '</b> · ' + esc(stTxt) +
-            '<br><span class="muted" style="font-size:10px;font-weight:700">1,000도장 달성 ' + numFmt(fp.earned) + '회 · FUN PASS는 사이클마다 1회</span>' +
-            '</span><span class="set-input">' +
-              (fp.used
-                ? '<button class="btn btn-ghost btn-sm" data-action="funpass-use" data-kid="' + kd.key + '" data-used="0">되돌리기</button>'
-                : (fp.available
-                    ? '<button class="btn btn-soft btn-sm" data-action="funpass-use" data-kid="' + kd.key + '" data-used="1">사용 완료</button>'
-                    : '<span class="muted" style="font-size:10px;font-weight:800">1,000도장 전</span>')) +
-            '</span></div>';
-        }).join('') +
+      '<div class="set-h">💰 용돈 · 보너스 금액 설정 <span class="set-hint">바꾸면 바로 반영돼요</span></div>' +
+      '<div class="set-grid">' +
+        '<label class="set-field">💯 100점 맞았어요 (원)' +
+          '<input type="number" min="100" max="100000" step="500" value="' + HUNDRED_AMOUNT + '" data-set="hundredAmount"></label>' +
+        '<label class="set-field">📚 공부 하루 보상 (원)' +
+          '<input type="number" min="100" max="50000" step="100" value="' + REWARD_DAILY + '" data-set="studyDaily"></label>' +
+        '<label class="set-field">☀️ 아침 미션 (원)' +
+          '<input type="number" min="0" max="10000" step="100" value="' + MORNING_MONEY + '" data-set="morningMoney"></label>' +
+      '</div>' +
+      '<div class="set-h" style="margin-top:8px">🎁 월간 보너스 기준 · 금액</div>' +
+      '<div class="set-grid">' +
+        '<label class="set-field">☀️ 아침 1단계 (일 / 원)' +
+          '<div style="display:flex;gap:4px"><input type="number" min="1" max="31" value="' + MONTH_BONUS_MORNING[1][0] + '" data-set="bm1n" style="width:56px"><input type="number" min="0" max="50000" step="100" value="' + MONTH_BONUS_MORNING[1][1] + '" data-set="bm1w"></div></label>' +
+        '<label class="set-field">☀️ 아침 2단계 (일 / 원)' +
+          '<div style="display:flex;gap:4px"><input type="number" min="1" max="31" value="' + MONTH_BONUS_MORNING[0][0] + '" data-set="bm2n" style="width:56px"><input type="number" min="0" max="50000" step="100" value="' + MONTH_BONUS_MORNING[0][1] + '" data-set="bm2w"></div></label>' +
+        '<label class="set-field">✨ MY SPACE 1단계 (주 / 원)' +
+          '<div style="display:flex;gap:4px"><input type="number" min="1" max="6" value="' + MONTH_BONUS_SPACE[1][0] + '" data-set="bp1n" style="width:56px"><input type="number" min="0" max="50000" step="100" value="' + MONTH_BONUS_SPACE[1][1] + '" data-set="bp1w"></div></label>' +
+        '<label class="set-field">✨ MY SPACE 2단계 (주 / 원)' +
+          '<div style="display:flex;gap:4px"><input type="number" min="1" max="6" value="' + MONTH_BONUS_SPACE[0][0] + '" data-set="bp2n" style="width:56px"><input type="number" min="0" max="50000" step="100" value="' + MONTH_BONUS_SPACE[0][1] + '" data-set="bp2w"></div></label>' +
+        '<label class="set-field">📚 공부 1단계 (회 / 원)' +
+          '<div style="display:flex;gap:4px"><input type="number" min="1" max="31" value="' + MONTH_BONUS_STUDY[1][0] + '" data-set="bs1n" style="width:56px"><input type="number" min="0" max="50000" step="100" value="' + MONTH_BONUS_STUDY[1][1] + '" data-set="bs1w"></div></label>' +
+        '<label class="set-field">📚 공부 2단계 (회 / 원)' +
+          '<div style="display:flex;gap:4px"><input type="number" min="1" max="31" value="' + MONTH_BONUS_STUDY[0][0] + '" data-set="bs2n" style="width:56px"><input type="number" min="0" max="50000" step="100" value="' + MONTH_BONUS_STUDY[0][1] + '" data-set="bs2w"></div></label>' +
       '</div>' +
     '</div>' +
 
@@ -21760,12 +21792,12 @@ function editAcademyModal(id, kidArg, mkArg){
   openModal(
     '<h2 class="modal-title">✏️ 학원 일정 수정</h2>' +
     '<p class="modal-sub">' + kidAvHtml(kd.key) + ' ' + esc(kd.name) + ' · ' + monthTitle(found.month) + '</p>' +
-    '<div class="edit-ac-kids" style="display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 11px;border-radius:12px;background:#F4F7FC;border:1px solid #E2EAF5">' +
-      '<span style="font-size:11.5px;font-weight:800;color:#64748B">적용 대상</span>' +
-      '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer">' +
+    '<div class="edit-ac-kids" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0 0 10px;padding:7px 11px;border-radius:12px;background:#F4F7FC;border:1px solid #E2EAF5">' +
+      '<span style="font-size:11.5px;font-weight:800;color:#64748B;white-space:nowrap">적용 대상</span>' +
+      '<label style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer;white-space:nowrap">' +
         '<input type="checkbox" id="editAcKidSeonwoo"' + ((isAllScope || found.kid === 'seonwoo') ? ' checked' : '') + '>' + kidAvHtml('seonwoo') + ' 선우' +
       '</label>' +
-      '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer">' +
+      '<label style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer;white-space:nowrap">' +
         '<input type="checkbox" id="editAcKidJiwoo"' + ((isAllScope || found.kid === 'jiwoo') ? ' checked' : '') + '>' + kidAvHtml('jiwoo') + ' 지우' +
       '</label>' +
     '</div>' +
@@ -22890,6 +22922,7 @@ document.addEventListener('click', function(e){
     case 'stamp-rewards': openStampRewards(); break;
     case 'reward-history-all': rewardHistoryOpen = !rewardHistoryOpen; renderRewardOverview(); break;
     case 'stamp-to-myspace': closeModal(); setActiveTab('myspace'); break;
+    case 'open-bonus-modal': openBonusModal(); break;
     case 'pay':
       /* 💵 헤더의 정산하기 — 아이를 안 정했으면(전체 보기) 고를 수 있게 (#13883) */
       if(target.getAttribute('data-kid')) payKid(target.getAttribute('data-kid'), target.getAttribute('data-reopen') === '1');
@@ -23500,6 +23533,18 @@ document.addEventListener('change', function(e){
     else if(key === 'stampReward'){
       // 누적 도장 리워드는 고정 로드맵(#481)으로 운영 — 예전 저장값만 정리
       delete state.settings.stampReward;
+      renderAll();
+    }
+    else if(/^(hundredAmount|studyDaily|morningMoney|bm1n|bm1w|bm2n|bm2w|bp1n|bp1w|bp2n|bp2w|bs1n|bs1w|bs2n|bs2w)$/.test(key)){
+      var bounds = {
+        hundredAmount:[5000,100,100000], studyDaily:[500,100,50000], morningMoney:[100,0,10000],
+        bm1n:[20,1,31], bm1w:[500,0,50000], bm2n:[30,1,31], bm2w:[1000,0,50000],
+        bp1n:[2,1,6], bp1w:[500,0,50000], bp2n:[4,1,6], bp2w:[1000,0,50000],
+        bs1n:[15,1,31], bs1w:[1000,0,50000], bs2n:[20,1,31], bs2w:[2000,0,50000]
+      }[key];
+      state.settings[key] = num(t.value, bounds[0], bounds[1], bounds[2]);
+      t.value = state.settings[key];
+      syncRewardSettings();
       renderAll();
     }
     saveState();
