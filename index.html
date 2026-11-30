@@ -758,7 +758,9 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-item.ac-tl-card.stop-card .ac-emo-img{width:24px;height:24px}
 .ac-item.ac-tl-card.stop-card .ac-emo-lg{font-size:17px}
 .ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main b{font-size:12.5px}
-.ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main small{font-size:10.5px}
+.ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main{flex-direction:row;align-items:baseline;flex-wrap:nowrap;gap:6px;min-width:0}
+.ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main b{font-size:12.5px;white-space:nowrap;flex:0 0 auto}
+.ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ac-item.ac-tl-card.ac-theme-lav{background:linear-gradient(180deg,#FAF7FF,#F3ECFF);border-color:#E5D5FD}
 .ac-item.ac-tl-card.ac-theme-sky{background:linear-gradient(180deg,#D6EAFF,#BBD9FF);border-color:#7EB6FA}
 .ac-item.ac-tl-card.ac-theme-mint{background:linear-gradient(180deg,#F2FCF5,#E7F9ED);border-color:#BEE9CE}
@@ -5313,9 +5315,10 @@ body.mode-kid .home-more{display:none}
       </div>
       <div class="cal-grid" id="famCalGrid" role="group" aria-label="가족 일정 달력"></div>
       <div class="cal-day" id="famCalDay"></div>
-      <!-- ✏️ 달력 바로 아래 — 「일정 고치기」와 똑같은 상세 폼을 접지 않고 펼쳐 둔다 (#v37 · IMG_9908) -->
-      <div class="fam-form ev-edit-form" id="famCalForm" data-parent-only="1" hidden>
-        <div class="fam-form-head">➕ 가족 일정 추가 <small>부모님 화면에서만 넣을 수 있어요</small></div>
+      <!-- ✏️ 달력 바로 아래 — ➕ 학원·셔틀 동선 추가처럼 접고 펼 수 있는 가족 일정 추가 -->
+      <details class="ac-add" id="famAddPanel" data-parent-only="1" style="margin:10px 0 0">
+        <summary>➕ 가족 일정 추가 <small>부모님 화면</small></summary>
+        <div class="fam-form ev-edit-form" id="famCalForm">
         <div id="famEvIconPick"></div>
         <label class="set-field">일정 이름<input type="text" id="famEvTitle" maxlength="30" placeholder="예: 현장학습" aria-label="일정 이름"></label>
         <div class="fam-form-row fam-date-row">
@@ -5349,7 +5352,8 @@ body.mode-kid .home-more{display:none}
           </div>
         <label class="set-field">메모<input type="text" id="famEvNote" maxlength="60" placeholder="메모 (선택)" aria-label="일정 메모"></label>
         <button type="button" class="btn btn-primary" data-action="add-family-event">추가</button>
-      </div>
+        </div>
+      </details>
     </section>
     </section>
 
@@ -5576,8 +5580,8 @@ body.mode-kid .home-more{display:none}
 
     <div class="rwd-pagetabs study-pagetabs" id="studyPageTabs" role="tablist" aria-label="스터디 페이지 전환">
       <button type="button" class="rwd-pagetab on" data-action="study-page" data-page="1" role="tab" aria-selected="true">🎯 오늘의 학습</button>
-      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="2" role="tab" aria-selected="false">💯 100점 맞았어요!</button>
-      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="3" role="tab" aria-selected="false">⏱️ 타이머</button>
+      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="2" role="tab" aria-selected="false">⏱️ 타이머</button>
+      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="3" role="tab" aria-selected="false">💯 100점 맞았어요!</button>
     </div>
     <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17289) -->
     <div class="sched-kidbar-slot" id="studyKidBarSlot"></div>
@@ -5618,6 +5622,37 @@ body.mode-kid .home-more{display:none}
     </div>
     </div>
     <div class="rwd-page" data-study-page="2">
+      <!-- ⏱️ 타이머 — 페이지로 옮겼다 (#16628) -->
+      <section class="card" id="timerCard" aria-label="타이머">
+        <div class="tt-modal">
+          <div class="tt-full-head"><b>⏱ <span id="timerFullLabel">집중 25분</span></b></div>
+          <span class="tt-dial tt-dial-lg" id="timerDialFull" role="slider" tabindex="0" aria-label="타이머 시간 — 시계를 돌려 맞춰요" aria-valuemin="1" aria-valuemax="60"></span>
+          <div class="tt-full-time" id="timerTimeFull">25:00</div>
+          <p class="tt-hint">👆 시계를 손가락으로 원을 그리듯 돌리면 분이 바뀌어요</p>
+          <div class="tt-done" id="timerDoneFull" hidden>
+            <b>⏰ 시간 끝! 잘 집중했어요 🎉</b>
+            <button type="button" class="btn btn-soft btn-sm" data-action="timer-alarm-off">확인 / 알람 끄기</button>
+          </div>
+          <div class="presets presets-5" id="presetsFull">
+            <button class="chip" data-action="preset" data-min="5" data-label="집중">집중<br>5분</button>
+            <button class="chip" data-action="preset" data-min="10" data-label="정리">정리<br>10분</button>
+            <button class="chip" data-action="preset" data-min="15" data-label="독서">독서<br>15분</button>
+            <button class="chip" data-action="preset" data-min="25" data-label="공부">공부<br>25분</button>
+            <button class="chip" data-action="preset" data-min="30" data-label="집중">집중<br>30분</button>
+          </div>
+          <div class="custom-row">
+            <label for="customMin">직접 입력</label>
+            <input id="customMin" type="number" min="1" max="180" step="1" inputmode="numeric" placeholder="분">
+            <button class="btn btn-soft btn-sm" data-action="custom-timer">시작</button>
+          </div>
+          <div class="timer-actions">
+            <button class="btn btn-primary" data-action="timer-toggle" id="timerToggleFull">시작</button>
+            <button class="btn btn-ghost" data-action="timer-reset">초기화</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="rwd-page" data-study-page="3">
     <!-- 💯 100점 맞았어요 · 아빠 보너스 5,000원 (#2532) -->
     <section class="card hundred" id="hundredCard" aria-label="100점 맞았어요">
       <div class="card-head">
@@ -5657,37 +5692,6 @@ body.mode-kid .home-more{display:none}
       <div class="hundred-list" id="hundredList"></div>
     </section>
     </div>
-    <div class="rwd-page" data-study-page="3">
-      <!-- ⏱️ 타이머 — 페이지로 옮겼다 (#16628) -->
-      <section class="card" id="timerCard" aria-label="타이머">
-        <div class="tt-modal">
-          <div class="tt-full-head"><b>⏱ <span id="timerFullLabel">집중 25분</span></b></div>
-          <span class="tt-dial tt-dial-lg" id="timerDialFull" role="slider" tabindex="0" aria-label="타이머 시간 — 시계를 돌려 맞춰요" aria-valuemin="1" aria-valuemax="60"></span>
-          <div class="tt-full-time" id="timerTimeFull">25:00</div>
-          <p class="tt-hint">👆 시계를 손가락으로 원을 그리듯 돌리면 분이 바뀌어요</p>
-          <div class="tt-done" id="timerDoneFull" hidden>
-            <b>⏰ 시간 끝! 잘 집중했어요 🎉</b>
-            <button type="button" class="btn btn-soft btn-sm" data-action="timer-alarm-off">확인 / 알람 끄기</button>
-          </div>
-          <div class="presets presets-5" id="presetsFull">
-            <button class="chip" data-action="preset" data-min="5" data-label="집중">집중<br>5분</button>
-            <button class="chip" data-action="preset" data-min="10" data-label="정리">정리<br>10분</button>
-            <button class="chip" data-action="preset" data-min="15" data-label="독서">독서<br>15분</button>
-            <button class="chip" data-action="preset" data-min="25" data-label="공부">공부<br>25분</button>
-            <button class="chip" data-action="preset" data-min="30" data-label="집중">집중<br>30분</button>
-          </div>
-          <div class="custom-row">
-            <label for="customMin">직접 입력</label>
-            <input id="customMin" type="number" min="1" max="180" step="1" inputmode="numeric" placeholder="분">
-            <button class="btn btn-soft btn-sm" data-action="custom-timer">시작</button>
-          </div>
-          <div class="timer-actions">
-            <button class="btn btn-primary" data-action="timer-toggle" id="timerToggleFull">시작</button>
-            <button class="btn btn-ghost" data-action="timer-reset">초기화</button>
-          </div>
-        </div>
-      </section>
-    </div>
     </div>
 
   </section>
@@ -5725,7 +5729,7 @@ body.mode-kid .home-more{display:none}
         <!-- 💎 이번 주 3페이지 스탬프 모아보기 (#v26)
              1장 스스로 체크 7일 · 2장 아침 미션 7일 · 3장 숙제 5일 — 좌우로 밀거나 탭으로 넘겨요
              HOME · MY SPACE · STUDY 의 컴팩트 스탬프판과 같은 기록을 본다 -->
-        <div id="rewardStampHome" hidden><div class="rwd-stamps" id="rewardStampStack" aria-label="이번 주 스탬프 모아보기"></div></div>
+        <div id="rewardStampHome"><div class="rwd-stamps" id="rewardStampStack" aria-label="이번 주 용돈 모아보기"></div></div>
 
         <!-- 📚 이번 달 완성 보너스는 각 스탬프판(💎 이번 주 스탬프 · HOME · MY SPACE · STUDY) 아래로 옮겼다 (#13783) -->
 
@@ -15627,7 +15631,7 @@ function rewardKidCardHtml(kidKey, primary, multi){
   };
 
   return '<section class="rwd-kid" id="walletCard' + sfx + '" data-wallet-kid="' + kidKey + '" aria-label="' + name + ' 리워드">' +
-    '<div class="rwd-kidhead">' +
+    '<div class="rwd-kidhead" role="button" tabindex="0" data-action="scroll-week-money" data-kid="' + kidKey + '" style="cursor:pointer" aria-label="' + name + ' 이번 주 용돈 표로 이동">' +
       '<span class="wk-who" style="--kc:' + kd.color + '">' + name + '</span>' +
       '<p class="rwd-kidline" id="' + kidId('walletSub') + '">' + kidAvHtml(kd.key) + ' 이번 주 ' + fmt(st.grand) + ' · 공부·아침 ' + fmt(st.total) + ' / ' + fmt(WEEK_MAX_STUDY_ALL) + '</p>' +
     '</div>' +
@@ -16106,29 +16110,12 @@ function moneyCardHtml(kidKey, multi){
 
 function renderRewardStampCards(){
   var box = $('#rewardStampStack');
-  if(box) box.innerHTML = '';
-  var sh = $('#rewardStampHome');
-  if(sh) sh.hidden = true;
-  return;
+  if(!box) return;
   var keys = rewardKidKeys();
   var multi = keys.length > 1;
-  /* 💎 이번 주 스탬프 카드 → 바로 아래 💰 이번 주 용돈 카드 (쌍둥이, #v28) */
+  /* 💎 이번 주 스탬프 카드는 제거하고 💰 이번 주 용돈 카드만 표시 */
   box.innerHTML = keys.map(function(k){
-    var kd = kidDef(k);
-    var p1 = rwsPageOf(k, 1), p2 = rwsPageOf(k, 2), p3 = rwsPageOf(k, 3);
-    var weekN = weekStamps(k);
-    return '<section class="rws-card" data-kid="' + k + '" data-card="stamp" data-page="1" aria-label="' + esc(kd.name) + ' 이번 주 스탬프">' +
-      '<div class="rws-head">' +
-        '<b>💎 이번 주 스탬프</b>' +
-        (multi ? '<span class="rws-kid">' + kidAvHtml(k) + esc(kd.name) + '</span>' : '') +
-        '<span class="rws-total">이번 주 ' + numFmt(weekN) + '개</span>' +
-      '</div>' +
-      '<div class="rws-tabs" role="tablist" aria-label="스탬프판 고르기">' +
-        rwsTabHtml(k, 1, '🌞 아침 미션') + rwsTabHtml(k, 2, '🌟 스스로 체크') + rwsTabHtml(k, 3, '📚 숙제') +
-      '</div>' +
-      '<div class="rws-view"><div class="rws-track" data-kid="' + k + '">' + p1.html + p2.html + p3.html + '</div></div>' +
-      '<div class="rws-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
-    '</section>' + moneyCardHtml(k, multi);
+    return moneyCardHtml(k, multi);
   }).join('');
 }
 /* 1·2·3장 — 탭을 누르면 그 장으로, 손으로 밀면 스크롤이 따라온다
@@ -16212,9 +16199,9 @@ function renderWallet(){
     renderRewardGuidePages();
     return;
   }
-  /* 아이를 고른 보기에서는 요약만 보이게 (#rewardStampHome 제거됨) */
+  /* 아이를 고른 보기에서는 다시 보이게 */
   var shOne = $('#rewardStampHome'), ovOne = $('#rewardOverview');
-  if(shOne) shOne.hidden = true;
+  if(shOne) shOne.hidden = false;
   if(ovOne) ovOne.hidden = false;
   renderRewardGuidePages();
   var inputId = function(k, which){ return which + 'BonusInput' + (k === keys[0] ? '' : '--' + k); };
@@ -18625,9 +18612,10 @@ function renderFamilyCalendar(){
 
   renderFamCalDay(sel);
 
-  /* ➕ 가족 일정 추가 — 달력 바로 아래 상세 폼을 접지 않고 펼쳐 둔다 (#v37) */
-  var form = $('#famCalForm');
-  if(form) form.hidden = !isParentMode();
+  /* ➕ 가족 일정 추가 — 부모님 화면에서만 보이고 접고 펼 수 있게 */
+  var famPanel = $('#famAddPanel'), form = $('#famCalForm');
+  if(famPanel) famPanel.hidden = !isParentMode();
+  if(form) form.hidden = false;
   renderEvAddDisp();
   var dateEl = $('#famEvDate');
   if(dateEl && !dateEl.value) dateEl.value = sel;
@@ -22835,7 +22823,7 @@ function openTimerPanel(){
   /* ⏱️ 타이머는 STUDY 4페이지에서 바로 — 팝업 대신 페이지로 (#16628) */
   setActiveTab('study', { keepScroll: true });
   bindTimerPageDial();
-  setStudyPage(3);
+  setStudyPage(2);
   renderTimer();
   return;
 }
@@ -23069,6 +23057,12 @@ document.addEventListener('click', function(e){
     case 'space-page': setSpacePage(Number(target.getAttribute('data-page')) || 1); break;
     case 'goto-fun': gotoFunMission(); break;
     case 'rwd-money-page': setRewardMoneyPage(target.getAttribute('data-kid') || scopedKidKey(), Number(target.getAttribute('data-page'))); break;
+    case 'scroll-week-money': {
+      var mkKid = target.getAttribute('data-kid') || scopedKidKey();
+      var mc = document.querySelector('.rws-card.mny[data-kid="' + mkKid + '"]') || document.querySelector('.rws-card.mny');
+      if(mc && mc.scrollIntoView) mc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      break;
+    }
     case 'open-academy-tt': openAcademyTimetable(); break;
     case 'tt-month': TT_MODAL_MONTH = target.getAttribute('data-month'); renderAcademyTimetable(); break;
     case 'tt-tab': {
