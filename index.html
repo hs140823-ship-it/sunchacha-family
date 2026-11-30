@@ -21914,7 +21914,7 @@ function quickAdd(day){
   if(nameEl){ try{ nameEl.focus(); }catch(e){} }
 }
 function acFormTargetMonth(day){
-  if(typeof SCHED_PAGE !== 'undefined' && SCHED_PAGE === 0){
+  if(typeof SCHED_PAGE !== 'undefined' && SCHED_PAGE === 1){
     var d = (day === 0 || day) ? Number(day) : AC_VIEW_DAY;
     return monthKeyOf(acWeekDateOf(d, new Date(), AC_WEEK_OFFSET));
   }
@@ -23501,7 +23501,10 @@ function boot(){
   fetchWeather();
 
   var sel = $('#acDay');
-  if(sel && sel.options) sel.value = String(new Date().getDay());
+  if(sel && sel.options){
+    sel.value = String(new Date().getDay());
+    sel.addEventListener('change', updateAcFormHint);
+  }
   updateAcFormHint();
 
   if(!AUTH.locked && parentLocked()) openLockScreen();
