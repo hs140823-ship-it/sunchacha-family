@@ -723,6 +723,66 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 
 /* ---------- academy ---------- */
 .ac-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.ac-list.ac-tl{position:relative;padding-left:22px;gap:8px;list-style:none}
+.ac-list.ac-tl::before{content:"";position:absolute;left:7px;top:16px;bottom:18px;width:0;border-left:2px dashed #CBD5E1;pointer-events:none}
+.ac-list.ac-tl > li{position:relative}
+.ac-list.ac-tl > li.ac-tl-dot::before{
+  content:"";position:absolute;left:-20px;top:50%;transform:translateY(-50%);
+  width:11px;height:11px;border-radius:999px;border:2px solid #fff;
+  background:radial-gradient(circle at 35% 35%,#E2E8F0,#94A3B8);
+  box-shadow:0 2px 5px rgba(15,23,42,.14);z-index:1;pointer-events:none;
+}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-lav::before{background:radial-gradient(circle at 35% 35%,#E9D5FF,#A855F7)}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-sky::before{background:radial-gradient(circle at 35% 35%,#BFDBFE,#3B82F6)}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-mint::before,
+.ac-list.ac-tl > li.ac-tl-dot.end-home::before{background:radial-gradient(circle at 35% 35%,#BBF7D0,#22C55E)}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-peach::before{background:radial-gradient(circle at 35% 35%,#FED7AA,#F97316)}
+.ac-list.ac-tl > li.ac-tl-dot.veh::before{width:9px;height:9px;left:-19px;background:radial-gradient(circle at 35% 35%,#BAE6FD,#60A5FA)}
+.ac-item.ac-tl-card{
+  display:flex;flex-direction:column;align-items:stretch;gap:7px;
+  padding:10px 12px;border-radius:18px;
+  background:#F8FAFC;border:1.5px solid #E2E8F0;box-shadow:0 4px 12px -8px rgba(15,23,42,.18);
+  cursor:pointer;
+}
+.ac-item.ac-tl-card.ac-theme-lav{background:linear-gradient(180deg,#FAF7FF,#F3ECFF);border-color:#E5D5FD}
+.ac-item.ac-tl-card.ac-theme-sky{background:linear-gradient(180deg,#F5FAFF,#EAF4FF);border-color:#CBE2FC}
+.ac-item.ac-tl-card.ac-theme-mint{background:linear-gradient(180deg,#F2FCF5,#E7F9ED);border-color:#BEE9CE}
+.ac-item.ac-tl-card.ac-theme-peach{background:linear-gradient(180deg,#FFF9F3,#FFF1E4);border-color:#FCD9B6}
+.ac-item.ac-tl-card.next{box-shadow:0 6px 16px -8px rgba(59,130,246,.32);border-width:2px}
+.ac-tl-top{display:flex;align-items:center;gap:6px;min-width:0}
+.ac-tl-pill{
+  display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;
+  background:#E2E8F0;color:#334155;white-space:nowrap;
+}
+.ac-theme-lav .ac-tl-pill{background:#E9D5FF;color:#6B21A8}
+.ac-theme-sky .ac-tl-pill{background:#DBEAFE;color:#1D4ED8}
+.ac-theme-mint .ac-tl-pill{background:#D1FAE5;color:#047857}
+.ac-theme-peach .ac-tl-pill{background:#FFEDD5;color:#C2410C}
+.ac-tl-tag{
+  margin-left:auto;display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  font-size:10.5px;font-weight:900;background:#fff;color:#475569;border:1px solid rgba(15,23,42,.08);
+  white-space:nowrap;
+}
+.ac-theme-lav .ac-tl-tag{background:#EFE6FF;color:#7E22CE;border-color:#DFC8FE}
+.ac-theme-sky .ac-tl-tag{background:#E0EEFF;color:#1D4ED8;border-color:#C3DDFD}
+.ac-theme-mint .ac-tl-tag{background:#DCFCE7;color:#15803D;border-color:#BBEFD0}
+.ac-theme-peach .ac-tl-tag{background:#FFF0DF;color:#C2410C;border-color:#FBD3AD}
+.ac-tl-body{display:flex;align-items:center;gap:10px;min-width:0}
+.ac-emo-lg{font-size:26px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.08))}
+.ac-tl-body .ac-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-tl-body .ac-main b{font-size:15px;font-weight:900;color:#1E293B;letter-spacing:-.02em}
+.ac-tl-body .ac-main small{font-size:11.5px;color:#64748B;font-weight:700}
+.ac-tl-arrow{font-size:16px;font-weight:900;color:#94A3B8;flex:0 0 auto;margin-left:2px}
+.ac-list.ac-tl > li.ac-thin.end-home{
+  background:linear-gradient(180deg,#ECFDF3,#E1FAEB);border:1.5px solid #B7E8C9;
+  border-radius:18px;padding:10px 14px;justify-content:center;gap:6px;
+}
+.ac-list.ac-tl > li.ac-leg.veh{
+  align-self:stretch;width:100%;max-width:none;margin:1px 0;
+  background:#EEF5FD;border:1px solid #DCEBFA;border-radius:999px;
+  padding:5px 14px;font-size:11.5px;justify-content:center;
+}
 .ac-item{
   display:flex;align-items:center;gap:9px;
   padding:9px 10px;border-radius:14px;
@@ -5212,7 +5272,10 @@ body.mode-kid .home-more{display:none}
           <label class="set-field">종료일<input type="date" id="famEvEnd" aria-label="일정 종료일 (선택 · 비우면 하루)"></label>
         </div>
         <label class="set-field">시간<input type="time" id="famEvTime" aria-label="일정 시간 (선택)"></label>
-        <label class="set-field">표시 방식<select id="famEvDisp" aria-label="달력 표시 방식"></select></label>
+        <div class="fam-form-row fam-date-row">
+          <label class="set-field">표시 방식<select id="famEvDisp" aria-label="달력 표시 방식"></select></label>
+          <label class="set-field" id="famEvColorWrap" hidden>형광펜 색상<select id="famEvColor" aria-label="일정 색상"></select></label>
+        </div>
         <span class="fam-field-label">누구 일정인가요?</span>
         <div class="fam-pills" id="famEvPills" role="group" aria-label="일정 대상 골라기"></div>
         <div class="fam-selects-hidden" aria-hidden="true">
@@ -16372,10 +16435,10 @@ function acVehLegHtml(key, e, dir){
       var pIco = /^[\u{1F300}-\u{1FAFF}]/u.test(place) ? '' : (savedIco || (/주차장/.test(place) ? '🅿️' : '📍'));
       pre.push('<span class="ac-bus-place">' + pIco + esc(place) + '</span>');
     }
-    return '<li class="ac-leg veh veh-' + esc(key) + '">' + (pre.length ? pre.join(' ') + ' ' : '') + '↓ <b>' + m.icon + ' ' + esc(m.label) + '</b></li>';
+    return '<li class="ac-leg ac-tl-dot veh veh-' + esc(key) + '"><span aria-hidden="true">🕒</span> ' + (pre.length ? pre.join(' ') + ' ' : '') + '↓ <b>' + m.icon + ' ' + esc(m.label) + '</b></li>';
   }
   /* ↓ 화살표가 이미 아래로 가는 길을 나타내므로 「갈 때·올 때」 글자는 쓰지 않는다 (#13570) */
-  return '<li class="ac-leg veh">↓ <b>' + m.icon + ' ' + esc(m.label) + '</b></li>';
+  return '<li class="ac-leg ac-tl-dot veh">↓ <b>' + m.icon + ' ' + esc(m.label) + '</b></li>';
 }
 /* 학원 박스 안 이동 줄 — 위아래 차량 줄로 이미 보이는 한쪽짜리 줄은 겹치지 않게 뺄다 (#v31) */
 function acItemMoveLine(e){
@@ -16407,6 +16470,26 @@ function stopKindOf(a){
   if(a.stop === 'place' || a.emoji === '📍') return 'place';
   return '';
 }
+function acThemeOf(a, idx){
+  var nm = String((a && a.name) || '');
+  if(isHomeStop(nm)) return 'mint';
+  if(/영어|abc|잉글리시|파닉스/i.test(nm)) return 'lav';
+  if(/수학|셈|사고력|올림피아드/.test(nm)) return 'sky';
+  if(/책|독서|국어|논술|한글/.test(nm)) return 'mint';
+  if(/태권|축구|수영|농구|야구|테니스|복싱|미술|피아노|댄스|발레/.test(nm)) return 'peach';
+  var cycle = ['lav','sky','peach','mint'];
+  return cycle[(idx || 0) % cycle.length];
+}
+function acTagOf(a){
+  var nm = String((a && a.name) || '');
+  if(/영어|abc|잉글리시|파닉스/i.test(nm)) return '영어';
+  if(/수학|셈|사고력|올림피아드/.test(nm)) return '수학';
+  if(/책|독서|국어|논술/.test(nm)) return '독서';
+  if(/태권|축구|수영|농구|야구|테니스|복싱/.test(nm)) return '운동';
+  if(/미술|그리기/.test(nm)) return '미술';
+  if(/피아노|음악|댄스|발레/.test(nm)) return '예체능';
+  return '학원';
+}
 function acStopCardHtml(a, isNext){
   var kind = stopKindOf(a) || 'place';
   var home = (kind === 'home');
@@ -16421,15 +16504,23 @@ function acStopCardHtml(a, isNext){
   var userMemo = String((a && (entryMemo(a) || a.memo)) || '').trim();
   if(userMemo && memo && acMemoNorm(userMemo) === acMemoNorm(memo)) userMemo = '';
   var time = (a.start || a.end) ? fmtRangePretty(a) : '';
-  return '<li class="ac-item stop-card ' + (home ? 'home-stop' : 'place-stop') + (isNext ? ' next' : '') + '"' +
+  var theme = home ? 'ac-theme-mint' : '';
+  var subLine = [memo ? ((home ? '📍 ' : '') + memo) : '', userMemo ? ('📝 ' + userMemo) : ''].filter(Boolean).join(' · ');
+  return '<li class="ac-item ac-tl-card ac-tl-dot ' + theme + ' stop-card ' + (home ? 'home-stop' : 'place-stop') + (isNext ? ' next' : '') + '"' +
     ' data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" role="button" tabindex="0">' +
-    (time ? '<span class="ac-time">' + esc(time) + '</span>' : '') +
-    '<span class="ac-main"><b><span class="ac-ico" aria-hidden="true">' + ico + '</span> ' + esc(title) + '</b>' +
-      (memo ? '<small class="ac-place">' + (home ? '📍 ' : '') + esc(memo) + '</small>' : '') +
-      (userMemo ? '<small class="ac-memo">📝 ' + esc(userMemo) + '</small>' : '') +
-    '</span>' +
-    (isNext ? '<span class="ac-badge">다음</span>' : '') +
-    (isParentMode() ? '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" aria-label="' + esc(title) + ' 삭제">✕</button>' : '') +
+    '<div class="ac-tl-top">' +
+      (time ? '<span class="ac-tl-pill">' + esc(time) + '</span>' : '<span class="ac-tl-pill">' + (home ? '집 준비' : '경유') + '</span>') +
+      (isNext ? '<span class="ac-badge">다음</span>' : '') +
+      (home ? '<span class="ac-tl-tag">집</span>' : '') +
+      (isParentMode() ? '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" aria-label="' + esc(title) + ' 삭제">✕</button>' : '') +
+    '</div>' +
+    '<div class="ac-tl-body">' +
+      '<span class="ac-emo-lg" aria-hidden="true">' + ico + '</span>' +
+      '<span class="ac-main"><b>' + esc(home && title === '집' ? '집에서 간식먹고 준비해요!' : title) + '</b>' +
+        (subLine ? '<small class="ac-place">' + esc(subLine) + '</small>' : '') +
+      '</span>' +
+      '<span class="ac-tl-arrow" aria-hidden="true">›</span>' +
+    '</div>' +
   '</li>';
 }
 /* 🗓 SCHEDULE 요일 바 (#v36) — 화면에서만 쓰는 값, 새로 열면 오늘로 돌아온다 */
@@ -16532,7 +16623,7 @@ function renderAcademy(){
        · 가는 차는 학원 박스 위, 오는 차는 학원 박스 아래
        · 앞 학원의 「올 때」와 다음 학원의 「갈 때」가 같은 차면 한 번만
        · 갈아타는 날만 두 줄로 */
-    html += '<ul class="ac-list">';
+    html += '<ul class="ac-list ac-tl">';
     html += '<li class="ac-thin school">' + (off
       ? '🏠 집 · ' + esc(schoolOffName(offKey)) + '<small>학교 안 가는 날</small>'
       : '🏫 ' + esc(schoolNameOf(kidKey)) + (dismiss ? '<small>' + esc(dismiss.text) + '</small>' : '')) + '</li>';
@@ -16572,16 +16663,24 @@ function renderAcademy(){
       }
       /* 🚌 학원 카드 안에는 학원 이름과 장소만 — 갈 때·올 때 이동수단 요약 줄은
          위아래 세로 동선 칩이 이미 보여주므로 넣지 않는다 (#13592) */
-      html += '<li class="ac-item' + (isNext ? ' next' : '') + (isHomeStop(a.name) ? ' home-stop' : '') + '" data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" role="button" tabindex="0">' +
-        '<span class="ac-time">' + esc(fmtRangePretty(a)) + '</span>' +
-        '<span class="ac-main"><b>' + entryEmoji(a) + ' ' + esc(a.name) + '</b>' +
-          acMemoLines(a).map(function(m){
-            return '<small class="' + (m.ico === '📍' ? 'ac-place' : 'ac-task') + '">' + m.ico + ' ' + esc(m.text) + '</small>';
-          }).join('') +
-          (entryMemo(a) ? '<small class="ac-memo">📝 ' + esc(entryMemo(a)) + '</small>' : '') +
-        '</span>' +
-        (isNext ? '<span class="ac-badge">다음</span>' : '') +
-        '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" data-parent-only="1" aria-label="' + esc(a.name) + ' 삭제">✕</button>' +
+      var acTheme = 'ac-theme-' + acThemeOf(a, aIdx);
+      html += '<li class="ac-item ac-tl-card ac-tl-dot ' + acTheme + (isNext ? ' next' : '') + (isHomeStop(a.name) ? ' home-stop' : '') + '" data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" role="button" tabindex="0">' +
+        '<div class="ac-tl-top">' +
+          '<span class="ac-tl-pill">' + esc(fmtRangePretty(a)) + '</span>' +
+          (isNext ? '<span class="ac-badge">다음</span>' : '') +
+          '<span class="ac-tl-tag">' + esc(acTagOf(a)) + '</span>' +
+          '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(kidKey) + '" data-month="' + esc(mk) + '" data-parent-only="1" aria-label="' + esc(a.name) + ' 삭제">✕</button>' +
+        '</div>' +
+        '<div class="ac-tl-body">' +
+          '<span class="ac-emo-lg" aria-hidden="true">' + entryEmoji(a) + '</span>' +
+          '<span class="ac-main"><b>' + esc(a.name) + '</b>' +
+            acMemoLines(a).map(function(m){
+              return '<small class="' + (m.ico === '📍' ? 'ac-place' : 'ac-task') + '">' + m.ico + ' ' + esc(m.text) + '</small>';
+            }).join('') +
+            (entryMemo(a) ? '<small class="ac-memo">📝 ' + esc(entryMemo(a)) + '</small>' : '') +
+          '</span>' +
+          '<span class="ac-tl-arrow" aria-hidden="true">›</span>' +
+        '</div>' +
       '</li>';
       /* 들렀다 가는 곳 (via) — 다음 학원으로 가기 전 한 줄 (#v31) */
       html += acViaHtml(a, aIdx === todayList.length - 1);
@@ -16590,7 +16689,7 @@ function renderAcademy(){
     var lastE = todayList[todayList.length - 1];
     if(lastE) html += acVehLegHtml(entryBackMove(lastE) || '', lastE, 'back');
     /* 세로 동선의 끝은 「↓ 🏠 집」 글자가 아니라 집 장소 칸으로 (#v35) */
-    html += '<li class="ac-item home-stop ac-thin end-home" aria-label="집 도착">' +
+    html += '<li class="ac-item home-stop ac-thin ac-tl-dot end-home" aria-label="집 도착">' +
       '🏠 <b>집</b><small>도착</small></li>';
     html += '</ul>';
     if(!marked) html += '<p class="ac-done-note">오늘 학원 일정은 모두 끝났어요. 수고했어요 👏</p>';
@@ -18179,7 +18278,7 @@ function calEventsOn(dk, withFilter){
   var f = withFilter ? calFilterKey() : 'all';
   return familyEvents().filter(function(e){
     if(!calEventCovers(e, dk)) return false;
-    return f === 'all' || e.category === f;
+    return calEventMatchesFilter(e, f);
   });
 }
 function calEventsInMonth(mk, withFilter){
@@ -18190,7 +18289,7 @@ function calEventsInMonth(mk, withFilter){
     var s = String(e.date || ''), en = calEventEnd(e) || s;
     if(en < CAL_DATA_FROM) return false;   /* 2026년 11월 이전 일정은 달력에 안 보인다 (#v25) */
     if(en < mStart || s > mEnd) return false;   /* 이번 달과 하루도 겹치지 않음 */
-    return f === 'all' || e.category === f;
+    return calEventMatchesFilter(e, f);
   });
 }
 function calDayLabel(dk){
@@ -18333,7 +18432,7 @@ function renderFamilyCalendar(){
       return '<span class="cal-chip ann ' + kindB + '" style="--cat:' + annColorOf(kindB) + ';--cat-soft:' + annSoftOf(kindB) + '" title="' + esc(p.full) + '">' +
         '<i aria-hidden="true">' + esc(emo) + '</i><b>' + esc(p.name) + '</b></span>';
     }
-    return '<span class="cal-chip day cal-c-' + esc(e.category || 'family') + '" title="' + esc(p.full) + '">' +
+    return '<span class="cal-chip day cal-c-' + esc(e.category || 'family') + '" style="' + evColorCss(e) + '" title="' + esc(p.full) + '">' +
       '<i aria-hidden="true">' + esc(emo) + '</i><b>' + esc(p.name) + '</b></span>';
   }
   /* 1~4줄로 차례차례 — 긴 일정이 먼저 자리를 잡고, 넘치면 4번째 줄에 모인다 */
@@ -18396,7 +18495,7 @@ function renderFamilyCalendar(){
         (cellChips[dk] && cellChips[dk].length ? '<span class="cal-chips' + (cellChips[dk].length > 1 ? ' multi' : '') + '" style="--used-lanes:' + (lanesUsed[wk] || 0) + '">' +
           cellChips[dk].slice(0, 2).map(calChipHtml).join('') +
           (cellChips[dk].length > 2 ? '<em class="cal-chip-more">+' + (cellChips[dk].length - 2) + '</em>' : '') + '</span>' : '') +
-        (dots.length ? '<span class="cal-dots">' + dots.slice(0, 4).map(function(e){ return '<i class="cal-dot cal-c-' + e.category + '"></i>'; }).join('') +
+        (dots.length ? '<span class="cal-dots">' + dots.slice(0, 4).map(function(e){ return '<i class="cal-dot cal-c-' + e.category + '" style="' + evColorCss(e) + '"></i>'; }).join('') +
           (dots.length > 4 ? '<b class="cal-more">+' + (dots.length - 4) + '</b>' : '') + '</span>' : '') +
       '</button>');
     }
@@ -18413,11 +18512,11 @@ function renderFamilyCalendar(){
       }
       if(it.kind === 'paren'){
         cls += ' paren cal-c-' + it.e.category;
-        return '<span class="' + cls + '" style="grid-column:' + (it.col0 + 1) + '/span ' + span + ';grid-row:' + row + '" title="' + esc(it.text) + '">' +
+        return '<span class="' + cls + '" style="' + evColorCss(it.e) + 'grid-column:' + (it.col0 + 1) + '/span ' + span + ';grid-row:' + row + '" title="' + esc(it.text) + '">' +
           '<span class="cal-band-txt">' + esc(it.text) + '</span></span>';
       }
       cls += ' cal-c-' + it.e.category + (it.contL ? ' cont-l' : '') + (it.contR ? ' cont-r' : '') + (span === 1 ? ' one' : '');
-      return '<span class="' + cls + '" style="grid-column:' + (it.col0 + 1) + '/span ' + span + ';grid-row:' + row + '" title="' + esc(it.full || it.text) + '">' +
+      return '<span class="' + cls + '" style="' + evColorCss(it.e) + 'grid-column:' + (it.col0 + 1) + '/span ' + span + ';grid-row:' + row + '" title="' + esc(it.full || it.text) + '">' +
         '<span class="cal-band-txt">' + esc(it.text) + '</span></span>';
     }).join('');
     outHtml.push('<div class="cal-week" data-rows="6">' + cellsHtml.join('') + bandHtml + '</div>');
@@ -18475,9 +18574,9 @@ function renderFamCalDay(sel){
       /* 🎂 생일·기념일·제사는 종류 색을 그대로 — 생일 괄호가 분홍으로 덮이지 않게 (#14167) */
       var annK = calEventKindOf(e);
       return '<li class="cal-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
-        (annK ? ' style="--cat:' + annColorOf(annK) + ';--cat-soft:' + annSoftOf(annK) + '"' : '') +
+        ' style="' + (annK ? '--cat:' + annColorOf(annK) + ';--cat-soft:' + annSoftOf(annK) + ';' : evColorCss(e)) + '"' +
         ' data-id="' + esc(e.id) + '">' +
-        '<span class="cal-ev-badge">' + personIconHtml(e.who) + ' ' + esc(who.label) + '</span>' +
+        '<span class="cal-ev-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
         '<span class="cal-ev-body">' +
           (e.time ? '<em class="cal-ev-time">' + esc(e.time) + '</em>' : '') +
           (e.emoji ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
@@ -18571,13 +18670,40 @@ function famPickFace(cat){
          (cat === 'mom') ? ART.avMom :
          (cat === 'dad') ? ART.avDad : '';
 }
+var FAM_ADD_CATS = ['family'];
+function toggleCatList(list, cat){
+  var arr = Array.isArray(list) ? list.slice() : ['family'];
+  if(cat === 'family') return ['family'];
+  arr = arr.filter(function(x){ return x !== 'family'; });
+  var i = arr.indexOf(cat);
+  if(i >= 0) arr.splice(i, 1);
+  else arr.push(cat);
+  return arr.length ? arr : ['family'];
+}
+function calEventCats(e){
+  if(e && Array.isArray(e.cats) && e.cats.length) return e.cats;
+  return [String((e && e.category) || 'family')];
+}
+function calEventMatchesFilter(e, f){
+  if(!f || f === 'all') return true;
+  return calEventCats(e).indexOf(f) >= 0;
+}
+function calEventWhoBadgeHtml(e){
+  var cats = calEventCats(e);
+  if(cats.length <= 1){
+    var who = calWhoOf(e && e.who);
+    return personIconHtml(e && e.who) + ' ' + esc(who.label);
+  }
+  return cats.map(function(c){
+    var def = calCatOf(c);
+    return personIconHtml(def.who || c) + ' ' + esc(def.label);
+  }).join(' · ');
+}
 function renderFamPills(){
   var box = $('#famEvPills');
   if(!box) return;
-  var catEl = $('#famEvCat');
-  var cur = catEl ? String(catEl.value || 'family') : 'family';
   box.innerHTML = FAM_PICKS.map(function(p){
-    var on = p.cat === cur;
+    var on = FAM_ADD_CATS.indexOf(p.cat) >= 0;
     var ico = p.ico
       ? '<span class="fp-ico" aria-hidden="true">' + p.ico + '</span>'
       : '<img class="fp-av" src="' + famPickFace(p.cat) + '" alt="">';
@@ -18585,6 +18711,8 @@ function renderFamPills(){
       ' data-cat="' + p.cat + '" data-who="' + p.who + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
       ico + '<span>' + p.label + '</span></button>';
   }).join('');
+  var cw = $('#famEvColorWrap');
+  if(cw) cw.hidden = FAM_ADD_CATS.length < 2;
 }
 /* ---------- 일정 이모지 빠른 고르기 (#4641 · #4653) ---------- */
 var EV_ICONS = [
@@ -18698,11 +18826,36 @@ function renderEvAddIconRow(){
   if(!box) return;
   box.innerHTML = evIconRowHtml(EV_ADD_ICON, 'pick-ev-icon', 'famEvEmojiFree');
 }
+var EV_COLORS = [
+  { v:'',       label:'기본 (누구 색)' },
+  { v:'blue',   label:'💙 파랑',  cat:'#3B82F6', soft:'#DBEAFE' },
+  { v:'pink',   label:'🩷 분홍',  cat:'#EC4899', soft:'#FCE7F3' },
+  { v:'yellow', label:'💛 노랑',  cat:'#CA8A04', soft:'#FEF3C7' },
+  { v:'green',  label:'💚 초록',  cat:'#10B981', soft:'#D1FAE5' },
+  { v:'purple', label:'💜 보라',  cat:'#8B5CF6', soft:'#EDE9FE' },
+  { v:'orange', label:'🧡 주황',  cat:'#F97316', soft:'#FFEDD5' }
+];
+function evColorOptionsHtml(cur){
+  var c = cur || '';
+  return EV_COLORS.map(function(o){
+    return '<option value="' + o.v + '"' + (o.v === c ? ' selected' : '') + '>' + o.label + '</option>';
+  }).join('');
+}
+function evColorCss(ev){
+  var c = ev && ev.color ? String(ev.color) : '';
+  for(var i = 0; i < EV_COLORS.length; i++){
+    if(EV_COLORS[i].v === c && EV_COLORS[i].cat){
+      return '--cat:' + EV_COLORS[i].cat + ';--cat-soft:' + EV_COLORS[i].soft + ';';
+    }
+  }
+  return '';
+}
 /* 표시 방식 목록 — 추가 폼과 수정 모달이 같은 문구를 쓴다 (#v37) */
 function renderEvAddDisp(){
   var el = $('#famEvDisp');
-  if(!el || el.options.length) return;
-  el.innerHTML = evDispOptionsHtml(el.value || 'auto');
+  if(el && !el.options.length) el.innerHTML = evDispOptionsHtml(el.value || 'auto');
+  var col = $('#famEvColor');
+  if(col && !col.options.length) col.innerHTML = evColorOptionsHtml(col.value || '');
 }
 function selectEvIcon(icon){
   var inModal = !!document.querySelector('#modalRoot.open');
@@ -18723,12 +18876,14 @@ function selectEvIcon(icon){
   }
 }
 function pickFamPerson(cat, who){
+  FAM_ADD_CATS = toggleCatList(FAM_ADD_CATS, cat);
+  var first = FAM_ADD_CATS[0] || 'family';
   var catEl = $('#famEvCat'), whoEl = $('#famEvWho');
   if(catEl){
-    catEl.value = cat;
+    catEl.value = first;
     try{ catEl.dispatchEvent(new Event('change', { bubbles:true })); }catch(e){}
   }
-  if(whoEl) whoEl.value = who;
+  if(whoEl) whoEl.value = calCatOf(first).who || who;
   renderFamPills();
 }
 /* 표시 방식 고르기 — 추가 폼과 수정 모달이 같은 목록을 쓴다 (#v24) */
@@ -18766,18 +18921,23 @@ function addFamilyEvent(){
   var end = endEl ? String(endEl.value || '').trim() : '';
   if(!/^\d{4}-\d{2}-\d{2}$/.test(end) || end <= date) end = '';   /* 종료일은 시작일 뒤만 */
   var disp = evDispValue(dispEl);
+  var colEl = $('#famEvColor');
+  var color = colEl ? String(colEl.value || '') : '';
   var emoEl = $('#famEvEmojiFree');
   var emo = emoEl ? String(emoEl.value || '').trim().slice(0, 4) : '';
+  var cats = FAM_ADD_CATS.length ? FAM_ADD_CATS.slice() : [cat.id];
   familyEvents().push({
     id: uid(),
     date: date,
     end: end,
     disp: (disp === 'auto') ? '' : disp,
+    color: color,
     time: cleanEventTime(timeEl ? timeEl.value : ''),
     emoji: emo || EV_ADD_ICON || '',
     title: title.slice(0, 30),
     who: whoOk ? whoKey : cat.who,
-    category: cat.id,
+    category: cats[0],
+    cats: cats,
     note: noteEl ? String(noteEl.value || '').trim().slice(0, 60) : ''
   });
   state.calMonth = date.slice(0, 7);
@@ -18791,6 +18951,8 @@ function addFamilyEvent(){
   if(timeEl) timeEl.value = '';
   if(endEl) endEl.value = '';
   if(dispEl) dispEl.value = 'auto';
+  if(colEl) colEl.value = '';
+  FAM_ADD_CATS = ['family'];
   EV_ADD_ICON = '';
   EV_ADD_MANUAL = false;
   var emoFree = $('#famEvEmojiFree');
@@ -18803,10 +18965,10 @@ function addFamilyEvent(){
 /* ---------- 가족 일정 고치기 (#4571) ----------
    달력의 그 날 일정 ★✏️를 누르면 이름·날짜·시간·메모·대상을 바로 고쳐
    state(그리고 가족 계정 동기화)에 저장한다. */
-var EV_EDIT = { id:'', cat:'family', who:'all' };
+var EV_EDIT = { id:'', cat:'family', who:'all', cats:['family'] };
 function evEditPillHtml(){
   return FAM_PICKS.map(function(p){
-    var on = p.cat === EV_EDIT.cat;
+    var on = EV_EDIT.cats.indexOf(p.cat) >= 0;
     var ico = p.ico
       ? '<span class="fp-ico" aria-hidden="true">' + p.ico + '</span>'
       : '<img class="fp-av" src="' + famPickFace(p.cat) + '" alt="">';
@@ -18819,8 +18981,10 @@ function editFamilyEvent(id){
   if(!isParentMode()) return;
   var ev = familyEvents().filter(function(x){ return x.id === id; })[0];
   if(!ev) return;
+  var cats = calEventCats(ev);
   EV_EDIT.id = id;
-  EV_EDIT.cat = calIsCat(ev.category) ? ev.category : 'family';
+  EV_EDIT.cats = cats.slice();
+  EV_EDIT.cat = cats[0] || 'family';
   EV_EDIT.who = ev.who || calWhoForCat(EV_EDIT.cat);
   EV_EDIT_ICON = ev.emoji || '';
   EV_EDIT_MANUAL = !!ev.emoji;
@@ -18834,8 +18998,11 @@ function editFamilyEvent(id){
         '<label class="set-field">종료일<input type="date" id="evEditEnd" value="' + esc(calEventEnd(ev)) + '" aria-label="일정 종료일 (선택)"></label>' +
       '</div>' +
       '<label class="set-field">시간<input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="일정 시간 (선택)"></label>' +
-      '<label class="set-field">표시 방식<select id="evEditDisp" aria-label="달력 표시 방식">' + evDispOptionsHtml(ev.disp || 'auto') + '</select></label>' +
-      '<span class="fam-field-label">누구 일정인가요?</span>' +
+      '<div class="fam-form-row fam-date-row">' +
+        '<label class="set-field">표시 방식<select id="evEditDisp" aria-label="달력 표시 방식">' + evDispOptionsHtml(ev.disp || 'auto') + '</select></label>' +
+        '<label class="set-field" id="evEditColorWrap"' + (EV_EDIT.cats.length < 2 && !ev.color ? ' hidden' : '') + '>형광펜 색상<select id="evEditColor" aria-label="일정 색상">' + evColorOptionsHtml(ev.color || '') + '</select></label>' +
+      '</div>' +
+      '<span class="fam-field-label">누구 일정인가요? (여러 명 선택 가능)</span>' +
       '<div class="fam-pills" id="evEditPills" role="group" aria-label="일정 대상 골라기">' + evEditPillHtml() + '</div>' +
       '<label class="set-field">메모<input type="text" id="evEditNote" maxlength="60" value="' + esc(ev.note || '') + '" aria-label="일정 메모"></label>' +
     '</div>' +
@@ -18850,26 +19017,29 @@ function saveFamilyEventEdit(id){
   var ev = familyEvents().filter(function(x){ return x.id === id; })[0];
   if(!ev) return;
   var titleEl = $('#evEditTitle'), dateEl = $('#evEditDate'), timeEl = $('#evEditTime'), noteEl = $('#evEditNote');
-  var endEl = $('#evEditEnd'), dispEl = $('#evEditDisp');
+  var endEl = $('#evEditEnd'), dispEl = $('#evEditDisp'), colEl = $('#evEditColor');
   var title = titleEl ? String(titleEl.value || '').trim() : '';
   if(!title){ toast('일정 이름을 넣어 주세요'); return; }
   var date = dateEl ? String(dateEl.value || '').trim() : ev.date;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = ev.date;
   var end = endEl ? String(endEl.value || '').trim() : '';
   if(!/^\d{4}-\d{2}-\d{2}$/.test(end) || end <= date) end = '';
-  var cat = calCatOf(EV_EDIT.cat);
+  var cats = (EV_EDIT.cats && EV_EDIT.cats.length) ? EV_EDIT.cats.slice() : [EV_EDIT.cat || 'family'];
+  var cat = calCatOf(cats[0]);
   ev.title = title.slice(0, 30);
   ev.date = date;
   ev.end = end;
   var disp = evDispValue(dispEl);
   ev.disp = (disp === 'auto') ? '' : disp;
+  ev.color = colEl ? String(colEl.value || '') : '';
   ev.time = cleanEventTime(timeEl ? timeEl.value : '');
   var emoEl = $('#evEditEmojiFree');
   var emoTyped = emoEl ? String(emoEl.value || '').trim().slice(0, 4) : '';
   ev.emoji = emoTyped || EV_EDIT_ICON || '';
   ev.note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
   ev.category = cat.id;
-  ev.who = EV_EDIT.who || cat.who;
+  ev.cats = cats;
+  ev.who = cat.who;
   if(EV_EDIT_MANUAL || (emoEl && String(emoEl.value || '').trim())){
     rememberEmojiForTitle(title, ev.emoji);
   }
@@ -22998,10 +23168,13 @@ document.addEventListener('click', function(e){
     case 'fam-pick': pickFamPerson(target.getAttribute('data-cat'), target.getAttribute('data-who')); break;
     case 'edit-family-event': editFamilyEvent(target.getAttribute('data-id')); break;
     case 'ev-edit-pick':
-      EV_EDIT.cat = target.getAttribute('data-cat');
-      EV_EDIT.who = target.getAttribute('data-who');
+      EV_EDIT.cats = toggleCatList(EV_EDIT.cats, target.getAttribute('data-cat'));
+      EV_EDIT.cat = EV_EDIT.cats[0] || 'family';
+      EV_EDIT.who = calCatOf(EV_EDIT.cat).who;
       var ep = $('#evEditPills');
       if(ep) ep.innerHTML = evEditPillHtml();
+      var ecw = $('#evEditColorWrap');
+      if(ecw) ecw.hidden = EV_EDIT.cats.length < 2;
       break;
     case 'save-family-event': saveFamilyEventEdit(target.getAttribute('data-id')); break;
     case 'add-family-event': addFamilyEvent(); break;
