@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#F8F9FB">
 <!-- 📱 iPhone 홈 화면에 추가 (#6120 · #6172) — 사파리에서 한 번 추가해 두면 앱처럼 전체 화면으로 열려요 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4069,11 +4069,14 @@ body.mode-kid .brand-sub{color:#6E829B}
 .kidswap[hidden]{display:none}
 .kidswap .ks-opt{
   -webkit-appearance:none;appearance:none;border:0;background:transparent;
-  min-height:26px;padding:4px 8px;border-radius:999px;margin:0;
-  font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.02em;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:28px;padding:4px 10px;border-radius:999px;margin:0;
+  font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.02em;line-height:1;
   color:#6E829B;white-space:nowrap;cursor:pointer;
   transition:background .16s ease,color .16s ease,box-shadow .16s ease;
 }
+.kidswap .ks-av{width:15px;height:15px;border-radius:50%;object-fit:cover;flex:0 0 15px}
+.kidswap .ks-ico{font-size:11px;line-height:1}
 .kidswap .ks-opt:hover{color:#3E566F}
 .kidswap .ks-opt[aria-pressed="true"]{color:#fff}
 .kidswap .ks-opt[data-kid="seonwoo"][aria-pressed="true"]{background:#3B82F6;box-shadow:0 6px 12px -8px rgba(59,130,246,.95)}
@@ -13006,12 +13009,12 @@ function renderKidSwitch(){
   /* 🔀 버튼 차례는 [전체 | 선우 | 지우] — 전체가 맨 왼쪽 (#6314) */
   var html = '<button type="button" class="ks-opt ks-all" data-action="select-kid" data-kid="all"' +
     ' aria-pressed="' + (scope === 'all' ? 'true' : 'false') + '"' +
-    ' aria-label="전체 수정' + (scope === 'all' ? ' (지금)' : ' · 선우·지우 함께 고치기') + '">전체</button>';
+    ' aria-label="전체 수정' + (scope === 'all' ? ' (지금)' : ' · 선우·지우 함께 고치기') + '"><span class="ks-ico" aria-hidden="true">👥</span><span>전체</span></button>';
   html += KID_DEFS.map(function(kd){
     var on = (scope === kd.key);
     return '<button type="button" class="ks-opt" data-action="select-kid" data-kid="' + kd.key + '"' +
       ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
-      ' aria-label="' + esc(kd.name) + (on ? ' 화면 (지금)' : ' 화면으로 바꾸기') + '">' + esc(kd.name) + '</button>';
+      ' aria-label="' + esc(kd.name) + (on ? ' 화면 (지금)' : ' 화면으로 바꾸기') + '">' + personIconHtml(kd.key, 'ks-av') + '<span>' + esc(kd.name) + '</span></button>';
   }).join('');
   swap.innerHTML = html;
   swap.setAttribute('aria-label', '보고 고칠 아이 고르기 · 지금 ' + (scope === 'all' ? '전체' : kidDef(scope).name));
@@ -16375,12 +16378,15 @@ function acStopCardHtml(a, isNext){
   /* 이름과 같은 말이면 메모를 한 번만 — 「양원성당 / 양원성당에서 기다려요!」 → 「📍 양원성당」 (#13558 · #13982) */
   var titleFlat = acMemoNorm(title);
   if(memo && titleFlat && acMemoNorm(memo).indexOf(titleFlat) === 0) memo = '';
+  var userMemo = String((a && (entryMemo(a) || a.memo)) || '').trim();
+  if(userMemo && memo && acMemoNorm(userMemo) === acMemoNorm(memo)) userMemo = '';
   var time = (a.start || a.end) ? fmtRangePretty(a) : '';
   return '<li class="ac-item stop-card ' + (home ? 'home-stop' : 'place-stop') + (isNext ? ' next' : '') + '"' +
     ' data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" role="button" tabindex="0">' +
     (time ? '<span class="ac-time">' + esc(time) + '</span>' : '') +
     '<span class="ac-main"><b><span class="ac-ico" aria-hidden="true">' + ico + '</span> ' + esc(title) + '</b>' +
       (memo ? '<small class="ac-place">' + (home ? '📍 ' : '') + esc(memo) + '</small>' : '') +
+      (userMemo ? '<small class="ac-memo">📝 ' + esc(userMemo) + '</small>' : '') +
     '</span>' +
     (isNext ? '<span class="ac-badge">다음</span>' : '') +
     (isParentMode() ? '<button class="ac-del" data-action="del-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" aria-label="' + esc(title) + ' 삭제">✕</button>' : '') +
@@ -16970,7 +16976,7 @@ function setSchedPage(n, instant){
 }
 function syncSchedPagerScroll(pager){ return; }
 function schedKidBarHtml(){
-  if(isKidMode()) return '';
+  if(!isDadMode()) return '';
   var k = schedKidNow();
   return '<div class="sched-kidbar" role="group" aria-label="아이 시간표 고르기">' +
     ['seonwoo', 'jiwoo'].map(function(id){
@@ -16991,7 +16997,7 @@ function renderSchedKidBars(){
 }
 /* 👦👧 REWARD · FAMILY 위에 붙는 [선우 | 지우] — 엄마·아빠 화면만 (#17244 · #17271) */
 function kidScopeBarHtml(cur){
-  if(isKidMode()) return '';
+  if(!isDadMode()) return '';
   return '<div class="sched-kidbar" role="group" aria-label="아이 고르기">' +
     ['seonwoo', 'jiwoo'].map(function(id){
       var kd = kidDef(id);
@@ -17001,34 +17007,42 @@ function kidScopeBarHtml(cur){
     }).join('') + '</div>';
 }
 function renderScopeKidBars(){
+  var isAll = isParentMode() && editScopeNow() === 'all';
+  var activeCur = isAll ? 'all' : scopedKidKey();
   var wk = rewardKidKeys();
   var rk = $('#rewardKidBarSlot');
   if(rk){
-    var rh = kidScopeBarHtml(wk.length === 1 ? wk[0] : '');
+    var rh = kidScopeBarHtml(wk.length === 1 ? wk[0] : (isParentMode() ? 'all' : ''));
     rk.hidden = !rh;
     rk.innerHTML = rh;
   }
   var fk = $('#famKidBarSlot');
   if(fk){
-    var fh = kidScopeBarHtml(scopedKidKey());
+    var fh = kidScopeBarHtml(activeCur);
     fk.hidden = !fh;
     fk.innerHTML = fh;
   }
   var mk = $('#spaceKidBarSlot');
   if(mk){
-    var mh = kidScopeBarHtml(scopedKidKey());
+    var mh = kidScopeBarHtml(activeCur);
     mk.hidden = !mh;
     mk.innerHTML = mh;
   }
   var sk = $('#studyKidBarSlot');
   if(sk){
-    var sh = kidScopeBarHtml(scopedKidKey());
+    var sh = kidScopeBarHtml(activeCur);
     sk.hidden = !sh;
     sk.innerHTML = sh;
   }
 }
 /* 👦👧 [선우 | 지우] — 엄마·아빠 화면에서 아이를 바꾸면 그 아이 화면으로 통일 (#17244 · #17271 · #17292) */
 function setScopeKid(k){
+  if(k === 'all' && isParentMode()){
+    state.editScope = 'all';
+    saveState();
+    renderAll();
+    return;
+  }
   if(k !== 'seonwoo' && k !== 'jiwoo') return;
   if(isKidMode()) return;
   if(isDadMode()){
@@ -17043,6 +17057,12 @@ function setScopeKid(k){
   renderAll();
 }
 function setSchedKid(k){
+  if(k === 'all' && isParentMode()){
+    state.editScope = 'all';
+    saveState();
+    renderAll();
+    return;
+  }
   if(k !== 'seonwoo' && k !== 'jiwoo') return;
   if(isKidMode()) return;
   if(isDadMode()){ setDadKid(k); return; }
@@ -21667,15 +21687,18 @@ function addAcademy(){
   else pickupKind = '';
   var stopPlace = (stop === 'parking' || stop === 'place') ? name.slice(0, 20) : '';
   if((stop === 'parking' || stop === 'place') && !pickup) pickup = stopPlace;
-  var kidKey = state.current;
+  var isAllScope = (editScopeNow() === 'all');
+  var targetKids = isAllScope ? bothKidKeys() : [state.current];
   var mk = acFormTargetMonth(day);
-  var box = ensureMonth(kidKey, mk);
-  box.entries.push({ id: uid(), day: day, start: start, end: end, name: name.slice(0, 24), memo: memo, place: place, move: move, backMove: backMove, pickup: pickup, pickupTime: pickupTime, goBusTime: goBusTime, backBusTime: backBusTime, pickupKind: pickupKind, homeTask: '', emoji: AC_FORM_EMOJI, stop: stop, stopPlace: stopPlace, goPlace: goPlace, backPlace: backPlace });
-  /* 🏫 학교 프리셋 — 그날 하교 시간을 이 방과후가 끝나는 시각으로 */
-  if(stop === 'school' && end){
-    if(!box.school || typeof box.school !== 'object') box.school = {};
-    box.school[day] = name.slice(0, 24) + ' 방과후 ' + end;
-  }
+  targetKids.forEach(function(kKey){
+    var box = ensureMonth(kKey, mk);
+    box.entries.push({ id: uid(), day: day, start: start, end: end, name: name.slice(0, 24), memo: memo, place: place, move: move, backMove: backMove, pickup: pickup, pickupTime: pickupTime, goBusTime: goBusTime, backBusTime: backBusTime, pickupKind: pickupKind, homeTask: '', emoji: AC_FORM_EMOJI, stop: stop, stopPlace: stopPlace, goPlace: goPlace, backPlace: backPlace });
+    /* 🏫 학교 프리셋 — 그날 하교 시간을 이 방과후가 끝나는 시각으로 */
+    if(stop === 'school' && end){
+      if(!box.school || typeof box.school !== 'object') box.school = {};
+      box.school[day] = name.slice(0, 24) + ' 방과후 ' + end;
+    }
+  });
   saveState();
   var taskEl = $('#acHomeTask'), pickupEl = $('#acPickup'), pTimeEl = $('#acPickupTime');
   if(nameEl) nameEl.value = '';
@@ -21700,7 +21723,7 @@ function addAcademy(){
   renderWeek();
   renderGlance();
   renderHome();
-  toast('🏫 ' + kidDef(kidKey).name + ' ' + monthLabel(mk) + ' ' + WEEK[day] + '요일 ' + fmtTime(start) + ' ' + name + ' 추가!');
+  toast('🏫 ' + (isAllScope ? '선우·지우' : kidDef(state.current).name) + ' ' + monthLabel(mk) + ' ' + WEEK[day] + '요일 ' + fmtTime(start) + ' ' + name + ' 추가!');
 }
 function editAcademyModal(id, kidArg, mkArg){
   if(!isParentMode()) return;
@@ -21924,7 +21947,8 @@ function updateAcFormHint(){
   var hint = $('#acFormHint');
   var sel = $('#acDay');
   var d = sel ? Number(sel.value) : AC_VIEW_DAY;
-  if(hint) hint.textContent = monthLabel(acFormTargetMonth(d)) + ' ' + kidDef(state.current).name + ' 시간표에 추가돼요';
+  var who = (editScopeNow() === 'all') ? '선우·지우' : kidDef(state.current).name;
+  if(hint) hint.textContent = monthLabel(acFormTargetMonth(d)) + ' ' + who + ' 시간표에 추가돼요';
 }
 /* 🏫 학교 하교 시간 폼 — 아이별 월~금 (#3661) */
 var SCHOOL_PERIOD_KEYS = ['4교시', '5교시', '6교시'];
