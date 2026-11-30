@@ -739,6 +739,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-peach::before{background:radial-gradient(circle at 35% 35%,#FED7AA,#F97316)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-pink::before,
 .ac-list.ac-tl > li.ac-tl-dot.end-home::before{background:radial-gradient(circle at 35% 35%,#FBCFE8,#EC4899)}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-red::before{background:radial-gradient(circle at 35% 35%,#FCA5A5,#EF4444)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-yellow::before{background:radial-gradient(circle at 35% 35%,#FEF08A,#EAB308)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-lime::before{background:radial-gradient(circle at 35% 35%,#D9F99D,#65A30D)}
 .ac-list.ac-tl > li.ac-tl-dot.veh::before{width:9px;height:9px;left:-19px;background:radial-gradient(circle at 35% 35%,#BAE6FD,#60A5FA)}
@@ -764,6 +765,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-item.ac-tl-card.ac-theme-cream{background:linear-gradient(180deg,#FAF5EE,#F4ECE1);border-color:#E0CEB6}
 .ac-item.ac-tl-card.ac-theme-peach{background:linear-gradient(180deg,#FFF9F3,#FFF1E4);border-color:#FCD9B6}
 .ac-item.ac-tl-card.ac-theme-pink{background:linear-gradient(180deg,#FFF6FA,#FCEAF3);border-color:#F9CBE0}
+.ac-item.ac-tl-card.ac-theme-red{background:linear-gradient(180deg,#FFE8E8,#FFD2D6);border-color:#F87171}
 .ac-item.ac-tl-card.ac-theme-yellow{background:linear-gradient(180deg,#FEFCE8,#FEF7CD);border-color:#FDE047}
 .ac-item.ac-tl-card.ac-theme-lime{background:linear-gradient(180deg,#F5FDE8,#EAFAD0);border-color:#BEF264}
 .ac-item.ac-tl-card.next{box-shadow:0 6px 16px -8px rgba(59,130,246,.32);border-width:2px}
@@ -782,6 +784,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-theme-cream .ac-tl-pill{background:#EDE0CE;color:#7C5329}
 .ac-theme-peach .ac-tl-pill{background:#FFEDD5;color:#C2410C}
 .ac-theme-pink .ac-tl-pill{background:#FCE7F3;color:#BE185D}
+.ac-theme-red .ac-tl-pill{background:#FECACA;color:#B91C1C}
 .ac-theme-yellow .ac-tl-pill{background:#FEF08A;color:#A16207}
 .ac-theme-lime .ac-tl-pill{background:#DCFCE7;color:#3F6212}
 .ac-tl-tag{
@@ -795,6 +798,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-theme-cream .ac-tl-tag{background:#F5EBDD;color:#7C5329;border-color:#E0CEB6}
 .ac-theme-peach .ac-tl-tag{background:#FFF0DF;color:#C2410C;border-color:#FBD3AD}
 .ac-theme-pink .ac-tl-tag{background:#FDF2F8;color:#BE185D;border-color:#FBCFE8}
+.ac-theme-red .ac-tl-tag{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5}
 .ac-theme-yellow .ac-tl-tag{background:#FEF9C3;color:#A16207;border-color:#FDE047}
 .ac-theme-lime .ac-tl-tag{background:#ECFCCB;color:#3F6212;border-color:#BEF264}
 .ac-tl-body{display:flex;align-items:center;gap:10px;min-width:0}
@@ -5479,14 +5483,26 @@ body.mode-kid .home-more{display:none}
     <section class="tab-panel" id="tabPanel-myspace" role="tabpanel" aria-labelledby="tabBtn-myspace" data-tab-panel="myspace" hidden>
 <section class="sec" aria-label="MY SPACE">
       <div class="rwd-pagetabs space-pagetabs" id="spacePageTabs" role="tablist" aria-label="마이 스페이스 페이지 전환">
-        <button type="button" class="rwd-pagetab on" data-action="space-page" data-page="1" role="tab" aria-selected="true">📊 활동 현황</button>
-        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="2" role="tab" aria-selected="false">✨ 스스로 한 일</button>
-        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="3" role="tab" aria-selected="false">⭐ FUN MISSION</button>
+        <button type="button" class="rwd-pagetab on" data-action="space-page" data-page="1" role="tab" aria-selected="true">✨ 스스로 한 일</button>
+        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="2" role="tab" aria-selected="false">⭐ FUN MISSION</button>
+        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="3" role="tab" aria-selected="false">📊 활동 현황</button>
       </div>
       <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17289) -->
       <div class="sched-kidbar-slot" id="spaceKidBarSlot"></div>
       <div class="rwd-pager" id="spacePager">
       <div class="rwd-page on" data-space-page="1">
+        <div class="card">
+          <div class="group-head"><span class="gh-title">✨ 내 공간 · 생활 습관 체크</span><span class="gh-pill">스스로 체크 · 도장 적립</span></div>
+          <div class="list-tools" data-parent-only="1">
+            <button class="btn btn-ghost btn-sm" data-action="add-self" data-cat="space">＋ 습관 추가</button>
+          </div>
+          <div class="chore-grid" id="spaceList"></div>
+        </div>
+      </div>
+      <div class="rwd-page" data-space-page="2">
+        <div id="weekendBonusCard"></div>
+      </div>
+      <div class="rwd-page" data-space-page="3">
       <div class="card">
         <div class="self-tag space">🏠 내 공간과 내 물건 스스로 관리 · <b>하루 5개 완료 → 스탬프판 🌟</b></div>
         <div class="group-head"><span class="gh-title">📊 이번 주 활동 현황</span><span class="gh-pill">7일 스탬프 · 한 일 기록</span></div>
@@ -5544,18 +5560,6 @@ body.mode-kid .home-more{display:none}
           <div class="rl-list" id="rewardLogList"></div>
         </div>
       </div>
-      </div>
-      <div class="rwd-page" data-space-page="2">
-        <div class="card">
-          <div class="group-head"><span class="gh-title">✨ 내 공간 · 생활 습관 체크</span><span class="gh-pill">스스로 체크 · 도장 적립</span></div>
-          <div class="list-tools" data-parent-only="1">
-            <button class="btn btn-ghost btn-sm" data-action="add-self" data-cat="space">＋ 습관 추가</button>
-          </div>
-          <div class="chore-grid" id="spaceList"></div>
-        </div>
-      </div>
-      <div class="rwd-page" data-space-page="3">
-        <div id="weekendBonusCard"></div>
       </div>
       </div>
     </section>
@@ -5741,15 +5745,50 @@ body.mode-kid .home-more{display:none}
 <section class="sec" aria-label="FAMILY">
       <!-- 🤝 FAMILY · 주간 3,000원 머리글은 없앴다 — 좌우 4페이지 (#16628) -->
       <div class="rwd-pagetabs fam-pagetabs" id="famPageTabs" role="tablist" aria-label="가족 페이지 전환">
-        <button type="button" class="rwd-pagetab on" data-action="fam-page" data-page="1" role="tab" aria-selected="true">🤝 FAMILY</button>
-        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="2" role="tab" aria-selected="false">🙋 스스로</button>
-        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="3" role="tab" aria-selected="false">👫 함께</button>
-        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="4" role="tab" aria-selected="false">🪙 미니알바</button>
+        <button type="button" class="rwd-pagetab on" data-action="fam-page" data-page="1" role="tab" aria-selected="true">🙋 스스로</button>
+        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="2" role="tab" aria-selected="false">👫 함께</button>
+        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="3" role="tab" aria-selected="false">🪙 미니알바</button>
+        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="4" role="tab" aria-selected="false">🤝 FAMILY</button>
       </div>
       <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17271) -->
       <div class="sched-kidbar-slot" id="famKidBarSlot"></div>
       <div class="rwd-pager" id="famPager">
       <div class="rwd-page on" data-fam-page="1">
+        <section class="card" aria-label="스스로 가족 미션">
+          <div class="fam-page-head">
+            <b>🙋 스스로</b><small>혼자 해내면 온전히 적립돼요 · 같은 미션은 주 1회</small>
+            <span class="fam-add-tools" data-parent-only="1">
+              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
+            </span>
+          </div>
+          <div class="chore-grid" id="famSoloList"></div>
+        </section>
+      </div>
+      <div class="rwd-page" data-fam-page="2">
+        <section class="card" aria-label="함께 가족 미션">
+          <div class="fam-page-head">
+            <b>👫 함께</b><small>가족과 함께 하면 조금 덜 적립돼요 · 같은 미션은 주 1회</small>
+            <span class="fam-add-tools" data-parent-only="1">
+              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
+            </span>
+          </div>
+          <div class="chore-grid" id="famTeamList"></div>
+        </section>
+      </div>
+      <div class="rwd-page" data-fam-page="3">
+        <section class="card" aria-label="100원 미니알바">
+        <!-- 📅 미니알바 목록 — 6개 분류 · 100원 미니알바 (#12925) -->
+        <div class="vac-box" id="vacationMiniJobsBox">
+          <div class="mjl-head" style="justify-content:space-between;align-items:center"><b><span aria-hidden="true">🪙</span> 100원 미니알바 목록</b>
+            <span class="vac-badge on" id="vacationBadge" style="margin-left:auto">오늘 0건  +0원</span>
+          </div>
+          <div class="mjb-cats" id="miniCatChips" role="group" aria-label="미니알바 분류"></div>
+          <p class="vac-order-hint" data-parent-only="1">✋ 카드를 꾹 누르면 순서를 바꿀 수 있어요</p>
+          <div class="vac-grid" id="vacationMiniJobsList"></div>
+        </div>
+        </section>
+      </div>
+      <div class="rwd-page" data-fam-page="4">
       <div class="card">
         <!-- 📢 미션 규칙 안내 + 엄마 수정 버튼 한 줄 (#v36) -->
         <div class="fam-topbar">
@@ -5788,41 +5827,6 @@ body.mode-kid .home-more{display:none}
           <div class="fam-cap-note" id="familyCapNote" hidden></div>
         </div>
       </div>
-      </div>
-      <div class="rwd-page" data-fam-page="2">
-        <section class="card" aria-label="스스로 가족 미션">
-          <div class="fam-page-head">
-            <b>🙋 스스로</b><small>혼자 해내면 온전히 적립돼요 · 같은 미션은 주 1회</small>
-            <span class="fam-add-tools" data-parent-only="1">
-              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
-            </span>
-          </div>
-          <div class="chore-grid" id="famSoloList"></div>
-        </section>
-      </div>
-      <div class="rwd-page" data-fam-page="3">
-        <section class="card" aria-label="함께 가족 미션">
-          <div class="fam-page-head">
-            <b>👫 함께</b><small>가족과 함께 하면 조금 덜 적립돼요 · 같은 미션은 주 1회</small>
-            <span class="fam-add-tools" data-parent-only="1">
-              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
-            </span>
-          </div>
-          <div class="chore-grid" id="famTeamList"></div>
-        </section>
-      </div>
-      <div class="rwd-page" data-fam-page="4">
-        <section class="card" aria-label="100원 미니알바">
-        <!-- 📅 미니알바 목록 — 6개 분류 · 100원 미니알바 (#12925) -->
-        <div class="vac-box" id="vacationMiniJobsBox">
-          <div class="mjl-head" style="justify-content:space-between;align-items:center"><b><span aria-hidden="true">🪙</span> 100원 미니알바 목록</b>
-            <span class="vac-badge on" id="vacationBadge" style="margin-left:auto">오늘 0건  +0원</span>
-          </div>
-          <div class="mjb-cats" id="miniCatChips" role="group" aria-label="미니알바 분류"></div>
-          <p class="vac-order-hint" data-parent-only="1">✋ 카드를 꾹 누르면 순서를 바꿀 수 있어요</p>
-          <div class="vac-grid" id="vacationMiniJobsList"></div>
-        </div>
-        </section>
       </div>
       </div>
     </section>
@@ -16553,7 +16557,7 @@ function acArtHtml(a, isSmall){
 function acThemeOf(a, idx){
   var nm = String((a && a.name) || '');
   if(isHomeStop(nm)) return 'pink';
-  if(/피아노|음악|댄스|발레/.test(nm)) return 'pink';
+  if(/피아노|음악|댄스|발레/.test(nm)) return 'red';
   if(/영어|abc|잉글리시|파닉스/i.test(nm)) return 'lav';
   if(/수학|셈|사고력|올림피아드/.test(nm)) return 'sky';
   if(/책|독서|국어|논술|한글/.test(nm)) return 'yellow';
@@ -20362,8 +20366,8 @@ function celebrateDaily(){
 function gotoFunMission(){
   closeModal();
   setActiveTab('myspace', { keepScroll: true });
-  setSpacePage(3);
-  SPACE_PAGE = 3;
+  setSpacePage(2);
+  SPACE_PAGE = 2;
   try{ document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }catch(e){}
 }
 function celebrateMonthBonus(kidKey, kind, count, bonus){
