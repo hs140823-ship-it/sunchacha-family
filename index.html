@@ -734,22 +734,34 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 }
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-lav::before{background:radial-gradient(circle at 35% 35%,#E9D5FF,#A855F7)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-sky::before{background:radial-gradient(circle at 35% 35%,#BFDBFE,#3B82F6)}
-.ac-list.ac-tl > li.ac-tl-dot.ac-theme-mint::before,
-.ac-list.ac-tl > li.ac-tl-dot.end-home::before{background:radial-gradient(circle at 35% 35%,#BBF7D0,#22C55E)}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-mint::before{background:radial-gradient(circle at 35% 35%,#BBF7D0,#22C55E)}
+.ac-list.ac-tl > li.ac-tl-dot.ac-theme-cream::before,
+.ac-list.ac-tl > li.ac-tl-dot.end-home::before{background:radial-gradient(circle at 35% 35%,#F3E5CE,#C49A6C)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-peach::before{background:radial-gradient(circle at 35% 35%,#FED7AA,#F97316)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-pink::before{background:radial-gradient(circle at 35% 35%,#FBCFE8,#EC4899)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-yellow::before{background:radial-gradient(circle at 35% 35%,#FEF08A,#EAB308)}
 .ac-list.ac-tl > li.ac-tl-dot.ac-theme-lime::before{background:radial-gradient(circle at 35% 35%,#D9F99D,#65A30D)}
 .ac-list.ac-tl > li.ac-tl-dot.veh::before{width:9px;height:9px;left:-19px;background:radial-gradient(circle at 35% 35%,#BAE6FD,#60A5FA)}
 .ac-item.ac-tl-card{
-  display:flex;flex-direction:column;align-items:stretch;gap:7px;
-  padding:10px 12px;border-radius:18px;
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;
+  padding:8px 11px;border-radius:16px;
   background:#F8FAFC;border:1.5px solid #E2E8F0;box-shadow:0 4px 12px -8px rgba(15,23,42,.18);
   cursor:pointer;
 }
+.ac-item.ac-tl-card.stop-card{
+  gap:2px;padding:5px 10px;border-radius:13px;
+}
+.ac-item.ac-tl-card.stop-card .ac-tl-pill,
+.ac-item.ac-tl-card.stop-card .ac-tl-tag{padding:1.5px 7px;font-size:9.5px}
+.ac-item.ac-tl-card.stop-card .ac-tl-body{gap:7px}
+.ac-item.ac-tl-card.stop-card .ac-emo-img{width:24px;height:24px}
+.ac-item.ac-tl-card.stop-card .ac-emo-lg{font-size:17px}
+.ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main b{font-size:12.5px}
+.ac-item.ac-tl-card.stop-card .ac-tl-body .ac-main small{font-size:10.5px}
 .ac-item.ac-tl-card.ac-theme-lav{background:linear-gradient(180deg,#FAF7FF,#F3ECFF);border-color:#E5D5FD}
 .ac-item.ac-tl-card.ac-theme-sky{background:linear-gradient(180deg,#F5FAFF,#EAF4FF);border-color:#CBE2FC}
 .ac-item.ac-tl-card.ac-theme-mint{background:linear-gradient(180deg,#F2FCF5,#E7F9ED);border-color:#BEE9CE}
+.ac-item.ac-tl-card.ac-theme-cream{background:linear-gradient(180deg,#FAF5EE,#F4ECE1);border-color:#E0CEB6}
 .ac-item.ac-tl-card.ac-theme-peach{background:linear-gradient(180deg,#FFF9F3,#FFF1E4);border-color:#FCD9B6}
 .ac-item.ac-tl-card.ac-theme-pink{background:linear-gradient(180deg,#FFF6FA,#FCEAF3);border-color:#F9CBE0}
 .ac-item.ac-tl-card.ac-theme-yellow{background:linear-gradient(180deg,#FEFCE8,#FEF7CD);border-color:#FDE047}
@@ -767,6 +779,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-theme-lav .ac-tl-pill{background:#E9D5FF;color:#6B21A8}
 .ac-theme-sky .ac-tl-pill{background:#DBEAFE;color:#1D4ED8}
 .ac-theme-mint .ac-tl-pill{background:#D1FAE5;color:#047857}
+.ac-theme-cream .ac-tl-pill{background:#EDE0CE;color:#7C5329}
 .ac-theme-peach .ac-tl-pill{background:#FFEDD5;color:#C2410C}
 .ac-theme-pink .ac-tl-pill{background:#FCE7F3;color:#BE185D}
 .ac-theme-yellow .ac-tl-pill{background:#FEF08A;color:#A16207}
@@ -779,13 +792,17 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-theme-lav .ac-tl-tag{background:#EFE6FF;color:#7E22CE;border-color:#DFC8FE}
 .ac-theme-sky .ac-tl-tag{background:#E0EEFF;color:#1D4ED8;border-color:#C3DDFD}
 .ac-theme-mint .ac-tl-tag{background:#DCFCE7;color:#15803D;border-color:#BBEFD0}
+.ac-theme-cream .ac-tl-tag{background:#F5EBDD;color:#7C5329;border-color:#E0CEB6}
 .ac-theme-peach .ac-tl-tag{background:#FFF0DF;color:#C2410C;border-color:#FBD3AD}
 .ac-theme-pink .ac-tl-tag{background:#FDF2F8;color:#BE185D;border-color:#FBCFE8}
 .ac-theme-yellow .ac-tl-tag{background:#FEF9C3;color:#A16207;border-color:#FDE047}
 .ac-theme-lime .ac-tl-tag{background:#ECFCCB;color:#3F6212;border-color:#BEF264}
 .ac-tl-body{display:flex;align-items:center;gap:10px;min-width:0}
-.ac-emo-img{width:46px;height:46px;object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply}
-.ac-emo-img.sm{width:34px;height:34px}
+.ac-emo-img{width:38px;height:38px;object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply}
+.ac-emo-img.sm{width:30px;height:30px}
+.ac-title-row{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap;overflow:hidden}
+.ac-title-row b{flex:0 0 auto}
+.ac-title-row .ac-place-inline{font-size:11px;font-weight:700;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ac-list.ac-tl > li.ac-thin.school{background:linear-gradient(180deg,#F8FAFC,#F1F5F9);border:1.5px solid #E2E8F0;color:#334155}
 .ac-emo-lg{font-size:26px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.08))}
 .ac-tl-body .ac-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -793,8 +810,8 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-tl-body .ac-main small{font-size:11.5px;color:#64748B;font-weight:700}
 .ac-tl-arrow{font-size:16px;font-weight:900;color:#94A3B8;flex:0 0 auto;margin-left:2px}
 .ac-list.ac-tl > li.ac-thin.end-home{
-  background:linear-gradient(180deg,#ECFDF3,#E1FAEB);border:1.5px solid #B7E8C9;
-  border-radius:18px;padding:10px 14px;justify-content:center;gap:6px;
+  background:linear-gradient(180deg,#FAF5EE,#F4ECE1);border:1.5px solid #E0CEB6;
+  border-radius:16px;padding:7px 12px;justify-content:center;gap:6px;
 }
 .ac-list.ac-tl > li.ac-leg.veh{
   align-self:stretch;width:100%;max-width:none;margin:1px 0;
@@ -11130,8 +11147,8 @@ function cleanEntries(list){
       emoji: e.emoji ? String(e.emoji).trim().slice(0, 4) : '',
       stop: ['parking', 'place', 'school', 'home'].indexOf(e.stop) >= 0 ? e.stop : '',
       stopPlace: e.stopPlace ? String(e.stopPlace).trim().slice(0, 20) : '',
-      goPlace: e.goPlace ? String(e.goPlace).trim().slice(0, 20) : '',
-      backPlace: e.backPlace ? String(e.backPlace).trim().slice(0, 20) : ''
+      goPlace: e.goPlace ? String(e.goPlace).trim().slice(0, 40) : '',
+      backPlace: e.backPlace ? String(e.backPlace).trim().slice(0, 40) : ''
     });
   });
   return out;
@@ -16510,12 +16527,12 @@ function acArtHtml(a, isSmall){
 }
 function acThemeOf(a, idx){
   var nm = String((a && a.name) || '');
-  if(isHomeStop(nm)) return 'mint';
+  if(isHomeStop(nm)) return 'cream';
   if(/피아노|음악|댄스|발레/.test(nm)) return 'pink';
   if(/영어|abc|잉글리시|파닉스/i.test(nm)) return 'lav';
   if(/수학|셈|사고력|올림피아드/.test(nm)) return 'sky';
   if(/책|독서|국어|논술|한글/.test(nm)) return 'yellow';
-  if(/태권|축구/.test(nm)) return 'lime';
+  if(/태권|축구/.test(nm)) return 'mint';
   if(/복싱|수영|농구|야구|테니스|미술/.test(nm)) return 'peach';
   var cycle = ['lav','sky','pink','yellow','lime','peach'];
   return cycle[(idx || 0) % cycle.length];
@@ -16547,7 +16564,7 @@ function acStopCardHtml(a, isNext){
   var userMemo = String((a && (entryMemo(a) || a.memo)) || '').trim();
   if(userMemo && memo && acMemoNorm(userMemo) === acMemoNorm(memo)) userMemo = '';
   var time = (a.start || a.end) ? fmtRangePretty(a) : '';
-  var theme = home ? 'ac-theme-mint' : '';
+  var theme = home ? 'ac-theme-cream' : '';
   var subLine = [memo ? ((home ? '📍 ' : '') + memo) : '', userMemo ? ('📝 ' + userMemo) : ''].filter(Boolean).join(' · ');
   return '<li class="ac-item ac-tl-card ac-tl-dot ' + theme + ' stop-card ' + (home ? 'home-stop' : 'place-stop') + (isNext ? ' next' : '') + '"' +
     ' data-action="edit-academy" data-id="' + a.id + '" data-kid="' + esc(state.current) + '" data-month="' + esc(monthKeyOf(acWeekDateOf(AC_VIEW_DAY, new Date(), AC_WEEK_OFFSET))) + '" role="button" tabindex="0">' +
@@ -16719,12 +16736,20 @@ function renderAcademy(){
         '</div>' +
         '<div class="ac-tl-body">' +
           acArtHtml(a) +
-          '<span class="ac-main"><b>' + esc(a.name) + '</b>' +
-            acMemoLines(a).map(function(m){
-              return '<small class="' + (m.ico === '📍' ? 'ac-place' : 'ac-task') + '">' + m.ico + ' ' + esc(m.text) + '</small>';
-            }).join('') +
-            (entryMemo(a) ? '<small class="ac-memo">📝 ' + esc(entryMemo(a)) + '</small>' : '') +
-          '</span>' +
+          (function(){
+            var lines = acMemoLines(a);
+            var placeLine = null, otherLines = [];
+            lines.forEach(function(m){ if(!placeLine && m.ico === '📍') placeLine = m; else otherLines.push(m); });
+            return '<span class="ac-main">' +
+              '<span class="ac-title-row"><b>' + esc(a.name) + '</b>' +
+                (placeLine ? '<small class="ac-place-inline">📍 ' + esc(placeLine.text) + '</small>' : '') +
+              '</span>' +
+              otherLines.map(function(m){
+                return '<small class="ac-task">' + m.ico + ' ' + esc(m.text) + '</small>';
+              }).join('') +
+              (entryMemo(a) ? '<small class="ac-memo">📝 ' + esc(entryMemo(a)) + '</small>' : '') +
+            '</span>';
+          })() +
           '<span class="ac-tl-arrow" aria-hidden="true">›</span>' +
         '</div>' +
       '</li>';
@@ -18732,7 +18757,9 @@ function calEventCats(e){
 }
 function calEventMatchesFilter(e, f){
   if(!f || f === 'all') return true;
-  return calEventCats(e).indexOf(f) >= 0;
+  var cats = calEventCats(e);
+  if(cats.indexOf('school') >= 0 || cats.indexOf('family') >= 0 || /방학/.test(String((e && e.title) || ''))) return true;
+  return cats.indexOf(f) >= 0;
 }
 function calEventWhoBadgeHtml(e){
   var cats = calEventCats(e);
@@ -18876,7 +18903,7 @@ var EV_COLORS = [
   { v:'',       label:'기본 (누구 색)' },
   { v:'blue',   label:'💙 파랑',  cat:'#3B82F6', soft:'#DBEAFE' },
   { v:'pink',   label:'🩷 분홍',  cat:'#EC4899', soft:'#FCE7F3' },
-  { v:'yellow', label:'💛 노랑',  cat:'#CA8A04', soft:'#FEF3C7' },
+  { v:'yellow', label:'💛 노랑',  cat:'#111827', soft:'#FEF08A' },
   { v:'green',  label:'💚 초록',  cat:'#10B981', soft:'#D1FAE5' },
   { v:'purple', label:'💜 보라',  cat:'#8B5CF6', soft:'#EDE9FE' },
   { v:'orange', label:'🧡 주황',  cat:'#F97316', soft:'#FFEDD5' }
@@ -18891,7 +18918,7 @@ function evColorCss(ev){
   var c = ev && ev.color ? String(ev.color) : '';
   for(var i = 0; i < EV_COLORS.length; i++){
     if(EV_COLORS[i].v === c && EV_COLORS[i].cat){
-      return '--cat:' + EV_COLORS[i].cat + ';--cat-soft:' + EV_COLORS[i].soft + ';';
+      return '--cat:' + EV_COLORS[i].cat + ';--cat-soft:' + EV_COLORS[i].soft + ';--cat-fill:' + EV_COLORS[i].soft + ';';
     }
   }
   return '';
