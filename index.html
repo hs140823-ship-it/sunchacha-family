@@ -9601,7 +9601,7 @@ function defaultRecurringAnniversaries(){
   });
 }
 
-var SEED_EVENT_VERSION = 'v4'; /* v4: 학사일정 메모·봄방학 3/1까지·3/2 시업식 (#v36) */
+var SEED_EVENT_VERSION = 'v5'; /* v5: 천문대 7~12회차·책나무/숲태권도 겨울방학·구리웰니스 영구 시드 */
 /* 🏫 v4 — 이미 저장된 학사일정도 새 안내(급식·시업식)로 한 번만 맞춘다 */
 function patchSchoolEventsV4(list){
   var fix = {
@@ -9616,6 +9616,30 @@ function patchSchoolEventsV4(list){
     Object.keys(f).forEach(function(k){
       if(e[k] !== f[k]){ e[k] = f[k]; NORMALIZE_DIRTY = true; }
     });
+  });
+  return list;
+}
+var SEED_V5_EVENTS = [
+  { id:'seed5-obs-7',  date:'2027-01-06', end:'',           disp:'bar', time:'18:50', emoji:'🔭', title:'천문대 7회차 수업',  who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'sky',   note:'' },
+  { id:'seed5-obs-8',  date:'2027-02-03', end:'',           disp:'bar', time:'18:50', emoji:'🔭', title:'천문대 8회차 수업',  who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'sky',   note:'' },
+  { id:'seed5-obs-9',  date:'2027-03-03', end:'',           disp:'bar', time:'18:50', emoji:'🔭', title:'천문대 9회차 수업',  who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'sky',   note:'' },
+  { id:'seed5-obs-10', date:'2027-04-07', end:'',           disp:'bar', time:'18:50', emoji:'🔭', title:'천문대 10회차 수업', who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'sky',   note:'' },
+  { id:'seed5-obs-11', date:'2027-05-05', end:'',           disp:'bar', time:'18:50', emoji:'🔭', title:'천문대 11회차 수업', who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'sky',   note:'' },
+  { id:'seed5-obs-12', date:'2027-06-02', end:'',           disp:'bar', time:'18:50', emoji:'🔭', title:'천문대 12회차 수업', who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'sky',   note:'' },
+  { id:'seed5-vac-book', date:'2026-12-28', end:'2026-12-31', disp:'bar', time:'',    emoji:'📚', title:'책나무 겨울방학',    who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'green', note:'' },
+  { id:'seed5-vac-tkd',  date:'2026-12-30', end:'2026-12-31', disp:'bar', time:'',    emoji:'🥋', title:'숲태권도 겨울방학',  who:'jiwoo',   whos:['jiwoo'],           category:'jiwoo',   color:'green', note:'' },
+  { id:'seed5-guri-1',   date:'2026-12-05', end:'',           disp:'bar', time:'',    emoji:'🩺', title:'구리웰니스',         who:'family',  whos:['family'],          category:'family',  color:'green', note:'' },
+  { id:'seed5-guri-2',   date:'2026-12-11', end:'',           disp:'bar', time:'',    emoji:'🩺', title:'구리웰니스',         who:'family',  whos:['family'],          category:'family',  color:'green', note:'' }
+];
+function seedFamilyEventsV5(existing){
+  var list = Array.isArray(existing) ? existing.slice() : [];
+  SEED_V5_EVENTS.forEach(function(s){
+    var dup = list.some(function(e){
+      if(!e) return false;
+      if(e.id === s.id) return true;
+      return e.date === s.date && String(e.title || '').indexOf(s.title) >= 0;
+    });
+    if(!dup) list.push(Object.assign({}, s, { whos: s.whos ? s.whos.slice() : undefined }));
   });
   return list;
 }
@@ -9844,7 +9868,7 @@ function makeDefaultState(){
     tuition: seedTuition(),
     hundredRequests: [],
     examSubjects: ['국어', '수학', '영어', '과학', '도덕', '기타'],
-    familyEvents: seedFamilyEvents([]),
+    familyEvents: seedFamilyEventsV5(seedFamilyEvents([])),
     seedEvents: SEED_EVENT_VERSION,
     calMonth: currentMonthKey(),
     calDay: dayKey(),
@@ -10342,8 +10366,8 @@ function normalize(raw){
       var seeded = (typeof raw.seedEvents === 'string' && raw.seedEvents) ? raw.seedEvents : '';
       var purged = list.filter(function(e){ return e && String(e.end || e.date) >= CAL_DATA_FROM; });
       /* 처음 열 때는 시드 전부, v1 저장본에서는 v2 시드만 더한다 — 저장된 일정은 그대로 */
-      if(!seeded) return seedFamilyEvents(purged);
-      if(seeded !== SEED_EVENT_VERSION) return patchSchoolEventsV4(seedFamilyEventsV3(seedFamilyEventsV2(purged)));
+      if(!seeded) return seedFamilyEventsV5(seedFamilyEvents(purged));
+      if(seeded !== SEED_EVENT_VERSION) return seedFamilyEventsV5(patchSchoolEventsV4(seedFamilyEventsV3(seedFamilyEventsV2(purged))));
       return purged;
     })(),
     examSubjects: (function(){
