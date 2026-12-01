@@ -1236,13 +1236,6 @@ body.mode-kid .cal-tools{display:none !important}
 body.mode-kid #studyPageTabs [data-page="1"]{order:1}
 body.mode-kid #studyPageTabs [data-page="3"]{order:2}
 body.mode-kid #studyPageTabs [data-page="2"]{order:3}
-body.mode-kid #spacePageTabs [data-page="2"]{order:1}
-body.mode-kid #spacePageTabs [data-page="3"]{order:2}
-body.mode-kid #spacePageTabs [data-page="1"]{order:3}
-body.mode-kid #famPageTabs [data-page="2"]{order:1}
-body.mode-kid #famPageTabs [data-page="3"]{order:2}
-body.mode-kid #famPageTabs [data-page="4"]{order:3}
-body.mode-kid #famPageTabs [data-page="1"]{order:4}
 .cal-tool-btn{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 12px;border-radius:999px;
   border:1px solid #FBE4EF;background:linear-gradient(150deg,#FFF6FB,#FFF9EC);color:#B4477A;font-size:11.5px;font-weight:900;cursor:pointer}
 .cal-tool-btn:hover{border-color:#F6CFE2;background:linear-gradient(150deg,#FFF1F9,#FFF6E4)}
@@ -12946,17 +12939,6 @@ function applyMode(){
   document.body.setAttribute('data-kid', MODE);
   document.body.setAttribute('data-face', MODE);
   applyHomeLayout();
-  var _mk = isKidMode() ? 'kid' : 'adult';
-  if(window._prevModeKind !== _mk){
-    window._prevModeKind = _mk;
-    if(isKidMode()){
-      if(typeof setSpacePage === 'function') setSpacePage(2, true); else SPACE_PAGE = 2;
-      if(typeof setFamPage === 'function') setFamPage(2, true); else FAM_PAGE = 2;
-    }else{
-      if(typeof setSpacePage === 'function') setSpacePage(1, true); else SPACE_PAGE = 1;
-      if(typeof setFamPage === 'function') setFamPage(1, true); else FAM_PAGE = 1;
-    }
-  }
   if(isKidMode()) state.current = MODE;
   if(isDadMode()) state.current = dadKidNow();
 
@@ -14981,33 +14963,19 @@ function rewardGuideStampsPageHtml(kidKey, onlyFunPass){
       '</div>' +
       '<div class="rgd-grid">' + cards + '</div>' +
       '<div class="rgd-fp-cheer"><img src="' + avImg + '" alt="" aria-hidden="true"><span>⭐ 지금도 충분해요! 조금씩 모아도 멋진 보상이 기다리고 있어요! 💗</span></div>' +
-    '</div>') : ('<div class="rgd-manual">' +
-      '<div class="m-head">' +
-        '<div class="m-pill">🎀 도장 설명서</div>' +
-        '<p class="m-sub">도장 100개 모을 때마다 선물이 열려요! 🎉</p>' +
+    '</div>') : ('<div class="rgd-stamps">' +
+      '<div class="rgd-fp-head">' +
+        rgdArt('wkTrophy', 'xl rgd-fp-trophy') +
+        '<div class="rgd-fp-head-mid">' +
+          '<span class="rgd-fp-rib">🎀 도장 설명서</span>' +
+          '<p class="rgd-fp-sub">도장 100개 모을 때마다 선물이 열려요! 🎉</p>' +
+        '</div>' +
       '</div>' +
-      '<div class="m-sec">🎁 100개마다 받는 선물</div>' +
-      '<div class="m-grid">' +
-        '<div class="m-c gold"><div class="n">100개</div><div class="e">🪙</div><div class="v">1,000원</div></div>' +
-        '<div class="m-c blue"><div class="n">200개</div><div class="e">🐷</div><div class="v">2,000원</div></div>' +
-        '<div class="m-c rose"><div class="n">300개</div><div class="e">📚</div><div class="v">책 1권</div></div>' +
-        '<div class="m-c gold"><div class="n">400개</div><div class="e">🪙</div><div class="v">1,000원</div></div>' +
-        '<div class="m-c blue"><div class="n">500개</div><div class="e">🐷</div><div class="v">2,000원</div></div>' +
-        '<div class="m-c rose"><div class="n">600개</div><div class="e">📚</div><div class="v">책 1권</div></div>' +
-        '<div class="m-c gold"><div class="n">700개</div><div class="e">🪙</div><div class="v">1,000원</div></div>' +
-        '<div class="m-c blue"><div class="n">800개</div><div class="e">🐷</div><div class="v">2,000원</div></div>' +
-        '<div class="m-c rose"><div class="n">900개</div><div class="e">📚</div><div class="v">책 1권</div></div>' +
-      '</div>' +
-      '<p class="m-note">📖 책은 읽고 싶은 책으로 골라요. 학습만화도 OK!</p>' +
-      '<div class="m-sec">🎟️ 도장 1,000개가 되면?</div>' +
-      '<div class="m-big">' +
-        '<div class="t">🎁 FUN PASS</div>' +
-        '<div class="m">10,000원</div>' +
-        '<div class="d">인형뽑기 · 오락실 · 스티커사진 · 코인노래방에서 신나게 놀아요!</div>' +
-      '</div>' +
-      '<div class="m-box"><b>🛍️ 어디서 쓸 수 있어요?</b><p>빵꾸똥꾸문구점 · 다이소 · 편의점 · 올리브영</p></div>' +
-      '<div class="m-box"><b>✨ 걱정 마세요!</b><p>선물을 받아도 내 도장은 그대로예요. 1,000개가 되면 두 번째 도전이 시작돼요!</p></div>' +
-      '<div class="m-cheer"><span class="f">' + (kidKey === 'jiwoo' ? '👧' : '👦') + '</span><span>⭐ 하루에 조금씩만 모아도 멋진 선물이 기다리고 있어! 💗</span></div>' +
+      '<div class="rgd-grid">' + stampMilestones().map(function(r){ return rewardGuideCellHtml(r, -1, -1, false, null); }).join('') + '</div>' +
+      '<div class="rgd-capbox" style="margin-top:8px"><span>📖 <b>책은 읽고 싶은 책으로 골라요</b><br><small>학습만화도 OK! · 인형뽑기·오락실·스티커사진·코인노래방은<br>1,000개 FUN PASS로 즐겨요</small></span></div>' +
+      '<div class="rgd-capbox" style="margin-top:8px"><span>🛍️ <b>어디서 쓸 수 있어요?</b><br><small>' + esc(STAMP_USAGE) + '</small></span></div>' +
+      '<div class="rgd-capbox" style="margin-top:8px"><span>✨ <b>걱정 마세요!</b><br><small>선물을 받아도 도장은 차감되지 않아요.<br>1,000개가 되면 2회차 도전이 이어져요!</small></span></div>' +
+      '<div class="rgd-fp-cheer"><img src="' + avImg + '" alt="" aria-hidden="true"><span>⭐ 하루에 조금씩만 모아도 멋진 선물이 기다리고 있어요! 💗</span></div>' +
     '</div>');
   return infoHtml + stampsHtml;
 }
