@@ -9867,7 +9867,7 @@ function makeDefaultState(){
       rewardLog: []
     };
   });
-  return {
+  var def = {
     v: 3,
     current: KID_DEFS[0].key,
     /* ✏️ 전체 수정(#6282): 'seonwoo' | 'jiwoo' | 'all' — 엄마 화면에서 고친 내용이 누구에게 가는지 */
@@ -9928,6 +9928,9 @@ function makeDefaultState(){
     /* 🏫 학교 정보 — 학교명·학년·반 (표 위 줄에서 고침) */
     schoolInfo: {}
   };
+  applyRestore1130(def);
+  def.restore1130v2 = true;
+  return def;
 }
 
 var NORMALIZE_DIRTY = false;
@@ -11042,6 +11045,13 @@ function normalize(raw){
     edits: (fp.edits && typeof fp.edits === 'object') ? fp.edits : {}
   };
   if(alignFamilyMissionLists(s)) NORMALIZE_DIRTY = true;
+  if(!raw.restore1130v2){
+    applyRestore1130(s);
+    s.restore1130v2 = true;
+    NORMALIZE_DIRTY = true;
+  }else{
+    s.restore1130v2 = true;
+  }
   return s;
 }
 /* 🤝 FAMILY(함께·스스로) 미션 목록을 두 아이가 똑같이, 같은 순서로 갖게 맞춘다 (#v29)
@@ -12383,6 +12393,35 @@ function adjustSumOf(kidKey, kind, month){
     sum += Number(a.amount) || 0;
   });
   return sum;
+}
+function applyRestore1130(s){
+  if(!s || typeof s !== 'object' || !s.kids) return;
+  var targets = {
+    seonwoo: { money: 5800, stamp: 38 },
+    jiwoo:   { money: 5800, stamp: 38 }
+  };
+  var prevState = state;
+  state = s;
+  try{
+    ['seonwoo', 'jiwoo'].forEach(function(k){
+      var kid = s.kids[k];
+      if(!kid) return;
+      if(!Array.isArray(kid.adjustments)) kid.adjustments = [];
+      if(kid.adjustments.some(function(a){ return a && a.id === 'restore-1130-m-' + k; })) return;
+      var curBal = balanceRaw(k);
+      var diffM = targets[k].money - curBal;
+      if(diffM > 0){
+        kid.adjustments.push({ id: 'restore-1130-m-' + k, date: '2026-11-30', kind: 'money', amount: diffM, memo: '11월 용돈 복구' });
+      }
+      var curSt = totalStamps(k);
+      var diffS = targets[k].stamp - curSt;
+      if(diffS > 0){
+        kid.adjustments.push({ id: 'restore-1130-s-' + k, date: '2026-11-30', kind: 'stamp', amount: diffS, memo: '11월 도장 복구' });
+      }
+    });
+  }finally{
+    state = prevState;
+  }
 }
 /* 지급 기록을 빼기 전의 잔액 — 직접 맞추기의 차이값을 정확히 계산하려고 쓴다 */
 function balanceRaw(kidKey){
