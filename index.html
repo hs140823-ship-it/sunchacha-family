@@ -6851,24 +6851,28 @@ var ACADEMY_SEED = {
       label: '12월 시간표',
       school: { 1:'5교시', 2:'6교시', 3:'5교시', 4:'5교시', 5:'5교시' },
       entries: [
-        /* 월 · 수 — 올림피아드 수학 (양원성당 16:10 학원차) */
-        [1,'14:30','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [1,'16:35','18:45','올림피아드 수학','용마산로115길 108 4층','walk','','양원성당','bus','16:10','bus','양원성당 하차 · 엄마차 픽업'],
+        /* 월 */
+        { day:1, start:'14:30', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:15', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:1, start:'15:30', end:'16:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'수학가방' },
+        { day:1, start:'16:35', end:'18:45', name:'올림피아드 수학', place:'용마산로115길 108 4층', move:'bus', goBusTime:'16:09', goPlace:'양원성당', goPlaceIcon:'📍', backMove:'bus', backBusTime:'18:50', backPlace:'학원앞', backPlaceIcon:'📍' },
         /* 화 */
-        [2,'14:50','15:20','지나스영어학원','신내역시티프라디움','walk','','지하주차장','mom'],
-        [2,'16:10','17:00','화요일 축구','망우청소년센터','mom','','집','walk'],
-        [2,'17:10','18:10','예진피아노','J타워 4층','walk',''],
+        { day:2, start:'14:50', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:40', goPlace:'B1주차장', goPlaceIcon:'📍', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'📍' },
+        { day:2, start:'15:40', end:'16:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'축구복 ,축구가방' },
+        { day:2, start:'16:10', end:'17:00', name:'화요일 축구', place:'망우청소년센터' },
+        { day:2, start:'17:10', end:'18:10', name:'예진피아노', place:'J타워 4층' },
         /* 수 */
-        [3,'14:00','15:20','지나스영어학원','신내역시티프라디움','walk','','지하주차장','mom'],
-        [3,'16:35','18:45','올림피아드 수학','용마산로115길 108 4층','walk','','양원성당','bus','16:10','bus','양원성당 하차 · 엄마차 픽업'],
+        { day:3, start:'14:00', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'13:50', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:3, start:'15:30', end:'16:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'휴식, 수학가방' },
+        { day:3, start:'16:35', end:'18:45', name:'올림피아드 수학', place:'용마산로115길 108 4층', move:'bus', goBusTime:'16:09', goPlace:'양원성당', goPlaceIcon:'📍', backMove:'bus', backBusTime:'18:50', backPlace:'학원앞', backPlaceIcon:'📍' },
         /* 목 */
-        [4,'14:30','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [4,'15:30','16:30','책나무','J타워 3층','mom',''],
-        [4,'16:40','18:20','원업복싱','DS프라자 3층','walk',''],
+        { day:4, start:'13:50', end:'14:10', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'영어가방' },
+        { day:4, start:'14:30', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:15', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:4, start:'15:30', end:'16:30', name:'책나무', place:'J타워 3층' },
+        { day:4, start:'16:30', end:'17:30', name:'예진피아노', place:'J타워 4층' },
         /* 금 */
-        [5,'14:30','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [5,'15:30','16:30','예진피아노','J타워 4층','mom',''],
-        [5,'17:10','18:10','금요일 축구','골든에이지축구교실','walk','','학원 앞','bus','16:30','bus']
+        { day:5, start:'14:30', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:15', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:5, start:'15:40', end:'16:20', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'축구복, 축구가방' },
+        { day:5, start:'17:10', end:'18:10', name:'금요일 축구', place:'골든에이지축구교실', backMove:'bus' }
       ]
     },
     '2027-01': {
@@ -6931,25 +6935,32 @@ var ACADEMY_SEED = {
       label: '12월 시간표',
       school: { 1:'4교시', 2:'5교시', 3:'5교시', 4:'5교시', 5:'4교시' },
       entries: [
-        /* 월 · 수 — 올림피아드 수학 */
-        [1,'13:00','14:00','예진피아노','J타워 4층'],
-        [1,'14:30','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [1,'16:35','18:45','올림피아드 수학','용마산로115길 108 4층'],
+        /* 월 */
+        { day:1, start:'13:00', end:'14:00', name:'예진피아노', place:'J타워 4층' },
+        { day:1, start:'14:30', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:15', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:1, start:'15:30', end:'16:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'수학가방' },
+        { day:1, start:'16:35', end:'18:45', name:'올림피아드 수학', place:'용마산로115길 108 4층', move:'bus', goBusTime:'16:09', goPlace:'양원성당', goPlaceIcon:'📍', backMove:'bus', backBusTime:'18:50', backPlace:'학원앞', backPlaceIcon:'📍' },
         /* 화 */
-        [2,'14:50','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [2,'15:30','16:30','책나무','J타워 3층','mom',''],
-        [2,'17:20','18:20','숲태권도','DS프라자 5층','walk','','집','walk'],
+        { day:2, start:'13:50', end:'14:30', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'영어가방' },
+        { day:2, start:'14:50', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:40', goPlace:'B1주차장', goPlaceIcon:'📍', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'📍' },
+        { day:2, start:'15:30', end:'16:30', name:'책나무', place:'J타워 3층' },
+        { day:2, start:'16:40', end:'17:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'도복입기' },
+        { day:2, start:'17:20', end:'18:20', name:'숲태권도', place:'DS프라자 5층' },
         /* 수 */
-        [3,'14:00','15:20','지나스영어학원','신내역시티프라디움','walk','','지하주차장','mom'],
-        [3,'16:35','18:45','올림피아드 수학','용마산로115길 108 4층'],
+        { day:3, start:'14:00', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'13:50', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:3, start:'15:30', end:'16:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'휴식, 수학가방' },
+        { day:3, start:'16:35', end:'18:45', name:'올림피아드 수학', place:'용마산로115길 108 4층', move:'bus', goBusTime:'16:09', goPlace:'양원성당', goPlaceIcon:'📍', backMove:'bus', backBusTime:'18:50', backPlace:'학원앞', backPlaceIcon:'📍' },
         /* 목 */
-        [4,'14:30','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [4,'15:30','16:30','책나무','J타워 3층','mom',''],
-        [4,'17:20','18:20','숲태권도','DS프라자 5층','walk','','집','walk'],
+        { day:4, start:'13:50', end:'14:10', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'영어가방' },
+        { day:4, start:'14:30', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:15', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:4, start:'15:30', end:'16:30', name:'책나무', place:'J타워 3층' },
+        { day:4, start:'16:40', end:'17:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'도복입기' },
+        { day:4, start:'17:20', end:'18:20', name:'숲태권도', place:'DS프라자 5층' },
         /* 금 */
-        [5,'13:00','14:00','예진피아노','J타워 4층'],
-        [5,'14:30','15:20','지나스영어학원','신내역시티프라디움','walk','','집','mom'],
-        [5,'17:20','18:20','숲태권도','DS프라자 5층','walk','','집','walk']
+        { day:5, start:'13:00', end:'14:00', name:'예진피아노', place:'J타워 4층' },
+        { day:5, start:'14:30', end:'15:20', name:'지나스영어학원', place:'신내역시티프라디움', move:'mom', goBusTime:'14:15', goPlace:'B1주차장', goPlaceIcon:'🅿️', backMove:'mom', backBusTime:'15:22', backPlace:'B2주차장', backPlaceIcon:'🅿️' },
+        { day:5, start:'15:30', end:'17:00', name:'집에서 간식먹고 준비해요!', stop:'home', stopPlace:'휴식, 도복입기' },
+        { day:5, start:'17:20', end:'18:20', name:'숲태권도', place:'DS프라자 5층' }
       ]
     },
     '2027-01': {
@@ -7054,10 +7065,11 @@ function fixSavedAcademyPlaces(raw){
    11월 20일 학원 시간표 사진과 부모님 확인(#3432 · #3439 · #3442 · #3462 · #3473)으로
    시간·건물·층이 바뀌었습니다. 11월·12월·1월 시간표만 기본값으로 한 번 새로 넣고,
    그 뒤로는 부모님이 고친 시간표를 건드리지 않아요. */
-var SCHEDULE_FIX_VERSION = 'v2';
-var SCHEDULE_FIX_MONTHS = ['2026-11', '2026-12', '2027-01'];
+var SCHEDULE_FIX_VERSION = 'v3';
+var SCHEDULE_FIX_MONTHS = ['2026-12'];
 /* 기본값 한 줄 배열 → 저장하는 학원 칸 */
 function seedEntrySaved(e){
+  if(e && !Array.isArray(e)) return Object.assign({ id: uid() }, e);
   return {
     id: uid(), day: e[0], start: e[1], end: e[2] || '', name: e[3], memo: e[4] || '',
     move: e[5] || '', pickup: e[6] || '', via: e[7] || '', viaMove: e[8] || '', viaNote: e[9] || '',
@@ -9418,6 +9430,18 @@ function onSyncError(err){
   else if(/permission-denied|unauthenticated/i.test(code)) setSyncStatus('error');
   else setSyncStatus('offline');
 }
+function stateRichnessScore(s){
+  if(!s || typeof s !== 'object') return 0;
+  var score = Array.isArray(s.familyEvents) ? s.familyEvents.length : 0;
+  ['seonwoo', 'jiwoo'].forEach(function(k){
+    var kid = s.kids && s.kids[k];
+    if(!kid) return;
+    if(kid.days && typeof kid.days === 'object') score += Object.keys(kid.days).length * 3;
+    if(Array.isArray(kid.academies)) score += kid.academies.length * 2;
+    if(Array.isArray(kid.basicTasks)) score += kid.basicTasks.length;
+  });
+  return score;
+}
 function onFamilySnapshot(snap){
   if(!SYNC.enabled) return;
   var exists = false, data = null;
@@ -9437,8 +9461,11 @@ function onFamilySnapshot(snap){
   var fromMe = !!(data.updatedBy && data.updatedBy === TAB_ID);
   if(first && !fromMe){
     var localAt = readLocalMeta().updatedAt;
-    if(localAt > remoteAt + 1500){
-      /* 로그인 전에 이 기기에서 적은 기록이 더 최신 → 이 기기 것을 올린다 */
+    var remoteState = (data.state && typeof data.state === 'object') ? data.state : data;
+    var localScore = stateRichnessScore(state);
+    var remoteScore = stateRichnessScore(remoteState);
+    if(localAt > remoteAt + 1500 && localScore >= remoteScore){
+      /* 로그인 전에 이 기기에서 적은 기록이 더 최신이고 데이터도 더 풍부할 때만 올린다 */
       SYNC.lastRemoteUpdatedAt = remoteAt;
       pushFamilyState(true);
       toast('이 기기의 최신 기록을 가족 문서에 올렸어요 ☁️');
@@ -9601,7 +9628,7 @@ function defaultRecurringAnniversaries(){
   });
 }
 
-var SEED_EVENT_VERSION = 'v5'; /* v5: 천문대 7~12회차·책나무/숲태권도 겨울방학·구리웰니스 영구 시드 */
+var SEED_EVENT_VERSION = 'v7'; /* v7: 천문대 7~12회차·책나무/숲태권도 겨울방학·구리웰니스·12월 필라테스·12/1 일정 영구 시드 */
 /* 🏫 v4 — 이미 저장된 학사일정도 새 안내(급식·시업식)로 한 번만 맞춘다 */
 function patchSchoolEventsV4(list){
   var fix = {
@@ -9629,7 +9656,15 @@ var SEED_V5_EVENTS = [
   { id:'seed5-vac-book', date:'2026-12-28', end:'2026-12-31', disp:'bar', time:'',    emoji:'📚', title:'책나무 겨울방학',    who:'seonwoo', whos:['seonwoo','jiwoo'], category:'seonwoo', color:'green', note:'' },
   { id:'seed5-vac-tkd',  date:'2026-12-30', end:'2026-12-31', disp:'bar', time:'',    emoji:'🥋', title:'숲태권도 겨울방학',  who:'jiwoo',   whos:['jiwoo'],           category:'jiwoo',   color:'green', note:'' },
   { id:'seed5-guri-1',   date:'2026-12-05', end:'',           disp:'bar', time:'',    emoji:'🩺', title:'구리웰니스',         who:'family',  whos:['family'],          category:'family',  color:'green', note:'' },
-  { id:'seed5-guri-2',   date:'2026-12-11', end:'',           disp:'bar', time:'',    emoji:'🩺', title:'구리웰니스',         who:'family',  whos:['family'],          category:'family',  color:'green', note:'' }
+  { id:'seed5-guri-2',   date:'2026-12-11', end:'',           disp:'bar', time:'',    emoji:'🩺', title:'구리웰니스',         who:'family',  whos:['family'],          category:'family',  color:'green', note:'' },
+  { id:'seed6-pil-1202', date:'2026-12-02', end:'',           disp:'bar', time:'09:00', emoji:'🧘', title:'플린필라테스',      who:'mom',     whos:['mom'],             category:'mom',     note:'' },
+  { id:'seed6-pil-1204', date:'2026-12-04', end:'',           disp:'bar', time:'09:00', emoji:'🧘', title:'플린필라테스',      who:'mom',     whos:['mom'],             category:'mom',     note:'' },
+  { id:'seed6-pil-1207', date:'2026-12-07', end:'',           disp:'bar', time:'09:00', emoji:'🧘', title:'플린필라테스',      who:'mom',     whos:['mom'],             category:'mom',     note:'' },
+  { id:'seed6-pil-1209', date:'2026-12-09', end:'',           disp:'bar', time:'09:00', emoji:'🧘', title:'플린필라테스',      who:'mom',     whos:['mom'],             category:'mom',     note:'' },
+  { id:'seed6-pil-1211', date:'2026-12-11', end:'',           disp:'bar', time:'10:00', emoji:'🧘', title:'플린필라테스',      who:'mom',     whos:['mom'],             category:'mom',     note:'' },
+  { id:'seed7-sci-1201', date:'2026-12-01', end:'',           disp:'bar', time:'09:00', emoji:'🔬', title:'과학 단원 평가',    who:'seonwoo', whos:['seonwoo'],         category:'seonwoo', note:'소리의 성질' },
+  { id:'seed7-soc-1201', date:'2026-12-01', end:'',           disp:'bar', time:'16:00', emoji:'⚽', title:'화요일 축구 등록',  who:'seonwoo', whos:['seonwoo'],         category:'seonwoo', note:'망우청소년센터' },
+  { id:'seed7-dad-1201', date:'2026-12-01', end:'',           disp:'bar', time:'18:00', emoji:'🍻', title:'병태삼촌',          who:'dad',     whos:['dad'],             category:'dad',     note:'' }
 ];
 function seedFamilyEventsV5(existing){
   var list = Array.isArray(existing) ? existing.slice() : [];
