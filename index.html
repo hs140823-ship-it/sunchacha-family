@@ -5244,18 +5244,13 @@ body.mode-kid .home-more{display:none}
 
   <!-- 🌱 아침 습관 3가지 (HOME · 1p 체크 + 2p 아침 습관 7일 스탬프 좌우 슬라이드) -->
   <section class="card home-habit" id="homeHabitCard" aria-label="아침 습관 3가지" hidden>
-    <div class="hh-pager" id="homeHabitPager">
-      <div class="hh-page">
-        <div class="card-head habit-head">
-          <h2>🌱 아침 습관 3가지</h2>
-        </div>
-        <div class="habit-rounds" id="homeHabitRounds"></div>
-        <p class="habit-time-note" style="margin:8px 0 0;text-align:center;font-size:11px;font-weight:800;color:#6E7D91">☀️ 오전 12시 이전에 완료하면 100원 적립</p>
-      </div>
-      <div class="hh-page" id="homeHabitStampPage"></div>
+    <div class="card-head habit-head">
+      <h2>🌱 아침 습관 3가지</h2>
     </div>
-    <div class="hh-dots" id="homeHabitDots" aria-hidden="true"><i class="on"></i><i></i></div>
+    <div class="habit-rounds" id="homeHabitRounds"></div>
+    <p class="habit-time-note" style="margin:8px 0 0;text-align:center;font-size:11px;font-weight:800;color:#6E7D91">☀️ 오전 12시 이전에 완료하면 100원 적립</p>
   </section>
+  <div id="homeHabitStampCard" aria-label="아침 습관 7일 스탬프" hidden></div>
 
   <!-- 3) 🕒 오늘의 시간표 (아이: 오늘 할 일 바로 아래 · #3001) -->
   <section class="card academy home-academy" id="homeAcademyCard" aria-label="오늘의 시간표">
@@ -12910,15 +12905,16 @@ function applyHomeLayout(){
   var sum = $('#homeSumCard');
   var academy = $('#homeAcademyCard');
   var habit = $('#homeHabitCard');
+  var habitStamp = $('#homeHabitStampCard');
   var study = $('#homeStudyCard');
   var pHabit = $('#homeParentHabitCard');
   if(!events || !sum || !academy) return;
   if(routine) routine.hidden = true;
   var host = events.parentNode;
   if(!host) return;
-  /* 아이: 오늘의 일정 → 🌱 아침 습관 3가지 → 오늘의 시간표 → 오늘의 학습 → 우리 가족 (#17104 — 아침 습관이 시간표 위로)
-     엄마·아빠: 일정 → 건강 루틴 → 시간표 → 우리 가족 (#v25) */
-  var seq = isKidMode() ? [events, habit, academy, study, sum] : [events, pHabit, academy, sum];
+  /* 아이: 오늘의 일정 → 🌱 아침 습관 3가지 → 🌞 아침 습관 7일 스탬프 → 오늘의 시간표 → 오늘의 학습 → 우리 가족
+     엄마·아빠: 일정 → (아침 습관 · 스탬프) → 건강 루틴 → 시간표 → 우리 가족 */
+  var seq = isKidMode() ? [events, habit, habitStamp, academy, study, sum] : [events, habit, habitStamp, pHabit, academy, sum];
   var cursor = events;
   for(var i = 1; i < seq.length; i++){
     var el = seq[i];
@@ -20221,18 +20217,10 @@ function renderHome(){
           '<span class="hr-name">' + esc(it.label) + '</span></button>';
       }).join('') : '<p class="home-empty">아침 습관 항목이 아직 없어요</p>';
     }
-    var hsp = $('#homeHabitStampPage');
-    if(hsp){
-      hsp.innerHTML = rwsPageOf(kk2, 1).html;
-    }
-    var hpg = $('#homeHabitPager');
-    if(hpg && !hpg._hhBound){
-      hpg._hhBound = true;
-      hpg.addEventListener('scroll', function(){
-        var idx = Math.round(hpg.scrollLeft / Math.max(1, hpg.clientWidth));
-        var dots = document.querySelectorAll('#homeHabitDots i');
-        dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
-      }, { passive: true });
+    var hsc = $('#homeHabitStampCard');
+    if(hsc){
+      hsc.hidden = false;
+      hsc.innerHTML = rwsPageOf(kk2, 1).html;
     }
     var hcnt = $('#homeHabitCnt');
     if(hcnt) hcnt.textContent = (mItems2.length ? ('오늘 ' + mDone2 + '/' + mItems2.length) : '오늘 0/3');
@@ -20240,6 +20228,8 @@ function renderHome(){
     if(hp) hp.textContent = (mItems2.length && mDone2 >= mItems2.length) ? '참 잘했어요!' : '하나마다 +1 도장';
   }else{
     if(habitCard) habitCard.hidden = true;
+    var hscOff = $('#homeHabitStampCard');
+    if(hscOff){ hscOff.hidden = true; hscOff.innerHTML = ''; }
   }
   if(isKidMode()){
     var kk2s = MODE;
