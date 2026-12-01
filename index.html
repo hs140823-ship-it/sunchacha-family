@@ -13597,14 +13597,25 @@ function renderMissions(){
     else orderedStudyTasks(kidKey).forEach(function(t){ if(d.basic[t.id]) lastDoneId = t.id; });
   }
   /* 🏫 학교 → 📚 학원 → 🌱 스스로 묶음으로 나누어 보여 준다 (#study)
-     · 엄마 화면: 세 분류 모두 + 분류별 ＋ 추가 버튼
+     · 엄마 화면: 세 분류 모두 + 분류별 ＋ 추가 버튼 (전체 선택 시 선우·지우 모두 표시)
      · 아이 화면: 엄마가 항목을 넣은 분류만, 모두 비었으면 안내 한 줄 */
+  var showAllKids = isParent && editScopeNow() === 'all';
   var shownCats = 0;
   STUDY_CATS.forEach(function(c){
-    var items = studyTasksInCat(kidKey, c.key);
-    if(!isParent && !items.length) return;
+    var rowPairs = [];
+    if(showAllKids){
+      ['seonwoo', 'jiwoo'].forEach(function(kk){
+        studyTasksInCat(kk, c.key).forEach(function(t){ rowPairs.push({ kid: kk, task: t }); });
+      });
+    }else{
+      studyTasksInCat(kidKey, c.key).forEach(function(t){ rowPairs.push({ kid: kidKey, task: t }); });
+    }
+    if(!isParent && !rowPairs.length) return;
     var catDone = 0;
-    items.forEach(function(t){ if(d.basic[t.id]) catDone++; });
+    rowPairs.forEach(function(p){
+      var kd = showAllKids ? ensureDay(p.kid, key) : d;
+      if(kd.basic[p.task.id]) catDone++;
+    });
     shownCats++;
     var boxCls = c.key === 'academy' ? 'cat-academy' : (c.key === 'self' ? 'cat-self' : 'cat-school');
     var catIco = c.key === 'academy' ? '📖' : c.icon;
@@ -13613,27 +13624,31 @@ function renderMissions(){
         '<span class="sg-ico" aria-hidden="true">' + catIco + '</span>' +
         '<span class="sg-name">' + esc(c.label) + '</span>' +
         (isParent ? '<button type="button" class="sg-add" data-action="add-study" data-cat="' + c.key + '" data-parent-only="1" aria-label="' + esc(c.label) + ' 항목 추가">＋ 추가</button>' : '') +
-        '<span class="sg-count">' + catDone + ' / ' + items.length + '</span>' +
+        '<span class="sg-count">' + catDone + ' / ' + rowPairs.length + '</span>' +
       '</div><ul class="study-cat-list">';
-    if(!items.length){
+    if(!rowPairs.length){
       html += '<li class="study-empty" data-study-cat="' + c.key + '">아직 항목이 없어요 — ＋ 추가로 넣어 주세요</li>';
     }else{
-      items.forEach(function(t){
-        var isDone = !!d.basic[t.id];
-        html += '<li class="task-row' + (isDone ? ' done' : '') + '" data-basic-id="' + t.id + '" data-basic-cat="' + c.key + '">' +
+      rowPairs.forEach(function(p){
+        var t = p.task;
+        var rowKid = p.kid;
+        var kd = showAllKids ? ensureDay(rowKid, key) : d;
+        var isDone = !!kd.basic[t.id];
+        var kidBadge = showAllKids ? '<span class="t-kid-tag" style="display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;margin-right:5px;background:' + (rowKid === 'seonwoo' ? '#EFF6FF;color:#2563EB' : '#FDF2F8;color:#DB2777') + '">' + kidAvHtml(rowKid) + ' ' + esc(kidDef(rowKid).name) + '</span>' : '';
+        html += '<li class="task-row' + (isDone ? ' done' : '') + '" data-basic-id="' + t.id + '" data-basic-cat="' + c.key + '" data-kid="' + rowKid + '">' +
           '<span class="t-hit" aria-hidden="true">' +
             '<span class="t-main">' +
-              '<span class="t-name">' + esc(t.label) + (isParent ? studyRepeatBadge(t) : '') + '</span>' +
+              '<span class="t-name">' + kidBadge + esc(t.label) + (isParent ? studyRepeatBadge(t) : '') + '</span>' +
               (t.memo ? '<span class="t-reward">' + esc(t.memo) + '</span>' : '') +
             '</span>' +
           '</span>' +
           (isParent
             ? '<span class="t-tools">' +
-                '<button type="button" data-action="edit-study" data-id="' + t.id + '" data-parent-only="1" aria-label="' + esc(t.label) + ' 수정">✏️</button>' +
-                '<button type="button" data-action="del-study" data-id="' + t.id + '" data-parent-only="1" aria-label="' + esc(t.label) + ' 삭제">✕</button>' +
+                '<button type="button" data-action="edit-study" data-id="' + t.id + '" data-kid="' + rowKid + '" data-parent-only="1" aria-label="' + esc(t.label) + ' 수정">✏️</button>' +
+                '<button type="button" data-action="del-study" data-id="' + t.id + '" data-kid="' + rowKid + '" data-parent-only="1" aria-label="' + esc(t.label) + ' 삭제">✕</button>' +
               '</span>'
             : '') +
-          '<button type="button" class="t-toggle" data-action="toggle-basic" data-id="' + t.id + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="' + esc(t.label) + ' 완료 표시">' + (isDone ? '✓' : '') + '</button>' +
+          '<button type="button" class="t-toggle" data-action="toggle-basic" data-id="' + t.id + '" data-kid="' + rowKid + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="' + esc(t.label) + ' 완료 표시">' + (isDone ? '✓' : '') + '</button>' +
         '</li>';
       });
     }
@@ -20470,9 +20485,9 @@ function markRow(selector, cls){
   row.classList.add(cls || 'just-done');
   setTimeout(function(){ row.classList.remove(cls || 'just-done'); }, 1600);
 }
-function toggleBasic(id, undo){
+function toggleBasic(id, undo, kidHint){
   if(!canCheck()) return;
-  var kidKey = state.current;
+  var kidKey = (kidHint === 'seonwoo' || kidHint === 'jiwoo') ? kidHint : state.current;
   /* 금·토·일은 한 묶음 — 세 날 모두 같은 금요일 기록을 쓴다 (#study) */
   var key = studyKeyNow();
   var d = ensureDay(kidKey, key);
@@ -21204,6 +21219,25 @@ function paintStudyIconRow(){
 function studyScopeNames(targets){
   return targets.map(function(k){ return kidDef(k).name; }).join('·');
 }
+function studyKidCheckBarHtml(swOn, jwOn){
+  return '<div class="edit-ac-kids" style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0 0 10px;padding:7px 11px;border-radius:12px;background:#F4F7FC;border:1px solid #E2EAF5">' +
+    '<span style="font-size:11.5px;font-weight:800;color:#64748B;white-space:nowrap">적용 대상</span>' +
+    '<label style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer;white-space:nowrap">' +
+      '<input type="checkbox" id="studyKidSeonwoo"' + (swOn ? ' checked' : '') + '>' + kidAvHtml('seonwoo') + ' 선우' +
+    '</label>' +
+    '<label style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;color:#2A3A4C;cursor:pointer;white-space:nowrap">' +
+      '<input type="checkbox" id="studyKidJiwoo"' + (jwOn ? ' checked' : '') + '>' + kidAvHtml('jiwoo') + ' 지우' +
+    '</label>' +
+  '</div>';
+}
+function selectedStudyKidTargets(){
+  var out = [];
+  var sw = $('#studyKidSeonwoo');
+  var jw = $('#studyKidJiwoo');
+  if(sw && sw.checked) out.push('seonwoo');
+  if(jw && jw.checked) out.push('jiwoo');
+  return out;
+}
 function addStudyModal(cat){
   if(!isParentMode()) return;
   STUDY_EDIT_CAT = studyCatDef(cat) ? cat : 'school';
@@ -21215,6 +21249,7 @@ function addStudyModal(cat){
   openModal(
     '<h2 class="modal-title">＋ ' + c.icon + ' ' + esc(c.label) + ' 추가</h2>' +
     '<p class="modal-sub">' + esc(studyScopeNames(targets)) + ' · 매일 공부</p>' +
+    studyKidCheckBarHtml(targets.indexOf('seonwoo') >= 0, targets.indexOf('jiwoo') >= 0) +
     '<div class="set-section">' +
       '<label class="set-field">분류' + studyCatChipsHtml(STUDY_EDIT_CAT) + '</label>' +
       studyIconRowHtml(STUDY_EDIT_ICON, 'studyIconFree') +
@@ -21232,6 +21267,8 @@ function addStudyModal(cat){
 }
 function createStudy(){
   if(!isParentMode()) return;
+  var targets = selectedStudyKidTargets();
+  if(!targets.length){ toast('적용할 아이를 선택해 주세요'); return; }
   var inp = $('#studyLabel');
   var label = inp ? String(inp.value || '').trim().slice(0, 20) : '';
   if(!label){ toast('항목 이름을 적어 주세요'); if(inp) inp.focus(); return; }
@@ -21240,7 +21277,6 @@ function createStudy(){
   var icon = typed || STUDY_EDIT_ICON || (studyCatDef(STUDY_EDIT_CAT) || {}).icon || '📝';
   if(STUDY_EDIT_MANUAL || typed) rememberEmojiForTitle(label, icon);
   var cat = studyCatDef(STUDY_EDIT_CAT) ? STUDY_EDIT_CAT : 'school';
-  var targets = scopeKidKeys();
   var added = [];
   targets.forEach(function(k){
     var tasks = studyTasksOf(k);
@@ -21267,18 +21303,25 @@ function createStudy(){
   renderAll();
   toast('"' + label + '" 항목을 ' + (added.length > 1 ? studyScopeNames(added) + '에게 ' : '') + '추가했어요');
 }
-function editStudyModal(id){
+function editStudyModal(id, kidHint){
   if(!isParentMode()) return;
-  var item = studyTaskOf(state.current, id);
+  var ownerKid = (kidHint === 'seonwoo' || kidHint === 'jiwoo') ? kidHint : state.current;
+  var item = studyTaskOf(ownerKid, id);
   if(!item) return;
   STUDY_EDIT_ICON = item.icon || '📝';
   STUDY_EDIT_MANUAL = false;
   STUDY_EDIT_CAT = item.cat || 'school';
   STUDY_REPEAT = studyRepeatFromTask(item);
   var c = studyCatDef(STUDY_EDIT_CAT);
+  var otherKid = ownerKid === 'seonwoo' ? 'jiwoo' : 'seonwoo';
+  var oldKey = selfLabelKey(item.label);
+  var hasOther = studyTasksOf(otherKid).some(function(t){ return (t.cat || 'school') === STUDY_EDIT_CAT && selfLabelKey(t.label) === oldKey; });
+  var swOn = ownerKid === 'seonwoo' || (editScopeNow() === 'all' && hasOther);
+  var jwOn = ownerKid === 'jiwoo' || (editScopeNow() === 'all' && hasOther);
   openModal(
     '<h2 class="modal-title">✏️ ' + c.icon + ' 매일 공부 수정</h2>' +
-    '<p class="modal-sub">' + esc(kidDef(state.current).name) + ' · ' + esc(c.label) + '</p>' +
+    '<p class="modal-sub">' + esc(kidDef(ownerKid).name) + ' · ' + esc(c.label) + '</p>' +
+    studyKidCheckBarHtml(swOn, jwOn) +
     '<div class="set-section">' +
       '<label class="set-field">분류' + studyCatChipsHtml(STUDY_EDIT_CAT) + '</label>' +
       studyIconRowHtml(STUDY_EDIT_ICON, 'studyEditIconFree') +
@@ -21288,14 +21331,16 @@ function editStudyModal(id){
     '</div>' +
     '<div class="modal-actions">' +
       '<button class="btn btn-ghost" data-action="close-modal">취소</button>' +
-      '<button class="btn btn-primary" data-action="save-study" data-id="' + id + '">저장</button>' +
+      '<button class="btn btn-primary" data-action="save-study" data-id="' + id + '" data-kid="' + ownerKid + '">저장</button>' +
     '</div>'
   );
   var inp = $('#studyEditLabel');
   if(inp){ try{ inp.focus(); inp.select(); }catch(e){} }
 }
-function saveStudy(id){
+function saveStudy(id, kidHint){
   if(!isParentMode()) return;
+  var targets = selectedStudyKidTargets();
+  if(!targets.length){ toast('적용할 아이를 선택해 주세요'); return; }
   var inp = $('#studyEditLabel');
   var label = inp ? String(inp.value || '').trim().slice(0, 20) : '';
   if(!label){ toast('이름을 적어 주세요'); return; }
@@ -21304,35 +21349,52 @@ function saveStudy(id){
   var icon = typed || STUDY_EDIT_ICON || '';
   if(STUDY_EDIT_MANUAL || typed) rememberEmojiForTitle(label, icon);
   var cat = studyCatDef(STUDY_EDIT_CAT) ? STUDY_EDIT_CAT : 'school';
-  var kidKey = state.current;
+  var kidKey = (kidHint === 'seonwoo' || kidHint === 'jiwoo') ? kidHint : state.current;
   var item = studyTaskOf(kidKey, id);
   if(!item) return;
   var oldKey = selfLabelKey(item.label);
   var oldCat = item.cat || 'school';
-  var targets = scopeKidKeys();
   var changed = 0;
-  targets.forEach(function(k){
+  ['seonwoo', 'jiwoo'].forEach(function(k){
+    var want = targets.indexOf(k) >= 0;
     var tasks = studyTasksOf(k);
-    var hit = null;
-    tasks.forEach(function(t){
-      if(hit) return;
-      if(t.id === id) hit = t;
-    });
-    if(!hit){
-      tasks.forEach(function(t){
-        if(hit) return;
-        if((t.cat || 'school') !== oldCat) return;
-        if(selfLabelKey(t.label) === oldKey) hit = t;
-      });
+    var hitIdx = -1;
+    for(var i = 0; i < tasks.length; i++){
+      if(k === kidKey && tasks[i].id === id){ hitIdx = i; break; }
     }
-    if(!hit) return;
-    hit.label = label;
-    if(icon) hit.icon = icon;
-    hit.cat = cat;
-    hit.repeat = STUDY_REPEAT.repeat;
-    hit.days = (STUDY_REPEAT.days || []).slice();
-    hit.onceDate = STUDY_REPEAT.repeat === 'once' ? (hit.onceDate || studyKeyNow()) : '';
-    changed++;
+    if(hitIdx < 0 && k !== kidKey){
+      for(var j = 0; j < tasks.length; j++){
+        if((tasks[j].cat || 'school') === oldCat && selfLabelKey(tasks[j].label) === oldKey){ hitIdx = j; break; }
+      }
+    }
+    if(want){
+      if(hitIdx >= 0){
+        var hit = tasks[hitIdx];
+        hit.label = label;
+        if(icon) hit.icon = icon;
+        hit.cat = cat;
+        hit.repeat = STUDY_REPEAT.repeat;
+        hit.days = (STUDY_REPEAT.days || []).slice();
+        hit.onceDate = STUDY_REPEAT.repeat === 'once' ? (hit.onceDate || studyKeyNow()) : '';
+        changed++;
+      }else if(tasks.length < STUDY_TASK_MAX){
+        var nid = uid();
+        tasks.push({ id: nid, label: label, icon: icon || (studyCatDef(cat) || {}).icon || '📝', cat: cat,
+          repeat: STUDY_REPEAT.repeat,
+          days: (STUDY_REPEAT.days || []).slice(),
+          onceDate: STUDY_REPEAT.repeat === 'once' ? studyKeyNow() : '' });
+        var kid = state.kids[k];
+        if(!Array.isArray(kid.basicOrder)) kid.basicOrder = [];
+        kid.basicOrder.push(nid);
+        changed++;
+      }
+    }else if(hitIdx >= 0 && (k === kidKey || editScopeNow() === 'all')){
+      var remId = tasks[hitIdx].id;
+      tasks.splice(hitIdx, 1);
+      var kObj = state.kids[k];
+      if(kObj && Array.isArray(kObj.basicOrder)) kObj.basicOrder = kObj.basicOrder.filter(function(x){ return x !== remId; });
+      changed++;
+    }
   });
   if(!changed) return;
   saveState();
@@ -21340,9 +21402,9 @@ function saveStudy(id){
   renderAll();
   toast('항목을 고쳤어요');
 }
-function deleteStudy(id){
+function deleteStudy(id, kidHint){
   if(!isParentMode()) return;
-  var kidKey = state.current;
+  var kidKey = (kidHint === 'seonwoo' || kidHint === 'jiwoo') ? kidHint : state.current;
   var item = studyTaskOf(kidKey, id);
   if(!item) return;
   var c = studyCatDef(item.cat || 'school');
@@ -23106,7 +23168,7 @@ document.addEventListener('click', function(e){
       if(scopeChanged){ saveState(); renderAll(); }
       break;
     }
-    case 'toggle-basic': toggleBasic(target.getAttribute('data-id')); break;
+    case 'toggle-basic': toggleBasic(target.getAttribute('data-id'), false, target.getAttribute('data-kid')); break;
     case 'toggle-self': toggleSelf(target.getAttribute('data-id')); break;
     /* 💚 엄마·아빠 건강 루틴 (#v25) — 도장 없이 체크만 */
     case 'toggle-parent-habit': toggleParentHabit(target.getAttribute('data-key')); break;
@@ -23182,9 +23244,9 @@ document.addEventListener('click', function(e){
     case 'study-preset': setStudyPreset(target.getAttribute('data-preset') || 'daily'); break;
     case 'study-day': toggleStudyDay(target.getAttribute('data-day')); break;
     case 'create-study': createStudy(); break;
-    case 'edit-study': editStudyModal(target.getAttribute('data-id')); break;
-    case 'save-study': saveStudy(target.getAttribute('data-id')); break;
-    case 'del-study': deleteStudy(target.getAttribute('data-id')); break;
+    case 'edit-study': editStudyModal(target.getAttribute('data-id'), target.getAttribute('data-kid')); break;
+    case 'save-study': saveStudy(target.getAttribute('data-id'), target.getAttribute('data-kid')); break;
+    case 'del-study': deleteStudy(target.getAttribute('data-id'), target.getAttribute('data-kid')); break;
     case 'pick-study-cat':
       STUDY_EDIT_CAT = studyCatDef(target.getAttribute('data-cat')) ? target.getAttribute('data-cat') : STUDY_EDIT_CAT;
       paintStudyCatChips();
