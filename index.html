@@ -12920,8 +12920,8 @@ function applyHomeLayout(){
   var host = events.parentNode;
   if(!host) return;
   /* 아이: 오늘의 일정 → 🌱 아침 습관 3가지 → 오늘의 시간표 → 오늘의 학습 → 우리 가족 (#17104 — 아침 습관이 시간표 위로)
-     엄마·아빠: 일정 → (아침 습관) → 건강 루틴 → 시간표 → 우리 가족 (#v25) */
-  var seq = isKidMode() ? [events, habit, academy, study, sum] : [events, habit, pHabit, academy, sum];
+     엄마·아빠: 일정 → 건강 루틴 → 시간표 → 우리 가족 (#v25) */
+  var seq = isKidMode() ? [events, habit, academy, study, sum] : [events, pHabit, academy, sum];
   var cursor = events;
   for(var i = 1; i < seq.length; i++){
     var el = seq[i];
@@ -20205,7 +20205,7 @@ function renderHome(){
 
   /* ---- 🌱 아침 습관 · 📘 오늘의 학습 (아이) / 💚 건강 루틴 (엄마·아빠) ---- */
   var habitCard = $('#homeHabitCard'), studyCard = $('#homeStudyCard'), pHabitCard = $('#homeParentHabitCard');
-  var homeKidKey = isKidMode() ? MODE : (editScopeNow() !== 'all' ? editScopeNow() : '');
+  var homeKidKey = isKidMode() ? MODE : '';
   if(homeKidKey){
     var kk2 = homeKidKey;
     var marks2 = peekDay(kk2, dayKey()).self || {};
