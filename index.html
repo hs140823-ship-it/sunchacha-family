@@ -649,8 +649,10 @@ html,body{overscroll-behavior-x:none}
   box-shadow:inset 0 1px 0 #fff, inset 0 -2px 3px rgba(15,23,42,.06), 0 8px 16px -16px rgba(38,66,110,.8);
   padding:7px;
 }
-body[data-face="seonwoo"] .tt-dial{--tt:#3B82F6;--tt2:#60A5FA}
-body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
+body[data-face="seonwoo"] .tt-dial,#timerCard[data-timer-kid="seonwoo"] .tt-dial{--tt:#3B82F6;--tt2:#60A5FA}
+body[data-face="jiwoo"] .tt-dial,#timerCard[data-timer-kid="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
+#timerCard[data-timer-kid="seonwoo"]{--face:#2F7DF6;--face-soft:#DEEBFF}
+#timerCard[data-timer-kid="jiwoo"]{--face:#EC4899;--face-soft:#FFE2EF}
 .tt-svg{width:100%;height:100%;display:block}
 .tt-face{fill:#fff;stroke:rgba(15,23,42,.06);stroke-width:1}
 .tt-ticks{fill:none;stroke:rgba(15,23,42,.22);stroke-width:1;stroke-linecap:round}
@@ -3864,8 +3866,11 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
 .hi-body b{font-size:12px;font-weight:900;color:#2A3743;letter-spacing:-.01em;word-break:keep-all;line-height:1.35}
 .hi-body small{font-size:10.5px;font-weight:700;color:#7A8DA4}
 .hi-date{font-variant-numeric:tabular-nums;white-space:nowrap}
-.hi-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
-.hi-actions .btn{min-height:30px;font-size:10.5px}
+.hi-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-end}
+.hi-actions .btn{min-height:30px;height:30px;font-size:11px;border-radius:999px;padding:0 11px;white-space:nowrap}
+.hi-actions .btn[data-action="approve-hundred"],
+.hi-actions .btn[data-action="allowance-hundred"]{min-width:114px;justify-content:center}
+.hi-actions .btn[data-action="undo-hundred"]{width:30px;padding:0;justify-content:center}
 .hi-wait{font-size:10.5px;font-weight:800;color:#8B5CF6;white-space:nowrap}
 .hi-done{font-size:10.5px;font-weight:900;color:#0F766E;white-space:nowrap;line-height:1.35;padding-top:1px}.hundred-notice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:14px;background:#F5F0FF;border:1px solid rgba(139,92,246,.22)}
 .hn-actions{display:flex;gap:6px;width:100%;margin-top:2px}
@@ -3878,12 +3883,13 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
 .hn-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
 .hn-text b{font-size:12px;font-weight:900;color:#3E2F66;word-break:keep-all}
 .hn-text small{font-size:10px;font-weight:700;color:#7A6A9A}
+.hn-close{flex:0 0 auto;width:24px;height:24px;border-radius:999px;border:1px solid rgba(139,92,246,.24);background:#fff;color:#6D5B95;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;cursor:pointer}
 .hn-go{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#fff;background:#8B5CF6;border-radius:999px;padding:6px 11px;min-height:30px}
 .ac-admin-hint{font-size:10.5px;font-weight:700;color:#7A8DA4;line-height:1.4;margin-top:8px}
 .ac-ro-hint{font-size:10.5px;font-weight:700;color:#93A7BF;line-height:1.4;margin-top:8px}
 body.mode-parent .ac-ro-hint{display:none}
 .ac-add summary small{font-size:10px;font-weight:800;color:#93A7BF;margin-left:4px}
-@media (max-width:420px){.hs-kinds{grid-template-columns:1fr 1fr}.hi-actions{flex-direction:column;align-items:flex-end}}
+@media (max-width:420px){.hs-kinds{grid-template-columns:1fr 1fr}.hundred-item.pending{flex-wrap:wrap}.hundred-item.pending .hi-actions{width:100%;justify-content:flex-end;margin-top:4px}}
 /* 학원 수정 모달: 휴대폰에서도 저장 버튼이 한 화면에 들어오게 2열 유지 */
 .ac-edit .set-grid{grid-template-columns:1fr 1fr;gap:7px}
 .ac-edit .set-field{font-size:10.5px;gap:3px}
@@ -13562,6 +13568,8 @@ function renderMissions(){
   var bar = $('#missionBar');
   if(bar) bar.style.width = pct + '%';
   renderStudyHwBoard(kidKey);
+  var tc = $('#timerCard');
+  if(tc) tc.setAttribute('data-timer-kid', kidKey || '');
 
   var noHw = noHwOn(kidKey, key);
   var basicHint = $('#basicHint');
@@ -15372,7 +15380,7 @@ function undoHundred(id){
   r.paid = false;
   r.paidDate = '';
   r.method = '';
-  r.status = 'pending';
+  r.status = wasPaid ? 'pending' : 'canceled';
   r.approvedAt = '';
   r.approvedBy = '';
   r.statusAt = Date.now();
@@ -15382,7 +15390,7 @@ function undoHundred(id){
   renderRewardStampCards();
   renderRewardOverview();
   renderHome();
-  toast('100점 지급을 되돌렸어요 — 다시 대기 중이에요');
+  toast(wasPaid ? '100점 지급을 되돌렸어요 — 다시 대기 중이에요' : '100점 요청을 삭제했어요');
 }
 /* 한 줄 — 대기(요청일) / 지급 완료(지급일) */
 function hundredRowHtml(r, opts){
@@ -15396,9 +15404,9 @@ function hundredRowHtml(r, opts){
   var way = hundredMethodOf(r);
   if(!paid){
     actions = canDecide
-      ? '<button type="button" class="btn btn-primary btn-sm" data-action="approve-hundred" data-id="' + r.id + '">💵 현금 지급</button>' +
+      ? '<button type="button" class="btn btn-soft btn-sm" data-action="approve-hundred" data-id="' + r.id + '">💵 현금 지급</button>' +
         '<button type="button" class="btn btn-soft btn-sm" data-action="allowance-hundred" data-id="' + r.id + '">💰 용돈으로 주기</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-action="undo-hundred" data-id="' + r.id + '" aria-label="요청 취소">✕</button>'
+        (isParentMode() ? '<button type="button" class="btn btn-soft btn-sm" data-action="undo-hundred" data-id="' + r.id + '" aria-label="요청 취소">✕</button>' : '')
       : '<span class="hi-wait">⏰ 아빠에게 보내기 대기 중</span>';
     return '<div class="hundred-item pending" data-hundred-id="' + r.id + '" data-kid="' + r.kid + '">' +
       '<span class="hi-av" aria-hidden="true"><img src="' + kidAvatarOf(r.kid) + '" alt=""></span>' +
@@ -15577,6 +15585,7 @@ function renderHundred(){
       notice.innerHTML = '<span class="hn-ico" aria-hidden="true">💯</span>' +
         '<span class="hn-text"><b>' + esc(kidDef(first.kid).name + ' · ' + first.kind + ' 맞았어요!') + '</b>' +
         '<small>' + (pend.length > 1 ? '외 ' + (pend.length - 1) + '건 · ' : '') + '현금으로 주거나 용돈에 합산해요</small></span>' +
+        (isParentMode() ? '<button type="button" class="hn-close" data-action="undo-hundred" data-id="' + esc(first.id) + '" aria-label="요청 삭제">✕</button>' : '') +
         '<span class="hn-actions">' +
           '<button type="button" class="hn-go" data-action="approve-hundred" data-id="' + esc(first.id) + '">💵 현금 지급</button>' +
           '<button type="button" class="hn-go" data-action="allowance-hundred" data-id="' + esc(first.id) + '">💰 용돈으로 주기</button>' +
@@ -15677,7 +15686,7 @@ function rewardKidCardHtml(kidKey, primary, multi){
     '<div class="rwd-kidhead">' +
       '<span class="wk-who" style="--kc:' + kd.color + '">' + name + '</span>' +
       '<p class="rwd-kidline" id="' + kidId('walletSub') + '">' + kidAvHtml(kd.key) + ' 이번 주 ' + fmt(st.grand) + ' · 공부·아침 ' + fmt(st.total) + ' / ' + fmt(WEEK_MAX_STUDY_ALL) + '</p>' +
-      (isKidMode() ? '' : '<button type="button" class="tab-mini head-sched" style="margin-left:auto" data-action="open-bonus-modal" aria-label="보너스 주기"><span class="tm-ico" aria-hidden="true">🎁</span><span class="tm-label">보너스 주기</span></button>') +
+      (isDadMode() ? '<button type="button" class="tab-mini head-sched" style="margin-left:auto" data-action="open-bonus-modal" aria-label="보너스 주기"><span class="tm-ico" aria-hidden="true">🎁</span><span class="tm-label">보너스 주기</span></button>' : '') +
     '</div>' +
 
     /* 🎯 이번 달 용돈 목표 게이지 + 2×3 요약 카드를 한 박스로 귀엽게 (#15872) */
