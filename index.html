@@ -1209,6 +1209,16 @@ button.cal-cell:active{transform:scale(.985)}
 .cal-tools-row .cal-tool-btn{white-space:nowrap;min-height:30px;padding:5px 10px;font-size:11px}
 
 body.mode-kid .cal-tools{display:none !important}
+body.mode-kid #studyPageTabs [data-page="1"]{order:1}
+body.mode-kid #studyPageTabs [data-page="3"]{order:2}
+body.mode-kid #studyPageTabs [data-page="2"]{order:3}
+body.mode-kid #spacePageTabs [data-page="2"]{order:1}
+body.mode-kid #spacePageTabs [data-page="3"]{order:2}
+body.mode-kid #spacePageTabs [data-page="1"]{order:3}
+body.mode-kid #famPageTabs [data-page="2"]{order:1}
+body.mode-kid #famPageTabs [data-page="3"]{order:2}
+body.mode-kid #famPageTabs [data-page="4"]{order:3}
+body.mode-kid #famPageTabs [data-page="1"]{order:4}
 .cal-tool-btn{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 12px;border-radius:999px;
   border:1px solid #FBE4EF;background:linear-gradient(150deg,#FFF6FB,#FFF9EC);color:#B4477A;font-size:11.5px;font-weight:900;cursor:pointer}
 .cal-tool-btn:hover{border-color:#F6CFE2;background:linear-gradient(150deg,#FFF1F9,#FFF6E4)}
@@ -5487,26 +5497,14 @@ body.mode-kid .home-more{display:none}
     <section class="tab-panel" id="tabPanel-myspace" role="tabpanel" aria-labelledby="tabBtn-myspace" data-tab-panel="myspace" hidden>
 <section class="sec" aria-label="MY SPACE">
       <div class="rwd-pagetabs space-pagetabs" id="spacePageTabs" role="tablist" aria-label="마이 스페이스 페이지 전환">
-        <button type="button" class="rwd-pagetab on" data-action="space-page" data-page="1" role="tab" aria-selected="true">✨ 스스로 한 일</button>
-        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="2" role="tab" aria-selected="false">⭐ FUN MISSION</button>
-        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="3" role="tab" aria-selected="false">📊 활동 현황</button>
+        <button type="button" class="rwd-pagetab on" data-action="space-page" data-page="1" role="tab" aria-selected="true">📊 활동 현황</button>
+        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="2" role="tab" aria-selected="false">✨ 스스로 한 일</button>
+        <button type="button" class="rwd-pagetab" data-action="space-page" data-page="3" role="tab" aria-selected="false">⭐ FUN MISSION</button>
       </div>
       <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17289) -->
       <div class="sched-kidbar-slot" id="spaceKidBarSlot"></div>
       <div class="rwd-pager" id="spacePager">
       <div class="rwd-page on" data-space-page="1">
-        <div class="card">
-          <div class="group-head"><span class="gh-title">✨ 내 공간 · 생활 습관 체크</span><span class="gh-pill">스스로 체크 · 도장 적립</span></div>
-          <div class="list-tools" data-parent-only="1">
-            <button class="btn btn-ghost btn-sm" data-action="add-self" data-cat="space">＋ 습관 추가</button>
-          </div>
-          <div class="chore-grid" id="spaceList"></div>
-        </div>
-      </div>
-      <div class="rwd-page" data-space-page="2">
-        <div id="weekendBonusCard"></div>
-      </div>
-      <div class="rwd-page" data-space-page="3">
       <div class="card">
         <div class="self-tag space">🏠 내 공간과 내 물건 스스로 관리 · <b>하루 5개 완료 → 스탬프판 🌟</b></div>
         <div class="group-head"><span class="gh-title">📊 이번 주 활동 현황</span><span class="gh-pill">7일 스탬프 · 한 일 기록</span></div>
@@ -5565,6 +5563,18 @@ body.mode-kid .home-more{display:none}
         </div>
       </div>
       </div>
+      <div class="rwd-page" data-space-page="2">
+        <div class="card">
+          <div class="group-head"><span class="gh-title">✨ 내 공간 · 생활 습관 체크</span><span class="gh-pill">스스로 체크 · 도장 적립</span></div>
+          <div class="list-tools" data-parent-only="1">
+            <button class="btn btn-ghost btn-sm" data-action="add-self" data-cat="space">＋ 습관 추가</button>
+          </div>
+          <div class="chore-grid" id="spaceList"></div>
+        </div>
+      </div>
+      <div class="rwd-page" data-space-page="3">
+        <div id="weekendBonusCard"></div>
+      </div>
       </div>
     </section>
 
@@ -5580,8 +5590,8 @@ body.mode-kid .home-more{display:none}
 
     <div class="rwd-pagetabs study-pagetabs" id="studyPageTabs" role="tablist" aria-label="스터디 페이지 전환">
       <button type="button" class="rwd-pagetab on" data-action="study-page" data-page="1" role="tab" aria-selected="true">🎯 오늘의 학습</button>
-      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="2" role="tab" aria-selected="false">⏱️ 타이머</button>
-      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="3" role="tab" aria-selected="false">💯 100점 맞았어요!</button>
+      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="2" role="tab" aria-selected="false">💯 100점 맞았어요!</button>
+      <button type="button" class="rwd-pagetab" data-action="study-page" data-page="3" role="tab" aria-selected="false">⏱️ 타이머</button>
     </div>
     <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17289) -->
     <div class="sched-kidbar-slot" id="studyKidBarSlot"></div>
@@ -5622,37 +5632,6 @@ body.mode-kid .home-more{display:none}
     </div>
     </div>
     <div class="rwd-page" data-study-page="2">
-      <!-- ⏱️ 타이머 — 페이지로 옮겼다 (#16628) -->
-      <section class="card" id="timerCard" aria-label="타이머">
-        <div class="tt-modal">
-          <div class="tt-full-head"><b>⏱ <span id="timerFullLabel">집중 25분</span></b></div>
-          <span class="tt-dial tt-dial-lg" id="timerDialFull" role="slider" tabindex="0" aria-label="타이머 시간 — 시계를 돌려 맞춰요" aria-valuemin="1" aria-valuemax="60"></span>
-          <div class="tt-full-time" id="timerTimeFull">25:00</div>
-          <p class="tt-hint">👆 시계를 손가락으로 원을 그리듯 돌리면 분이 바뀌어요</p>
-          <div class="tt-done" id="timerDoneFull" hidden>
-            <b>⏰ 시간 끝! 잘 집중했어요 🎉</b>
-            <button type="button" class="btn btn-soft btn-sm" data-action="timer-alarm-off">확인 / 알람 끄기</button>
-          </div>
-          <div class="presets presets-5" id="presetsFull">
-            <button class="chip" data-action="preset" data-min="5" data-label="집중">집중<br>5분</button>
-            <button class="chip" data-action="preset" data-min="10" data-label="정리">정리<br>10분</button>
-            <button class="chip" data-action="preset" data-min="15" data-label="독서">독서<br>15분</button>
-            <button class="chip" data-action="preset" data-min="25" data-label="공부">공부<br>25분</button>
-            <button class="chip" data-action="preset" data-min="30" data-label="집중">집중<br>30분</button>
-          </div>
-          <div class="custom-row">
-            <label for="customMin">직접 입력</label>
-            <input id="customMin" type="number" min="1" max="180" step="1" inputmode="numeric" placeholder="분">
-            <button class="btn btn-soft btn-sm" data-action="custom-timer">시작</button>
-          </div>
-          <div class="timer-actions">
-            <button class="btn btn-primary" data-action="timer-toggle" id="timerToggleFull">시작</button>
-            <button class="btn btn-ghost" data-action="timer-reset">초기화</button>
-          </div>
-        </div>
-      </section>
-    </div>
-    <div class="rwd-page" data-study-page="3">
     <!-- 💯 100점 맞았어요 · 아빠 보너스 5,000원 (#2532) -->
     <section class="card hundred" id="hundredCard" aria-label="100점 맞았어요">
       <div class="card-head">
@@ -5691,6 +5670,37 @@ body.mode-kid .home-more{display:none}
       </div>
       <div class="hundred-list" id="hundredList"></div>
     </section>
+    </div>
+    <div class="rwd-page" data-study-page="3">
+      <!-- ⏱️ 타이머 — 페이지로 옮겼다 (#16628) -->
+      <section class="card" id="timerCard" aria-label="타이머">
+        <div class="tt-modal">
+          <div class="tt-full-head"><b>⏱ <span id="timerFullLabel">집중 25분</span></b></div>
+          <span class="tt-dial tt-dial-lg" id="timerDialFull" role="slider" tabindex="0" aria-label="타이머 시간 — 시계를 돌려 맞춰요" aria-valuemin="1" aria-valuemax="60"></span>
+          <div class="tt-full-time" id="timerTimeFull">25:00</div>
+          <p class="tt-hint">👆 시계를 손가락으로 원을 그리듯 돌리면 분이 바뀌어요</p>
+          <div class="tt-done" id="timerDoneFull" hidden>
+            <b>⏰ 시간 끝! 잘 집중했어요 🎉</b>
+            <button type="button" class="btn btn-soft btn-sm" data-action="timer-alarm-off">확인 / 알람 끄기</button>
+          </div>
+          <div class="presets presets-5" id="presetsFull">
+            <button class="chip" data-action="preset" data-min="5" data-label="집중">집중<br>5분</button>
+            <button class="chip" data-action="preset" data-min="10" data-label="정리">정리<br>10분</button>
+            <button class="chip" data-action="preset" data-min="15" data-label="독서">독서<br>15분</button>
+            <button class="chip" data-action="preset" data-min="25" data-label="공부">공부<br>25분</button>
+            <button class="chip" data-action="preset" data-min="30" data-label="집중">집중<br>30분</button>
+          </div>
+          <div class="custom-row">
+            <label for="customMin">직접 입력</label>
+            <input id="customMin" type="number" min="1" max="180" step="1" inputmode="numeric" placeholder="분">
+            <button class="btn btn-soft btn-sm" data-action="custom-timer">시작</button>
+          </div>
+          <div class="timer-actions">
+            <button class="btn btn-primary" data-action="timer-toggle" id="timerToggleFull">시작</button>
+            <button class="btn btn-ghost" data-action="timer-reset">초기화</button>
+          </div>
+        </div>
+      </section>
     </div>
     </div>
 
@@ -5749,50 +5759,15 @@ body.mode-kid .home-more{display:none}
 <section class="sec" aria-label="FAMILY">
       <!-- 🤝 FAMILY · 주간 3,000원 머리글은 없앴다 — 좌우 4페이지 (#16628) -->
       <div class="rwd-pagetabs fam-pagetabs" id="famPageTabs" role="tablist" aria-label="가족 페이지 전환">
-        <button type="button" class="rwd-pagetab on" data-action="fam-page" data-page="1" role="tab" aria-selected="true">🙋 스스로</button>
-        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="2" role="tab" aria-selected="false">👫 함께</button>
-        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="3" role="tab" aria-selected="false">🪙 미니알바</button>
-        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="4" role="tab" aria-selected="false">🤝 FAMILY</button>
+        <button type="button" class="rwd-pagetab on" data-action="fam-page" data-page="1" role="tab" aria-selected="true">🤝 FAMILY</button>
+        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="2" role="tab" aria-selected="false">🙋 스스로</button>
+        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="3" role="tab" aria-selected="false">👫 함께</button>
+        <button type="button" class="rwd-pagetab" data-action="fam-page" data-page="4" role="tab" aria-selected="false">🪙 미니알바</button>
       </div>
       <!-- 👦👧 엄마·아빠만 보이는 [선우 | 지우] 전환 (#17271) -->
       <div class="sched-kidbar-slot" id="famKidBarSlot"></div>
       <div class="rwd-pager" id="famPager">
       <div class="rwd-page on" data-fam-page="1">
-        <section class="card" aria-label="스스로 가족 미션">
-          <div class="fam-page-head">
-            <b>🙋 스스로</b><small>혼자 해내면 온전히 적립돼요 · 같은 미션은 주 1회</small>
-            <span class="fam-add-tools" data-parent-only="1">
-              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
-            </span>
-          </div>
-          <div class="chore-grid" id="famSoloList"></div>
-        </section>
-      </div>
-      <div class="rwd-page" data-fam-page="2">
-        <section class="card" aria-label="함께 가족 미션">
-          <div class="fam-page-head">
-            <b>👫 함께</b><small>가족과 함께 하면 조금 덜 적립돼요 · 같은 미션은 주 1회</small>
-            <span class="fam-add-tools" data-parent-only="1">
-              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
-            </span>
-          </div>
-          <div class="chore-grid" id="famTeamList"></div>
-        </section>
-      </div>
-      <div class="rwd-page" data-fam-page="3">
-        <section class="card" aria-label="100원 미니알바">
-        <!-- 📅 미니알바 목록 — 6개 분류 · 100원 미니알바 (#12925) -->
-        <div class="vac-box" id="vacationMiniJobsBox">
-          <div class="mjl-head" style="justify-content:space-between;align-items:center"><b><span aria-hidden="true">🪙</span> 100원 미니알바 목록</b>
-            <span class="vac-badge on" id="vacationBadge" style="margin-left:auto">오늘 0건  +0원</span>
-          </div>
-          <div class="mjb-cats" id="miniCatChips" role="group" aria-label="미니알바 분류"></div>
-          <p class="vac-order-hint" data-parent-only="1">✋ 카드를 꾹 누르면 순서를 바꿀 수 있어요</p>
-          <div class="vac-grid" id="vacationMiniJobsList"></div>
-        </div>
-        </section>
-      </div>
-      <div class="rwd-page" data-fam-page="4">
       <div class="card">
         <!-- 📢 미션 규칙 안내 + 엄마 수정 버튼 한 줄 (#v36) -->
         <div class="fam-topbar">
@@ -5831,6 +5806,41 @@ body.mode-kid .home-more{display:none}
           <div class="fam-cap-note" id="familyCapNote" hidden></div>
         </div>
       </div>
+      </div>
+      <div class="rwd-page" data-fam-page="2">
+        <section class="card" aria-label="스스로 가족 미션">
+          <div class="fam-page-head">
+            <b>🙋 스스로</b><small>혼자 해내면 온전히 적립돼요 · 같은 미션은 주 1회</small>
+            <span class="fam-add-tools" data-parent-only="1">
+              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
+            </span>
+          </div>
+          <div class="chore-grid" id="famSoloList"></div>
+        </section>
+      </div>
+      <div class="rwd-page" data-fam-page="3">
+        <section class="card" aria-label="함께 가족 미션">
+          <div class="fam-page-head">
+            <b>👫 함께</b><small>가족과 함께 하면 조금 덜 적립돼요 · 같은 미션은 주 1회</small>
+            <span class="fam-add-tools" data-parent-only="1">
+              <button type="button" class="btn btn-ghost btn-sm" data-action="add-self" data-cat="family">＋ 추가</button>
+            </span>
+          </div>
+          <div class="chore-grid" id="famTeamList"></div>
+        </section>
+      </div>
+      <div class="rwd-page" data-fam-page="4">
+        <section class="card" aria-label="100원 미니알바">
+        <!-- 📅 미니알바 목록 — 6개 분류 · 100원 미니알바 (#12925) -->
+        <div class="vac-box" id="vacationMiniJobsBox">
+          <div class="mjl-head" style="justify-content:space-between;align-items:center"><b><span aria-hidden="true">🪙</span> 100원 미니알바 목록</b>
+            <span class="vac-badge on" id="vacationBadge" style="margin-left:auto">오늘 0건  +0원</span>
+          </div>
+          <div class="mjb-cats" id="miniCatChips" role="group" aria-label="미니알바 분류"></div>
+          <p class="vac-order-hint" data-parent-only="1">✋ 카드를 꾹 누르면 순서를 바꿀 수 있어요</p>
+          <div class="vac-grid" id="vacationMiniJobsList"></div>
+        </div>
+        </section>
       </div>
       </div>
     </section>
@@ -12912,6 +12922,17 @@ function applyMode(){
   document.body.setAttribute('data-kid', MODE);
   document.body.setAttribute('data-face', MODE);
   applyHomeLayout();
+  var _mk = isKidMode() ? 'kid' : 'adult';
+  if(window._prevModeKind !== _mk){
+    window._prevModeKind = _mk;
+    if(isKidMode()){
+      if(typeof setSpacePage === 'function') setSpacePage(2, true); else SPACE_PAGE = 2;
+      if(typeof setFamPage === 'function') setFamPage(2, true); else FAM_PAGE = 2;
+    }else{
+      if(typeof setSpacePage === 'function') setSpacePage(1, true); else SPACE_PAGE = 1;
+      if(typeof setFamPage === 'function') setFamPage(1, true); else FAM_PAGE = 1;
+    }
+  }
   if(isKidMode()) state.current = MODE;
   if(isDadMode()) state.current = dadKidNow();
 
@@ -14006,6 +14027,8 @@ function rewardHistoryItems(kidKeys){
 var RWD_DETAILS = {
   'today-earn':  { icon:'💵', title:'오늘 모은 용돈', kind:'money', sub:'오늘 적립된 용돈 내역이에요' },
   'today-stamp': { icon:'⭐', title:'오늘 모은 스탬프', kind:'stamp', sub:'오늘 쌓인 스탬프 내역이에요' },
+  'week-earn':   { icon:'💰', title:'이번 주 모은 용돈', kind:'money', sub:'이번 주 공부·아침·가족 미션 내역이에요' },
+  'week-bonus':  { icon:'🎁', title:'이번 주 모은 보너스', kind:'money', sub:'이번 주 엄마·아빠 보너스 내역이에요' },
   'month-earn':  { icon:'📅', title:'이번 달 벌은 용돈', kind:'money', sub:'이번 달 주별 적립 내역이에요' },
   'month-use':   { icon:'💸', title:'이번 달 받은 용돈', kind:'money', sub:'이번 달 정산(월급) 받은 내역이에요' },
   'balance':     { icon:'🐷', title:'남은 용돈', kind:'money', sub:'지금까지 받은 용돈과 쓴 용돈이에요' },
@@ -14205,6 +14228,17 @@ function rwdDetailRows(kind, kidKey){
     });
     var legacyHundredTotal = hundredCashPaidTotalOf(kidKey) - hundredBonusOf(kidKey);
     if(legacyHundredTotal > 0) add('', '💯', '100점 현금 지급 완료', '이미 받은 보너스', -legacyHundredTotal, null);
+  }else if(kind === 'week-earn'){
+    var wSt = weekStats(kidKey);
+    var wk0 = weekStartKey(new Date());
+    if(wSt.daily > 0) add(wk0, '📚', '이번 주 매일 공부', '공부 완료 보상', wSt.daily, null);
+    if(wSt.morningWon > 0) add(wk0, '☀️', '이번 주 아침 습관', '정오 전 3/3 완료', wSt.morningWon, null);
+    if(wSt.family > 0) add(wk0, '🤝', '이번 주 가족 미션', '가족·미니알바 합계', wSt.family, null);
+  }else if(kind === 'week-bonus'){
+    var wbSt = weekStats(kidKey);
+    var wk0 = weekStartKey(new Date());
+    if(wbSt.mom > 0) add(wk0, '👩‍💼', '엄마 보너스', '이번 주 보너스', wbSt.mom, null);
+    if(wbSt.dad > 0) add(wk0, '🧔', '아빠 보너스', '이번 주 보너스', wbSt.dad, null);
   }else if(kind === 'month-use'){
     (k.payouts || []).forEach(function(p, i){
       if(String(p.date || '').slice(0, 7) !== month) return;
@@ -14239,6 +14273,8 @@ function rwdDetailRows(kind, kidKey){
 function rwdDetailValue(kind, kidKey){
   if(kind === 'today-earn') return fmt(todayWonOf(kidKey));
   if(kind === 'today-stamp') return numFmt(dayStamps(kidKey, dayKey())) + '개';
+  if(kind === 'week-earn'){ var ws = weekStats(kidKey); return fmt(ws.total + (ws.family || 0)); }
+  if(kind === 'week-bonus'){ var wb = weekStats(kidKey); return fmt((wb.mom || 0) + (wb.dad || 0)); }
   if(kind === 'month-earn') return fmt(monthEarnedOf(kidKey).total);
   if(kind === 'month-use') return fmt(monthPaidOf(kidKey));
   if(kind === 'balance') return fmt(balanceOf(kidKey));
@@ -15631,7 +15667,7 @@ function rewardKidCardHtml(kidKey, primary, multi){
   };
 
   return '<section class="rwd-kid" id="walletCard' + sfx + '" data-wallet-kid="' + kidKey + '" aria-label="' + name + ' 리워드">' +
-    '<div class="rwd-kidhead" role="button" tabindex="0" data-action="scroll-week-money" data-kid="' + kidKey + '" style="cursor:pointer" aria-label="' + name + ' 이번 주 용돈 표로 이동">' +
+    '<div class="rwd-kidhead">' +
       '<span class="wk-who" style="--kc:' + kd.color + '">' + name + '</span>' +
       '<p class="rwd-kidline" id="' + kidId('walletSub') + '">' + kidAvHtml(kd.key) + ' 이번 주 ' + fmt(st.grand) + ' · 공부·아침 ' + fmt(st.total) + ' / ' + fmt(WEEK_MAX_STUDY_ALL) + '</p>' +
     '</div>' +
@@ -15649,6 +15685,12 @@ function rewardKidCardHtml(kidKey, primary, multi){
         '<strong class="rs-val">' + numFmt(todayStamps) + '개</strong>' +
         /* 아침 1 + MY SPACE 5 + 추가 보너스 N개 (#v27) */
         '<small class="rs-sub">오늘 최대 ' + STAMP_DAY_CAP + '개</small></div>' +
+      '<div class="rwd-stat sky" role="button" tabindex="0" data-action="rwd-detail" data-kind="week-earn" data-kid="' + kidKey + '" aria-label="' + name + ' 이번 주 모은 용돈 내역 보기"><span class="rs-ico" aria-hidden="true"><span class="rs-emo">💰</span></span><span class="rs-label">이번 주 모은 용돈</span>' +
+        '<strong class="rs-val">' + fmt(st.total + (st.family || 0)) + '</strong>' +
+        '<small class="rs-sub">공부·아침 ' + fmt(st.total) + (st.family ? ' · 가족 ' + fmt(st.family) : '') + '</small></div>' +
+      '<div class="rwd-stat gold" role="button" tabindex="0" data-action="rwd-detail" data-kind="week-bonus" data-kid="' + kidKey + '" aria-label="' + name + ' 이번 주 모은 보너스 내역 보기"><span class="rs-ico" aria-hidden="true"><span class="rs-emo">🎁</span></span><span class="rs-label">이번 주 모은 보너스</span>' +
+        '<strong class="rs-val">' + fmt((st.mom || 0) + (st.dad || 0)) + '</strong>' +
+        '<small class="rs-sub">엄마 ' + fmt(st.mom || 0) + ' · 아빠 ' + fmt(st.dad || 0) + '</small></div>' +
       '<div class="rwd-stat mint" role="button" tabindex="0" data-action="rwd-detail" data-kind="month-earn" data-kid="' + kidKey + '" aria-label="' + name + ' 이번 달 벌은 용돈 내역 보기"><span class="rs-ico" aria-hidden="true"><span class="rs-emo">📅</span></span><span class="rs-label">이번 달 벌은 용돈</span>' +
         '<strong class="rs-val" id="' + kidId('monthMoney') + '">' + fmt(me.total) + '</strong>' +
         '<small class="rs-sub" id="' + kidId('monthDetail') + '">' + monthLabel(me.month) + ' · ' + me.weeks + '주 합계</small></div>' +
@@ -16110,13 +16152,9 @@ function moneyCardHtml(kidKey, multi){
 
 function renderRewardStampCards(){
   var box = $('#rewardStampStack');
-  if(!box) return;
-  var keys = rewardKidKeys();
-  var multi = keys.length > 1;
-  /* 💎 이번 주 스탬프 카드는 제거하고 💰 이번 주 용돈 카드만 표시 */
-  box.innerHTML = keys.map(function(k){
-    return moneyCardHtml(k, multi);
-  }).join('');
+  if(box) box.innerHTML = '';
+  var sh = $('#rewardStampHome');
+  if(sh) sh.hidden = true;
 }
 /* 1·2·3장 — 탭을 누르면 그 장으로, 손으로 밀면 스크롤이 따라온다
    💎 이번 주 스탬프 · 💰 이번 주 용돈 두 카드가 같은 함수를 쓴다 (#v28) */
@@ -16199,9 +16237,9 @@ function renderWallet(){
     renderRewardGuidePages();
     return;
   }
-  /* 아이를 고른 보기에서는 다시 보이게 */
+  /* 아이를 고른 보기에서는 요약만 보이게 (#rewardStampHome 숨김) */
   var shOne = $('#rewardStampHome'), ovOne = $('#rewardOverview');
-  if(shOne) shOne.hidden = false;
+  if(shOne) shOne.hidden = true;
   if(ovOne) ovOne.hidden = false;
   renderRewardGuidePages();
   var inputId = function(k, which){ return which + 'BonusInput' + (k === keys[0] ? '' : '--' + k); };
@@ -17054,14 +17092,23 @@ function syncPagerDuringScroll(){}
     if(Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
     var step = dx < 0 ? 1 : -1;
     var id = pg.id;
+    var stepOrdered = function(sel, cur){
+      var btns = Array.prototype.slice.call(document.querySelectorAll(sel));
+      if(!btns.length) return cur + step;
+      btns.sort(function(a, b){ return (Number(getComputedStyle(a).order) || 0) - (Number(getComputedStyle(b).order) || 0); });
+      var idx = btns.findIndex(function(b){ return Number(b.getAttribute('data-page')) === cur; });
+      if(idx < 0) idx = 0;
+      var nxt = Math.max(0, Math.min(btns.length - 1, idx + step));
+      return Number(btns[nxt].getAttribute('data-page')) || cur;
+    };
     if(id === 'rwdPager') setRewardPage(RWD_PAGE_NOW() + step);
-    else if(id === 'famPager') setFamPage(FAM_PAGE + step);
+    else if(id === 'famPager') setFamPage(stepOrdered('#famPageTabs .rwd-pagetab', FAM_PAGE));
     else if(id === 'schedPager') setSchedPage(SCHED_PAGE + step);
-    else if(id === 'spacePager') setSpacePage(SPACE_PAGE + step);
+    else if(id === 'spacePager') setSpacePage(stepOrdered('#spacePageTabs .rwd-pagetab', SPACE_PAGE));
     else if(id === 'studyPager'){
       var stP = 1;
-      Array.prototype.forEach.call(document.querySelectorAll('#studyPageTabs .rwd-pagetab'), function(b, idx){ if(b.classList.contains('on')) stP = idx + 1; });
-      setStudyPage(stP + step);
+      Array.prototype.forEach.call(document.querySelectorAll('#studyPageTabs .rwd-pagetab'), function(b){ if(b.classList.contains('on')) stP = Number(b.getAttribute('data-page')) || 1; });
+      setStudyPage(stepOrdered('#studyPageTabs .rwd-pagetab', stP));
     }
   }, { passive: true });
 })();
@@ -20354,8 +20401,8 @@ function celebrateDaily(){
 function gotoFunMission(){
   closeModal();
   setActiveTab('myspace', { keepScroll: true });
-  setSpacePage(2);
-  SPACE_PAGE = 2;
+  setSpacePage(3);
+  SPACE_PAGE = 3;
   try{ document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }catch(e){}
 }
 function celebrateMonthBonus(kidKey, kind, count, bonus){
@@ -22823,7 +22870,7 @@ function openTimerPanel(){
   /* ⏱️ 타이머는 STUDY 4페이지에서 바로 — 팝업 대신 페이지로 (#16628) */
   setActiveTab('study', { keepScroll: true });
   bindTimerPageDial();
-  setStudyPage(2);
+  setStudyPage(3);
   renderTimer();
   return;
 }
@@ -23057,12 +23104,6 @@ document.addEventListener('click', function(e){
     case 'space-page': setSpacePage(Number(target.getAttribute('data-page')) || 1); break;
     case 'goto-fun': gotoFunMission(); break;
     case 'rwd-money-page': setRewardMoneyPage(target.getAttribute('data-kid') || scopedKidKey(), Number(target.getAttribute('data-page'))); break;
-    case 'scroll-week-money': {
-      var mkKid = target.getAttribute('data-kid') || scopedKidKey();
-      var mc = document.querySelector('.rws-card.mny[data-kid="' + mkKid + '"]') || document.querySelector('.rws-card.mny');
-      if(mc && mc.scrollIntoView) mc.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      break;
-    }
     case 'open-academy-tt': openAcademyTimetable(); break;
     case 'tt-month': TT_MODAL_MONTH = target.getAttribute('data-month'); renderAcademyTimetable(); break;
     case 'tt-tab': {
