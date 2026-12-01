@@ -767,7 +767,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-item.ac-tl-card.ac-theme-cream{background:linear-gradient(180deg,#FAF5EE,#F4ECE1);border-color:#E0CEB6}
 .ac-item.ac-tl-card.ac-theme-peach{background:linear-gradient(180deg,#FFF9F3,#FFF1E4);border-color:#FCD9B6}
 .ac-item.ac-tl-card.ac-theme-pink{background:linear-gradient(180deg,#FFF6FA,#FCEAF3);border-color:#F9CBE0}
-.ac-item.ac-tl-card.ac-theme-red{background:linear-gradient(180deg,#FFE8E8,#FFD2D6);border-color:#F87171}
+.ac-item.ac-tl-card.ac-theme-red{background:linear-gradient(180deg,#FFE8E8,#FFD2D6);border-color:#FCA5A5}
 .ac-item.ac-tl-card.ac-theme-yellow{background:linear-gradient(180deg,#FEFCE8,#FEF7CD);border-color:#FDE047}
 .ac-item.ac-tl-card.ac-theme-lime{background:linear-gradient(180deg,#F5FDE8,#EAFAD0);border-color:#BEF264}
 .ac-item.ac-tl-card.next{box-shadow:0 6px 16px -8px rgba(59,130,246,.32);border-width:2px}
@@ -830,6 +830,7 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 .ac-tl-body{display:flex;align-items:center;gap:10px;min-width:0}
 .ac-emo-img{width:38px;height:38px;object-fit:contain;flex:0 0 auto;mix-blend-mode:multiply}
 .ac-emo-img.sm{width:30px;height:30px}
+.ac-pick-img{width:22px;height:22px;object-fit:contain;display:inline-block;vertical-align:middle;mix-blend-mode:multiply}
 .ac-title-row{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap;overflow:hidden}
 .ac-title-row b{flex:0 0 auto}
 .ac-title-row .ac-place-inline{font-size:11px;font-weight:700;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -855,7 +856,8 @@ body[data-face="jiwoo"] .tt-dial{--tt:#EC4899;--tt2:#F472B6}
 }
 .ac-item.next{background:linear-gradient(120deg,#EAF4FF,#F4FAFF);border-color:#BBD9F8}
 /* 🏠 집 정류장 카드 — 학원 카드와 같은 칸 구조에 흰 점선 테두리만 (#13581) */
-.ac-item.home-stop{background:#FBFDFF;border-style:dashed;border-color:var(--line-strong)}
+.ac-item.home-stop{background:#FBFDFF;border-style:solid;border-color:var(--line-strong)}
+.ac-item.home-stop.ac-theme-pink{background:linear-gradient(180deg,#FFF6FA,#FCEAF3);border-style:solid;border-color:#F9CBE0}
 .ac-item.home-stop .ac-main b{color:var(--ink-2)}
 /* 집 아이콘은 학원 이모지와 같은 무게로 (#13612) */
 .ac-main b .ac-ico{font-size:15.5px;line-height:1;display:inline-block;vertical-align:-1px}
@@ -1233,9 +1235,6 @@ button.cal-cell:active{transform:scale(.985)}
 .cal-tools-row .cal-tool-btn{white-space:nowrap;min-height:30px;padding:5px 10px;font-size:11px}
 
 body.mode-kid .cal-tools{display:none !important}
-body.mode-kid #studyPageTabs [data-page="1"]{order:1}
-body.mode-kid #studyPageTabs [data-page="3"]{order:2}
-body.mode-kid #studyPageTabs [data-page="2"]{order:3}
 .cal-tool-btn{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:5px 12px;border-radius:999px;
   border:1px solid #FBE4EF;background:linear-gradient(150deg,#FFF6FB,#FFF9EC);color:#B4477A;font-size:11.5px;font-weight:900;cursor:pointer}
 .cal-tool-btn:hover{border-color:#F6CFE2;background:linear-gradient(150deg,#FFF1F9,#FFF6E4)}
@@ -1711,7 +1710,7 @@ body.mode-viewer .wchip-name{cursor:default;pointer-events:none}
 body.mode-viewer .self-tab{pointer-events:none}
 /* 🎁 보너스 주기 입력란은 아빠 화면에서도 엄마 화면과 똑같이 (직접 입력·저장)
    — 위 관람 모드 규칙이 !important 로 숨기므로 같은 값으로 되살린다 */
-body.mode-viewer .bonus-box{display:flex !important}
+body.mode-viewer .bonus-box:not([hidden]){display:flex !important}
 
 body.mode-kid .brand-sub{color:#A08B74}
 
@@ -15675,6 +15674,7 @@ function rewardKidCardHtml(kidKey, primary, multi){
     '<div class="rwd-kidhead">' +
       '<span class="wk-who" style="--kc:' + kd.color + '">' + name + '</span>' +
       '<p class="rwd-kidline" id="' + kidId('walletSub') + '">' + kidAvHtml(kd.key) + ' 이번 주 ' + fmt(st.grand) + ' · 공부·아침 ' + fmt(st.total) + ' / ' + fmt(WEEK_MAX_STUDY_ALL) + '</p>' +
+      (isKidMode() ? '' : '<button type="button" class="tab-mini head-sched" style="margin-left:auto" data-action="open-bonus-modal" aria-label="보너스 주기"><span class="tm-ico" aria-hidden="true">🎁</span><span class="tm-label">보너스 주기</span></button>') +
     '</div>' +
 
     /* 🎯 이번 달 용돈 목표 게이지 + 2×3 요약 카드를 한 박스로 귀엽게 (#15872) */
@@ -18991,7 +18991,8 @@ var EV_COLORS = [
   { v:'yellow', label:'💛 노랑',  cat:'#111827', soft:'#FEF08A' },
   { v:'green',  label:'💚 초록',  cat:'#10B981', soft:'#D1FAE5' },
   { v:'purple', label:'💜 보라',  cat:'#8B5CF6', soft:'#EDE9FE' },
-  { v:'orange', label:'🧡 주황',  cat:'#F97316', soft:'#FFEDD5' }
+  { v:'orange', label:'🧡 주황',  cat:'#F97316', soft:'#FFEDD5' },
+  { v:'red',    label:'❤️ 빨강',  cat:'#DC2626', soft:'#FEE2E2' }
 ];
 function evColorOptionsHtml(cur){
   var c = cur || '';
@@ -22499,7 +22500,7 @@ function acQuickName(value){
    · 학원차를 골랐을 때만 승차/하차 장소·시각 칸이 나타난다
    ========================================================= */
 var AC_EMOJIS = [
-  ['🔤','영어'], ['📚','책나무'], ['⚽️','축구'], ['🥊','복싱'], ['🎹','피아노'], ['🥋','태권도'],
+  ['🔤','영어','english'], ['📐','수학','math'], ['📚','책나무','booktree'], ['⚽️','축구','soccer'], ['🥊','복싱','boxing'], ['🎹','피아노','piano'], ['🥋','태권도','taekwondo'],
   ['💃🏻','댄스'], ['🎨','미술'], ['⚾','야구'], ['🏀','농구'], ['🎾','테니스']
 ];
 var AC_STOPS = [
@@ -22564,8 +22565,12 @@ function entryEmoji(e){
 function acEmojiRowHtml(cur, act){
   return AC_EMOJIS.map(function(e){
     var on = e[0] === cur;
+    var artKey = e[2];
+    var vis = (artKey && AC_ART_ICONS[artKey])
+      ? '<img class="ac-pick-img" src="' + AC_ART_ICONS[artKey] + '" alt="" aria-hidden="true">'
+      : '<span aria-hidden="true">' + esc(e[0]) + '</span>';
     return '<button type="button" class="ac-emo' + (on ? ' on' : '') + '" data-action="' + act + '" data-emoji="' + esc(e[0]) + '"' +
-      ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(e[1]) + '"><span aria-hidden="true">' + esc(e[0]) + '</span><small>' + esc(e[1]) + '</small></button>';
+      ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(e[1]) + '">' + vis + '<small>' + esc(e[1]) + '</small></button>';
   }).join('');
 }
 function acStopRowHtml(cur, act){
@@ -22575,8 +22580,11 @@ function acStopRowHtml(cur, act){
     /* 🏠 집은 이름을 「집」으로 — 추가 폼에서는 빠른 선택과 같은 동작 */
     var a = (s.key === 'home' && !isEdit) ? 'ac-quick-name' : act;
     var extra = (s.key === 'home' && !isEdit) ? ' data-value="집"' : '';
+    var ico = (s.key === 'home' && AC_ART_ICONS.home)
+      ? '<img class="ac-pick-img" src="' + AC_ART_ICONS.home + '" alt="" aria-hidden="true">'
+      : s.icon;
     return '<button type="button" class="ac-stop' + (on ? ' on' : '') + '" data-action="' + a + '"' + extra +
-      ' data-preset="' + s.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + s.icon + ' ' + s.label + '</button>';
+      ' data-preset="' + s.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + ico + ' ' + s.label + '</button>';
   }).join('');
 }
 function renderAcEmojiRow(){
