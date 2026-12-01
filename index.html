@@ -18464,6 +18464,14 @@ function calTimeMinutes(s){
   if(m[1] === '오전' && hh === 12) hh = 0;
   return hh * 60 + mm;
 }
+function calSpanDays(e){
+  var s = String((e && e.date) || '');
+  var en = calEventEnd(e) || s;
+  if(!s) return 0;
+  var ds = new Date(s + 'T00:00:00'), de = new Date(en + 'T00:00:00');
+  if(isNaN(ds.getTime()) || isNaN(de.getTime())) return 1;
+  return Math.max(1, Math.round((de - ds) / 86400000) + 1);
+}
 function calEventsOn(dk, withFilter){
   if(String(dk) < CAL_DATA_FROM) return [];   /* 2026년 11월 이전은 보여 주지 않는다 (#v25) */
   var f = withFilter ? calFilterKey() : 'all';
@@ -18478,6 +18486,14 @@ function calEventsOn(dk, withFilter){
       if(ma !== mb) return ma - mb;
       var ta = String(a.time || '').trim(), tb = String(b.time || '').trim();
       if(ta !== tb) return ta < tb ? -1 : 1;
+    }
+    if(ra === 3){
+      var ea = calEventEnd(a) || String(a.date || ''), eb = calEventEnd(b) || String(b.date || '');
+      if(ea !== eb) return ea < eb ? -1 : 1;
+      var da = calSpanDays(a), db = calSpanDays(b);
+      if(da !== db) return da - db;
+      var sa = String(a.date || ''), sb = String(b.date || '');
+      if(sa !== sb) return sa < sb ? -1 : 1;
     }
     return 0;
   });
