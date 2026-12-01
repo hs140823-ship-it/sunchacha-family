@@ -10319,7 +10319,10 @@ function normalize(raw){
           evTitle = (evParts.emo || '') + '외할머니댁 김장';
           NORMALIZE_DIRTY = true;
         }
-        return {
+        var whos = Array.isArray(e.whos) ? e.whos.filter(function(w){
+          return w === 'all' || w === 'seonwoo' || w === 'jiwoo' || w === 'mom' || w === 'dad' || w === 'school';
+        }) : [];
+        var obj = {
           id: (typeof e.id === 'string' && e.id) ? e.id : uid(),
           date: e.date,
           end: endDate,
@@ -10331,6 +10334,10 @@ function normalize(raw){
           category: cat,
           note: (typeof e.note === 'string') ? e.note.slice(0, 60) : ''
         };
+        if(whos.length) obj.whos = whos;
+        if(typeof e.color === 'string' && e.color) obj.color = e.color.slice(0, 20);
+        if(typeof e.annKind === 'string' && e.annKind) obj.annKind = e.annKind.slice(0, 20);
+        return obj;
       }) : [];
       var seeded = (typeof raw.seedEvents === 'string' && raw.seedEvents) ? raw.seedEvents : '';
       var purged = list.filter(function(e){ return e && String(e.end || e.date) >= CAL_DATA_FROM; });
