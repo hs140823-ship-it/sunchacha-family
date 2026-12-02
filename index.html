@@ -4866,13 +4866,13 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-week:last-child{border-bottom:0}
 #famCalGrid .cal-cell{grid-row:1/-1;position:relative;border:0;border-radius:0;background:transparent;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;
-  padding:2px 4px 3px;min-width:0;min-height:0;height:100%;box-sizing:border-box;overflow:hidden;
-  border-right:1px solid rgba(20,40,70,.06);text-align:left}
+  padding:2px 4px 3px;min-width:0;min-height:0;height:calc(var(--cal-line) * 7);box-sizing:border-box;overflow:hidden;
+  border-right:1px solid rgba(20,40,70,.06);text-align:left;cursor:pointer}
 /* 점이 있는 칸은 맨 아래 12px 를 점 자리로 비워 둔다 (#13187) */
 #famCalGrid .cal-cell.has-dots{padding-bottom:3px}
 #famCalGrid .cal-cell:last-child{border-right:0}
-#famCalGrid button.cal-cell:active{transform:none;background:transparent}
-#famCalGrid button.cal-cell:hover{background:rgba(120,150,190,.05)}
+#famCalGrid .cal-cell:active{transform:none;background:transparent}
+#famCalGrid .cal-cell:hover{background:rgba(120,150,190,.05)}
 #famCalGrid .cal-head-line{position:relative;z-index:5;display:flex;align-items:baseline;gap:3px;min-width:0;width:100%;line-height:1.1}
 #famCalGrid .cal-hol{position:relative;z-index:5}
 #famCalGrid .cal-cell .cal-date{font-size:13.5px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:#1F2A37;
@@ -4902,9 +4902,9 @@ body.mode-kid .home-more{display:none}
   white-space:normal;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.05em;text-align:left;
   max-height:2.1em;overflow:hidden}
 /* 단발 점(•)은 무슨 일이 있어도 칸 맨 아래 가운데에 고정 — 알약이 밀어내지 못한다 (#13187) */
-#famCalGrid .cal-dots{position:relative;margin-top:auto;display:flex;gap:2px;align-items:center;
+#famCalGrid .cal-dots{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:2px;align-items:center;
   justify-content:center;flex-wrap:nowrap;height:8px;min-height:0;width:100%;overflow:hidden;
-  z-index:6;pointer-events:none;flex:0 0 auto}
+  z-index:6;pointer-events:none}
 #famCalGrid .cal-dot{width:5px;height:5px;border-radius:50%;flex:0 0 auto}
 #famCalGrid .cal-more{font-size:8px;font-weight:900;color:#7A8CA3;line-height:1}
 /* 이어지는 일정 — 양쪽 ( ) 테두리를 두른 매끄러운 하이라이트 바 (#13266)
@@ -4942,8 +4942,8 @@ body.mode-kid .home-more{display:none}
 /* 주 경계 1칸 조각 — 앞에서부터 보여 주고 넘치는 부분만 잘라 이모지가 가려지지 않게 (#v37 · #12856 · #14187) */
 #famCalGrid .cal-band.one{justify-content:flex-start;padding:0 3px}
 /* 🎂 생일·기념일 · 🏫 단일 행사 — 칸 가운데 2줄 알약 (#v36) */
-#famCalGrid .cal-chips{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;
-  flex:1 1 auto;min-height:0;overflow:hidden;padding-bottom:0;
+#famCalGrid .cal-chips{position:absolute;left:0;right:0;top:var(--cal-dateh);bottom:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;
+  min-height:0;overflow:hidden;padding-bottom:0;
   margin-top:0;z-index:4;pointer-events:none}
 /* 알약이 둘일 때 — 서로 테두리가 겹치지 않게 이모지·이름을 한 줄에 나란히 놓고 높이를 줄인다 (#13187) */
 #famCalGrid .cal-chips.multi{gap:1.5px}
@@ -18823,7 +18823,7 @@ function renderFamilyCalendar(){
       if(dots.length) cls += ' has-dots';   /* 점 자리를 미리 비워 둔다 (#13187) */
       var evN = dots.length + annCount;
       var aria = m + '월 ' + d + '일 ' + WEEK[dow] + '요일' + (hol ? ', ' + hol : '') + (evN ? ', 일정 ' + evN + '개' : ', 일정 없음');
-      cellsHtml.push('<button type="button" class="' + cls + '" data-action="cal-pick" data-date="' + dk + '"' +
+      cellsHtml.push('<div role="button" tabindex="0" class="' + cls + '" data-action="cal-pick" data-date="' + dk + '"' +
         ' style="grid-column:' + (c + 1) + ';grid-row:1/-1" aria-pressed="' + (dk === sel ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">' +
         '<span class="cal-head-line"><span class="cal-date">' + d + '</span>' +
           (hol ? '<span class="cal-hol">' + esc(hol.length > 7 ? '대체공휴일' : hol) + '</span>' : '') + '</span>' +
@@ -18832,7 +18832,7 @@ function renderFamilyCalendar(){
           (cellChips[dk].length > 3 ? '<em class="cal-chip-more">+' + (cellChips[dk].length - 3) + '</em>' : '') + '</span>' : '') +
         (dots.length ? '<span class="cal-dots">' + dots.slice(0, 4).map(function(e){ return '<i class="cal-dot cal-c-' + e.category + '" style="' + evColorCss(e) + '"></i>'; }).join('') +
           (dots.length > 4 ? '<b class="cal-more">+' + (dots.length - 4) + '</b>' : '') + '</span>' : '') +
-      '</button>');
+      '</div>');
     }
     var hasAnyChipInWeek = false;
     for(var cc = 0; cc < 7; cc++){
