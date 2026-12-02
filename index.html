@@ -4915,7 +4915,7 @@ body.mode-kid .home-more{display:none}
 /* 이어지는 일정 — 양쪽 ( ) 테두리를 두른 매끄러운 하이라이트 바 (#13266)
    주(週) 경계에서 잘린 조각은 이어진 쪽 테두리를 비워 한 줄로 죽 이어지게 한다 */
 #famCalGrid .cal-band{display:flex;align-items:center;justify-content:center;align-self:stretch;height:100%;margin:0 1px;
-  padding:0 3px;border-radius:3px;background:var(--cat-fill,var(--cat-soft));color:var(--ev-fg,var(--cat));
+  padding:0 3px;border-radius:0;background:var(--cat-fill,var(--cat-soft));color:var(--ev-fg,var(--cat));
   box-shadow:none;
   pointer-events:none;z-index:2;min-width:0;overflow:hidden}
 #famCalGrid .cal-band.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;box-shadow:none}
@@ -4928,13 +4928,13 @@ body.mode-kid .home-more{display:none}
   box-shadow:inset 2px 0 0 var(--cat),inset -2px 0 0 var(--cat)}
 /* 생일 · 기념일 — 부드러운 파스텔 알약 */
 #famCalGrid .cal-band.bday{background:var(--ann-soft,#EF4444);color:var(--ann,#BE123C);border-radius:999px;
-  box-shadow:inset 2px 0 0 var(--ann,#BE123C),inset -2px 0 0 var(--ann,#BE123C),0 0 0 1px rgba(255,255,255,.9);font-weight:900}
-#famCalGrid .cal-band.bday.cont-l{box-shadow:inset -2px 0 0 var(--ann,#BE123C),0 0 0 1px rgba(255,255,255,.9)}
-#famCalGrid .cal-band.bday.cont-r{box-shadow:inset 2px 0 0 var(--ann,#BE123C),0 0 0 1px rgba(255,255,255,.9)}
-#famCalGrid .cal-band.bday.cont-l.cont-r{box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+  box-shadow:inset 2px 0 0 var(--ann,#BE123C),inset -2px 0 0 var(--ann,#BE123C);font-weight:900}
+#famCalGrid .cal-band.bday.cont-l{box-shadow:inset -2px 0 0 var(--ann,#BE123C)}
+#famCalGrid .cal-band.bday.cont-r{box-shadow:inset 2px 0 0 var(--ann,#BE123C)}
+#famCalGrid .cal-band.bday.cont-l.cont-r{box-shadow:none}
 /* 🎂 생일은 진한 빨강 채움 + 흰 글씨, 💐 기념일은 노란 파스텔, 🕯️ 제사는 연회색 (#13318) */
 #famCalGrid .cal-band.bday.ann-birth{background:#EF4444;color:#fff;
-  box-shadow:inset 2px 0 0 #B91C1C,inset -2px 0 0 #B91C1C,0 0 0 1px rgba(255,255,255,.9)}
+  box-shadow:inset 2px 0 0 #B91C1C,inset -2px 0 0 #B91C1C}
 /* 🎂 생일 글씨는 더 또렷하게 (#13680) */
 #famCalGrid .cal-band.bday.ann-birth .cal-band-txt{font-weight:900;text-shadow:0 0 .5px rgba(255,255,255,.55)}
 /* 💐 기념일 바 — 겨울방학 배경보다 진한 연노랑 채움 + 개나리 괄호 + 진한 검정 글씨 (#14036 · #14045) */
@@ -4962,11 +4962,11 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;
   width:calc(100% - 4px);max-width:calc(100% - 4px);min-width:0;padding:2px 2px 3px;border-radius:6px;
   background:var(--cat-fill,var(--cat-soft,#FDEDF3));color:var(--ev-fg,var(--cat,#D9537E));overflow:hidden;text-align:center;
-  box-shadow:0 1px 3px rgba(15,23,42,.12),0 0 0 1.5px rgba(255,255,255,.95);
+  box-shadow:0 1px 3px rgba(15,23,42,.12);
   /* 양쪽 끝 괄호 테두리 — 홈 「오늘의 일정」 강조 카드처럼 (#13066) */
   border-left:2.5px solid var(--cat,#D9537E);border-right:2.5px solid var(--cat,#D9537E)}
 /* 🎂 생일 — 진한 빨강 채움 + 흰 글씨, 괄호는 진빨강 (#13318 · #13669 · #13680 · #14036) */
-#famCalGrid .cal-chip.ann.birth{background:#EF4444;color:#fff;
+#famCalGrid .cal-chip.ann.birth{background:#EF4444;color:#fff;box-shadow:0 1px 3px rgba(15,23,42,.12);
   border-left-color:#B91C1C;border-right-color:#B91C1C;border-left-width:2.5px;border-right-width:2.5px}
 #famCalGrid .cal-chip.ann.birth b{font-weight:900;text-shadow:0 0 .5px rgba(255,255,255,.55)}
 /* 💐 기념일 — 겨울방학 배경보다 진한 연노랑 채움 + 개나리 괄호 + 검정 글씨 (#14036 · #14045) */
