@@ -4028,7 +4028,7 @@ body.mode-parent .ac-ro-hint{display:none}
 .home-ev.ann-birth,.cal-ev.ann-birth{--cat:#B91C1C;--cat-soft:#FEF2F2}
 .home-ev.ann-birth .he-badge{color:#B91C1C}
 .home-ev .he-badge{
-  font-size:9.5px;font-weight:900;color:var(--cat);
+  font-size:9.5px;font-weight:900;color:var(--ev-fg,var(--cat));
   background:#F8FAFC;border-radius:999px;padding:1px 7px;flex:0 0 auto;
 }
 .home-ev b{font-size:12px;font-weight:800;letter-spacing:-.01em}
@@ -10383,9 +10383,10 @@ function normalize(raw){
           evTitle = (evParts.emo || '') + '외할머니댁 김장';
           NORMALIZE_DIRTY = true;
         }
-        var whos = Array.isArray(e.whos) ? e.whos.filter(function(w){
-          return w === 'all' || w === 'seonwoo' || w === 'jiwoo' || w === 'mom' || w === 'dad' || w === 'school';
-        }) : [];
+        var rawWhos = (Array.isArray(e.cats) && e.cats.length) ? e.cats : (Array.isArray(e.whos) ? e.whos : []);
+        var whos = rawWhos.filter(function(w){
+          return w === 'family' || w === 'all' || w === 'seonwoo' || w === 'jiwoo' || w === 'mom' || w === 'dad' || w === 'school';
+        });
         var obj = {
           id: (typeof e.id === 'string' && e.id) ? e.id : uid(),
           date: e.date,
@@ -10398,7 +10399,7 @@ function normalize(raw){
           category: cat,
           note: (typeof e.note === 'string') ? e.note.slice(0, 60) : ''
         };
-        if(whos.length) obj.whos = whos;
+        if(whos.length){ obj.cats = whos.slice(); obj.whos = whos.slice(); }
         if(typeof e.color === 'string' && e.color) obj.color = e.color.slice(0, 20);
         if(typeof e.annKind === 'string' && e.annKind) obj.annKind = e.annKind.slice(0, 20);
         return obj;
@@ -19000,6 +19001,7 @@ function toggleCatList(list, cat){
 }
 function calEventCats(e){
   if(e && Array.isArray(e.cats) && e.cats.length) return e.cats;
+  if(e && Array.isArray(e.whos) && e.whos.length) return e.whos;
   return [String((e && e.category) || 'family')];
 }
 function calEventIsSchoolSchedule(e){
@@ -19276,6 +19278,7 @@ function addFamilyEvent(){
     who: whoOk ? whoKey : cat.who,
     category: cats[0],
     cats: cats,
+    whos: cats.slice(),
     note: noteEl ? String(noteEl.value || '').trim().slice(0, 60) : ''
   });
   state.calMonth = date.slice(0, 7);
@@ -19377,6 +19380,7 @@ function saveFamilyEventEdit(id){
   ev.note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
   ev.category = cat.id;
   ev.cats = cats;
+  ev.whos = cats.slice();
   ev.who = cat.who;
   if(EV_EDIT_MANUAL || (emoEl && String(emoEl.value || '').trim())){
     rememberEmojiForTitle(title, ev.emoji);
@@ -19385,7 +19389,7 @@ function saveFamilyEventEdit(id){
   state.calDay = date;
   saveState();
   closeModal();
-  renderFamilyCalendar();
+  renderAll();
   toast('✏️ 일정을 고쳤어요');
 }
 function deleteFamilyEvent(id){
