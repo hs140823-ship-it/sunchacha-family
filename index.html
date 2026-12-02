@@ -4025,8 +4025,8 @@ body.mode-parent .ac-ro-hint{display:none}
   background:#fff;min-width:0;
 }
 /* 🎂 생일 괄호·이름표는 진빨강으로 확실히 (#14167) */
-.home-ev.ann-birth,.cal-ev.ann-birth{--cat:#B91C1C;--cat-soft:#FEF2F2}
-.home-ev.ann-birth .he-badge{color:#B91C1C}
+.home-ev.ann-birth,.cal-ev.ann-birth{--cat:#EF4444;--cat-soft:#FEE2E2}
+.home-ev.ann-birth .he-badge{color:#DC2626}
 .home-ev .he-badge{
   font-size:9.5px;font-weight:900;color:var(--ev-fg,var(--cat));
   background:#F8FAFC;border-radius:999px;padding:1px 7px;flex:0 0 auto;
@@ -4926,7 +4926,7 @@ body.mode-kid .home-more{display:none}
 /* 🎂 생일 글씨는 더 또렷하게 (#13680) */
 #famCalGrid .cal-band.bday.ann-birth .cal-band-txt{font-weight:900;text-shadow:0 0 .5px rgba(255,255,255,.55)}
 /* 💐 기념일 바 — 겨울방학 배경보다 진한 연노랑 채움 + 개나리 괄호 + 진한 검정 글씨 (#14036 · #14045) */
-#famCalGrid .cal-band.bday.ann-anniv{background:#FEF08A;color:#111827}
+#famCalGrid .cal-band.bday.ann-anniv{background:#FFFF80;color:#111827}
 #famCalGrid .cal-band.bday.ann-anniv .cal-band-txt{font-weight:900}
 #famCalGrid .cal-band.bday .cal-band-txt{font-size:8.5px;letter-spacing:-.04em}
 #famCalGrid .cal-band.one .cal-band-txt{font-size:8px;letter-spacing:-.05em}
@@ -4953,8 +4953,8 @@ body.mode-kid .home-more{display:none}
   border-left-color:#B91C1C;border-right-color:#B91C1C;border-left-width:2.5px;border-right-width:2.5px}
 #famCalGrid .cal-chip.ann.birth b{font-weight:900;text-shadow:0 0 .5px rgba(255,255,255,.55)}
 /* 💐 기념일 — 겨울방학 배경보다 진한 연노랑 채움 + 개나리 괄호 + 검정 글씨 (#14036 · #14045) */
-#famCalGrid .cal-chip.ann.anniv{background:#FEF08A;color:#111827;
-  border-left-color:#FACC15;border-right-color:#FACC15;border-left-width:3px;border-right-width:3px}
+#famCalGrid .cal-chip.ann.anniv{background:#FFFF80;color:#111827;
+  border-left-color:#FFD54F;border-right-color:#FFD54F;border-left-width:3px;border-right-width:3px}
 /* 🕯️ 제사 — 차분한 연회색 + 진회색 괄호 (#13318) */
 #famCalGrid .cal-chip.ann.memorial{background:#F1F2F4;color:#4B5563;
   border-left-color:#6B7280;border-right-color:#6B7280}
@@ -18855,15 +18855,15 @@ function renderFamilyCalendar(){
 /* 기념일 종류별 색 — 🎂 생일 빨강 · 🕯️ 제사 회색 · 💐 기념일 골드 (#13326) */
 function annColorOf(kind){
   if(kind === 'memorial') return '#6B7280';
-  /* 💐 기념일 괄호 — 개나리색 (선명한 노랑-골드) (#14036) */
-  if(kind === 'anniv') return '#FACC15';
+  /* 💐 기념일 괄호 — 선샤인 (#FFD54F) */
+  if(kind === 'anniv') return '#FFD54F';
   /* 🎂 생일 괄호 — 진빨강 (#14036) */
   return '#B91C1C';
 }
-/* 기념일 알약의 바탕색 — 생일은 진한 빨강 채움, 기념일은 겨울방학 배경보다 진한 연노랑, 제사는 연회색 (#13326 · #14036) */
+/* 기념일 알약의 바탕색 — 생일은 진한 빨강 채움, 기념일은 파스텔 레몬(#FFFF80), 제사는 연회색 (#13326 · #14036) */
 function annSoftOf(kind){
   if(kind === 'memorial') return '#F1F2F4';
-  if(kind === 'anniv') return '#FEF08A';
+  if(kind === 'anniv') return '#FFFF80';
   return '#EF4444';
 }
 function renderFamCalDay(sel){
@@ -18893,7 +18893,7 @@ function renderFamCalDay(sel){
       /* 🎂 생일·기념일·제사는 종류 색을 그대로 — 생일 괄호가 분홍으로 덮이지 않게 (#14167) */
       var annK = calEventKindOf(e);
       return '<li class="cal-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
-        ' style="' + (annK ? '--cat:' + annColorOf(annK) + ';--cat-soft:' + annSoftOf(annK) + ';' : evColorCss(e)) + '"' +
+        ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '"' +
         ' data-id="' + esc(e.id) + '">' +
         '<span class="cal-ev-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
         '<span class="cal-ev-body">' +
@@ -20371,7 +20371,7 @@ function renderHome(){
         /* 🎂 생일 괄호는 진빨강 — 아이 카테고리 핑크에 덮이지 않게 (#14167) */
         var annK = calEventKindOf(e);
         return '<div class="home-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
-          ' style="' + (annK ? '--cat:' + annColorOf(annK) + ';--cat-soft:' + annSoftOf(annK) + ';' : evColorCss(e)) + '">' +
+          ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '">' +
           '<span class="he-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
           (e.time ? '<span class="he-time">' + esc(e.time) + '</span>' : '') +
           (e.emoji ? '<span class="he-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
