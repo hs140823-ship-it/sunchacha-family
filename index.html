@@ -4937,11 +4937,16 @@ body.mode-kid .home-more{display:none}
   flex:1 1 auto;min-height:0;overflow:hidden;
   margin-top:calc(var(--used-lanes,0) * var(--cal-lane));z-index:3;pointer-events:none}
 /* 알약이 둘일 때 — 서로 테두리가 겹치지 않게 이모지·이름을 한 줄에 나란히 놓고 높이를 줄인다 (#13187) */
-#famCalGrid .cal-chips.multi{gap:1px}
-#famCalGrid .cal-chips.multi .cal-chip{flex-direction:row;align-items:flex-start;justify-content:center;gap:2px;
-  flex:0 1 auto;min-height:0;padding:1px 1px 1px;border-left-width:2px;border-right-width:2px}
-#famCalGrid .cal-chips.multi .cal-chip i{font-size:8px;line-height:1.15}
-#famCalGrid .cal-chips.multi .cal-chip b{font-size:7.5px;line-height:1.05;text-align:left;letter-spacing:-.05em}
+#famCalGrid .cal-chips.multi{gap:1.5px}
+#famCalGrid .cal-chips.multi .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  flex:0 1 auto;min-height:0;padding:1.5px 2px;border-left-width:2px;border-right-width:2px}
+#famCalGrid .cal-chips.multi .cal-chip i{font-size:8.5px;line-height:1}
+#famCalGrid .cal-chips.multi .cal-chip b{font-size:7px;line-height:1.08;text-align:center;letter-spacing:-.05em;-webkit-line-clamp:2}
+#famCalGrid .cal-chips.triple .cal-chip{flex-direction:row;align-items:center;justify-content:center;gap:2px;padding:1px 2px}
+#famCalGrid .cal-chips.triple .cal-chip i{font-size:7.5px;line-height:1}
+#famCalGrid .cal-chips.triple .cal-chip b{font-size:6.8px;line-height:1.05;-webkit-line-clamp:1;text-align:left}
+#famCalGrid .cal-chips.triple .cal-chip.ann.birth{flex-direction:column;gap:0;padding:1px 2px}
+#famCalGrid .cal-chips.triple .cal-chip.ann.birth b{-webkit-line-clamp:2;text-align:center}
 #famCalGrid .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   width:calc(100% - 4px);max-width:calc(100% - 4px);min-width:0;padding:2px 2px 3px;border-radius:6px;
   background:var(--cat-fill,var(--cat-soft,#FDEDF3));color:var(--ev-fg,var(--cat,#D9537E));overflow:hidden;text-align:center;
@@ -4960,7 +4965,7 @@ body.mode-kid .home-more{display:none}
   border-left-color:#6B7280;border-right-color:#6B7280}
 #famCalGrid .cal-chip i{font-style:normal;font-size:10px;line-height:1.05}
 #famCalGrid .cal-chip b{max-width:100%;font-size:8.5px;font-weight:900;line-height:1.12;letter-spacing:-.04em;
-  word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #famCalGrid .cal-chip-more{font-style:normal;font-size:7px;font-weight:900;color:#7A8CA3;line-height:1}
 @media (max-width:430px){
   #famCalGrid{--cal-line:12.5px;--cal-dateh:19px;--cal-lane:10px}
@@ -17725,7 +17730,7 @@ function personIconHtml(key, cls){
 }
 function catIconHtml(cat, cls){ return personIconHtml(cat && cat.id, cls); }
 var CAL_WHOS = [
-  { id:'all',     label:'가족 전체', emoji:'👨‍👩‍👧‍👦' },
+  { id:'all',     label:'가족',     emoji:'👨‍👩‍👧‍👦' },
   { id:'seonwoo', label:'선우' },
   { id:'jiwoo',   label:'지우' },
   { id:'mom',     label:'엄마',      emoji:'👩‍💼' },
@@ -18810,9 +18815,9 @@ function renderFamilyCalendar(){
         ' style="grid-column:' + (c + 1) + ';grid-row:1/-1" aria-pressed="' + (dk === sel ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">' +
         '<span class="cal-head-line"><span class="cal-date">' + d + '</span>' +
           (hol ? '<span class="cal-hol">' + esc(hol.length > 7 ? '대체공휴일' : hol) + '</span>' : '') + '</span>' +
-        (cellChips[dk] && cellChips[dk].length ? '<span class="cal-chips' + (cellChips[dk].length > 1 ? ' multi' : '') + '" style="--used-lanes:' + (lanesUsed[wk] || 0) + '">' +
-          cellChips[dk].slice(0, 2).map(calChipHtml).join('') +
-          (cellChips[dk].length > 2 ? '<em class="cal-chip-more">+' + (cellChips[dk].length - 2) + '</em>' : '') + '</span>' : '') +
+        (cellChips[dk] && cellChips[dk].length ? '<span class="cal-chips' + (cellChips[dk].length > 1 ? ' multi' : '') + (cellChips[dk].length >= 3 ? ' triple' : '') + '" style="--used-lanes:' + (lanesUsed[wk] || 0) + '">' +
+          cellChips[dk].slice(0, 3).map(calChipHtml).join('') +
+          (cellChips[dk].length > 3 ? '<em class="cal-chip-more">+' + (cellChips[dk].length - 3) + '</em>' : '') + '</span>' : '') +
         (dots.length ? '<span class="cal-dots">' + dots.slice(0, 4).map(function(e){ return '<i class="cal-dot cal-c-' + e.category + '" style="' + evColorCss(e) + '"></i>'; }).join('') +
           (dots.length > 4 ? '<b class="cal-more">+' + (dots.length - 4) + '</b>' : '') + '</span>' : '') +
       '</button>');
@@ -19027,6 +19032,9 @@ function calEventMatchesFilter(e, f){
   return cats.indexOf(f) >= 0;
 }
 function calEventWhoBadgeHtml(e){
+  if(calEventKindOf(e) === 'anniv'){
+    return personIconHtml('all') + ' 가족';
+  }
   var cats = calEventCats(e);
   if(cats.length <= 1){
     var who = calWhoOf(e && e.who);
