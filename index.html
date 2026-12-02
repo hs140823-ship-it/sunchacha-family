@@ -1295,6 +1295,8 @@ body.mode-kid .cal-tools{display:none !important}
 .cal-events{display:flex;flex-direction:column;gap:6px}
 .cal-ev{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-left:4px solid var(--cat);border-radius:12px;background:var(--cat-soft)}
 .cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--cat);background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;flex:0 0 auto}
+.cal-ev-badge:has(.ev-who-row),.home-ev .he-badge:has(.ev-who-row){display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:3px 7px 3px 4px;line-height:1.15}
+.ev-who-row{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cal-ev-badge .pv-av{width:16px;height:16px}
 .cal-ev b{font-size:13px;font-weight:800;color:#1E293B}
 /* 같은 날 일정을 사람별 줄로 차곡차곡 (#3769) */
@@ -4610,7 +4612,7 @@ body[data-face="jiwoo"] .hh-art{justify-content:flex-end}
 .pv-ico{font-size:12px;line-height:1;vertical-align:middle}
 .he-badge .pv-av{width:16px;height:16px}
 /* ⏰ 시간 배지 — 달력 카드처럼 진한 배경 + 흰 굵은 글씨 (#v27) */
-.he-time{font-size:10px;font-weight:900;color:#fff;background:var(--cat,#E55353);border-radius:999px;padding:2px 8px;border:0;white-space:nowrap}
+.he-time{font-size:10px;font-weight:900;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat,#E55353));border-radius:999px;padding:2px 8px;border:var(--time-bd,0);white-space:nowrap}
 .home-ev b{font-size:14.5px;font-weight:700;color:#1E293B;letter-spacing:-.01em}
 /* 제목 옆에 메모를 이어 붙이고 카드 안은 가운데 정렬 (#v27) */
 .he-note{font-size:11px;font-weight:700;color:#5C7089;flex:0 1 auto;text-align:center}
@@ -4748,7 +4750,7 @@ body.mode-kid .home-more{display:none}
 .cal-ev-body{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px}
 .cal-ev-body b{flex:1 1 auto;min-width:0}
 .cal-ev-body small{flex:1 1 100%;margin-top:1px}
-.cal-ev-time{align-self:center;margin:0;flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:var(--cat);border-radius:999px;padding:1px 7px}
+.cal-ev-time{align-self:center;margin:0;flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat));border:var(--time-bd,0);border-radius:999px;padding:1px 7px}
 .cal-ev-del{width:24px;height:24px;border-radius:8px}
 .fam-form{background:rgba(255,255,255,.76);border-color:rgba(120,150,190,.24)}
 .stamp-panel,#rewardLogBox{background:rgba(255,255,255,.72);border-radius:16px}
@@ -19030,8 +19032,8 @@ function calEventWhoBadgeHtml(e){
   }
   return cats.map(function(c){
     var def = calCatOf(c);
-    return personIconHtml(def.who || c) + ' ' + esc(def.label);
-  }).join(' · ');
+    return '<span class="ev-who-row">' + personIconHtml(def.who || c) + ' ' + esc(def.label) + '</span>';
+  }).join('');
 }
 function renderFamPills(){
   var box = $('#famEvPills');
@@ -19164,7 +19166,7 @@ var EV_COLORS = [
   { v:'',       label:'기본 (누구 색)' },
   { v:'blue',   label:'💙 파랑',  cat:'#3B82F6', soft:'#DBEAFE' },
   { v:'pink',   label:'🩷 분홍',  cat:'#EC4899', soft:'#FCE7F3' },
-  { v:'yellow', label:'💛 노랑',  cat:'#111827', soft:'#FEF08A' },
+  { v:'yellow', label:'💛 노랑',  cat:'#111827', soft:'#FFFF00' },
   { v:'green',  label:'💚 초록',  cat:'#10B981', soft:'#D1FAE5' },
   { v:'purple', label:'💜 보라',  cat:'#8B5CF6', soft:'#EDE9FE' },
   { v:'orange', label:'🧡 주황',  cat:'#F97316', soft:'#FFEDD5' },
@@ -19180,7 +19182,8 @@ function evColorCss(ev){
   var c = ev && ev.color ? String(ev.color) : '';
   for(var i = 0; i < EV_COLORS.length; i++){
     if(EV_COLORS[i].v === c && EV_COLORS[i].cat){
-      return '--cat:' + EV_COLORS[i].cat + ';--cat-soft:' + EV_COLORS[i].soft + ';--cat-fill:' + EV_COLORS[i].soft + ';';
+      var extra = (c === 'yellow') ? '--time-bg:#FFFF00;--time-fg:#111827;--time-bd:1.5px solid #111827;' : '';
+      return '--cat:' + EV_COLORS[i].cat + ';--cat-soft:' + EV_COLORS[i].soft + ';--cat-fill:' + EV_COLORS[i].soft + ';' + extra;
     }
   }
   return '';
@@ -20364,8 +20367,8 @@ function renderHome(){
         /* 🎂 생일 괄호는 진빨강 — 아이 카테고리 핑크에 덮이지 않게 (#14167) */
         var annK = calEventKindOf(e);
         return '<div class="home-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
-          (annK ? ' style="--cat:' + annColorOf(annK) + '"' : '') + '>' +
-          '<span class="he-badge">' + personIconHtml(e.who) + ' ' + esc(calWhoOf(e.who).label) + '</span>' +
+          ' style="' + (annK ? '--cat:' + annColorOf(annK) + ';--cat-soft:' + annSoftOf(annK) + ';' : evColorCss(e)) + '">' +
+          '<span class="he-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
           (e.time ? '<span class="he-time">' + esc(e.time) + '</span>' : '') +
           (e.emoji ? '<span class="he-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
           '<b>' + esc(e.title) + '</b>' +
