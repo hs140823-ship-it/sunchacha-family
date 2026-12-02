@@ -4865,7 +4865,7 @@ body.mode-kid .home-more{display:none}
   display:flex;flex-direction:column;gap:0;background:#fff;border-radius:16px;overflow:hidden;
   border:1px solid rgba(20,40,70,.08)}
 #famCalGrid .cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative;
-  grid-template-rows:var(--cal-dateh) repeat(8,var(--cal-lane)) 1fr;
+  grid-template-rows:var(--cal-dateh) repeat(3,var(--cal-lane)) 1fr repeat(3,var(--cal-lane));
   height:calc(var(--cal-line) * 7);min-height:calc(var(--cal-line) * 7);
   border-bottom:1px solid rgba(20,40,70,.08);align-items:stretch}
 #famCalGrid .cal-week:last-child{border-bottom:0}
@@ -18705,7 +18705,7 @@ function renderFamilyCalendar(){
      · 이어지는 일정은 양쪽 「( )」 없이 매끄러운 하이라이트 바
      · 생일은 부드러운 파스텔 알약, 단일 형광펜은 「( )」 강조 그대로
      · 단발 점(•)은 칸 맨 아랫줄에 가지런히 */
-  var lanesMax = 8;
+  var lanesMax = 6;
   var singleByDate = {};
   var cellChips = {};   /* 칸 안 가운데 2줄 알약 — 생일·행사·1칸짜리 일정 (#v36) */
   var barEvs = evsInMonth.filter(function(e){ return !calEventIsAnniv(e) && calEventDisp(e) === 'bar'; });
@@ -18837,14 +18837,23 @@ function renderFamilyCalendar(){
           (dots.length > 4 ? '<b class="cal-more">+' + (dots.length - 4) + '</b>' : '') + '</span>' : '') +
       '</div>');
     }
-    var hasAnyChipInWeek = false;
+    var maxChipsInWeek = 0;
     for(var cc = 0; cc < 7; cc++){
       var dN = wk * 7 + cc - firstDow + 1;
-      if(dN >= 1 && dN <= dim && cellChips[y + '-' + pad2(m) + '-' + pad2(dN)]){ hasAnyChipInWeek = true; break; }
+      if(dN >= 1 && dN <= dim){
+        var chList = cellChips[y + '-' + pad2(m) + '-' + pad2(dN)];
+        if(chList && chList.length) maxChipsInWeek = Math.max(maxChipsInWeek, Math.min(3, chList.length));
+      }
     }
-    var LANE_ROW_CHIP = [2, 3, 8, 9, 4, 7, 5, 6];
+    var LANE_ROWS_BY_CHIPS = {
+      0: [2, 3, 4, 6, 7, 8], /* 123456 */
+      1: [2, 3, 7, 8, 4, 6], /* 125634 */
+      2: [2, 8, 3, 7, 4, 6], /* 162534 */
+      3: [2, 3, 4, 6, 7, 8]  /* 123456 */
+    };
+    var laneRows = LANE_ROWS_BY_CHIPS[maxChipsInWeek] || LANE_ROWS_BY_CHIPS[0];
     var bandHtml = witems.filter(function(it){ return !it.hidden; }).map(function(it){
-      var row = hasAnyChipInWeek ? (LANE_ROW_CHIP[it.lane] || (2 + it.lane)) : (2 + it.lane);
+      var row = laneRows[it.lane] || (2 + it.lane);
       var span = (it.col1 - it.col0 + 1);
       var cls = 'cal-band';
       if(it.kind === 'bday'){
