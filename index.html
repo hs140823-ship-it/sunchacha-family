@@ -1873,6 +1873,11 @@ body.mode-kid .brand-sub{color:#A08B74}
 .ev-edit-form .fam-form-row{margin-bottom:0}
 .set-field{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);font-weight:700}
 .set-field input{min-height:38px;border-radius:10px}
+.time-input-row{display:flex;gap:6px;align-items:center}
+.time-input-row input[type=time]{flex:1 1 auto;min-width:0}
+.time-clear-btn{flex:0 0 auto;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(15,23,42,.12);
+  background:#F8FAFC;color:var(--ink-2);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.time-clear-btn:active{background:#E2E8F0}
 .set-fixed{min-height:38px;display:flex;align-items:center;padding:0 10px;border-radius:10px;background:var(--soft-bg);font-size:12px;font-weight:800;color:var(--ink-2)}
 .set-toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-top:8px}
 /* 🛠️ 용돈·도장 직접 맞추기 (#v29) */
@@ -4886,7 +4891,7 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-cell.sel.sun .cal-date,
 #famCalGrid .cal-cell.sel.sat .cal-date,
 #famCalGrid .cal-cell.sel.hol .cal-date,
-#famCalGrid .cal-cell.sel.today .cal-date{background:#2F6FB2;color:#fff;box-shadow:0 0 0 2px rgba(47,111,178,.26);padding:1px 6px;border-radius:999px}
+#famCalGrid .cal-cell.sel.today .cal-date{background:#2F6FB2;color:#fff;box-shadow:0 0 0 1.5px rgba(47,111,178,.24);padding:0 5px;border-radius:999px;line-height:1.05}
 #famCalGrid .cal-cell.other{opacity:.26}
 #famCalGrid .cal-cell.other .cal-date{font-size:13px}
 /* 🏖 방학 칸 배경 — 아주 연하고 은은하게 (#13357 · #13368). 진한 일정 바·알약·점이 전혀 묻히지 않게. */
@@ -4909,15 +4914,13 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-more{font-size:8px;font-weight:900;color:#7A8CA3;line-height:1}
 /* 이어지는 일정 — 양쪽 ( ) 테두리를 두른 매끄러운 하이라이트 바 (#13266)
    주(週) 경계에서 잘린 조각은 이어진 쪽 테두리를 비워 한 줄로 죽 이어지게 한다 */
-#famCalGrid .cal-band{display:flex;align-items:center;justify-content:center;align-self:center;height:10px;margin:0 1px;
-  padding:0 3px;border-radius:4px;background:var(--cat-fill,var(--cat-soft));color:var(--ev-fg,var(--cat));
-  box-shadow:0 0 0 1px rgba(255,255,255,.9);
+#famCalGrid .cal-band{display:flex;align-items:center;justify-content:center;align-self:stretch;height:100%;margin:0 1px;
+  padding:0 3px;border-radius:3px;background:var(--cat-fill,var(--cat-soft));color:var(--ev-fg,var(--cat));
+  box-shadow:none;
   pointer-events:none;z-index:2;min-width:0;overflow:hidden}
-#famCalGrid .cal-band.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;
-  box-shadow:0 0 0 1px rgba(255,255,255,.9)}
-#famCalGrid .cal-band.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0;
-  box-shadow:0 0 0 1px rgba(255,255,255,.9)}
-#famCalGrid .cal-band.cont-l.cont-r{box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+#famCalGrid .cal-band.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;box-shadow:none}
+#famCalGrid .cal-band.cont-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0;box-shadow:none}
+#famCalGrid .cal-band.cont-l.cont-r{box-shadow:none}
 #famCalGrid .cal-band .cal-band-txt{font-size:8.5px;font-weight:900;letter-spacing:-.04em;white-space:nowrap;
   overflow:hidden;text-overflow:clip}
 /* 단일 형광펜 — ( ) 강조는 그대로 */
@@ -4977,11 +4980,11 @@ body.mode-kid .home-more{display:none}
   word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #famCalGrid .cal-chip-more{font-style:normal;font-size:7px;font-weight:900;color:#7A8CA3;line-height:1}
 @media (max-width:430px){
-  #famCalGrid{--cal-line:12.5px;--cal-dateh:15px;--cal-lane:9px}
+  #famCalGrid{--cal-line:13.5px;--cal-dateh:15px;--cal-lane:9px}
   #famCalGrid .cal-cell{padding:2px 3px 3px}
   #famCalGrid .cal-cell .cal-date{font-size:13px}
   #famCalGrid .cal-hol{font-size:6.5px;letter-spacing:-.04em}
-  #famCalGrid .cal-band{height:9px;padding:0 2px;margin:0}
+  #famCalGrid .cal-band{height:100%;padding:0 2px;margin:0}
   #famCalGrid .cal-band .cal-band-txt{font-size:8px;letter-spacing:-.05em}
   #famCalGrid .cal-band.bday .cal-band-txt{font-size:8px}
   #famCalGrid .cal-chip{padding:2px 1px 2px;border-radius:6px;border-left-width:2px;border-right-width:2px}
@@ -5376,7 +5379,7 @@ body.mode-kid .home-more{display:none}
           <label class="set-field">시작일<input type="date" id="famEvDate" aria-label="일정 시작일"></label>
           <label class="set-field">종료일<input type="date" id="famEvEnd" aria-label="일정 종료일 (선택 · 비우면 하루)"></label>
         </div>
-        <label class="set-field">시간<input type="time" id="famEvTime" aria-label="일정 시간 (선택)"></label>
+        <label class="set-field">시간<span class="time-input-row"><input type="time" id="famEvTime" aria-label="일정 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="famEvTime">✕ 지우기</button></span></label>
         <div class="fam-form-row fam-date-row">
           <label class="set-field">표시 방식<select id="famEvDisp" aria-label="달력 표시 방식"></select></label>
           <label class="set-field" id="famEvColorWrap" hidden>형광펜 색상<select id="famEvColor" aria-label="일정 색상"></select></label>
@@ -19377,7 +19380,7 @@ function editFamilyEvent(id){
         '<label class="set-field">시작일<input type="date" id="evEditDate" value="' + esc(ev.date) + '" aria-label="일정 시작일"></label>' +
         '<label class="set-field">종료일<input type="date" id="evEditEnd" value="' + esc(calEventEnd(ev)) + '" aria-label="일정 종료일 (선택)"></label>' +
       '</div>' +
-      '<label class="set-field">시간<input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="일정 시간 (선택)"></label>' +
+      '<label class="set-field">시간<span class="time-input-row"><input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="일정 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="evEditTime">✕ 지우기</button></span></label>' +
       '<div class="fam-form-row fam-date-row">' +
         '<label class="set-field">표시 방식<select id="evEditDisp" aria-label="달력 표시 방식">' + evDispOptionsHtml(ev.disp || 'auto') + '</select></label>' +
         '<label class="set-field" id="evEditColorWrap"' + (EV_EDIT.cats.length < 2 && !ev.color ? ' hidden' : '') + '>형광펜 색상<select id="evEditColor" aria-label="일정 색상">' + evColorOptionsHtml(ev.color || '') + '</select></label>' +
@@ -23628,6 +23631,12 @@ document.addEventListener('click', function(e){
       break;
     case 'save-family-event': saveFamilyEventEdit(target.getAttribute('data-id')); break;
     case 'add-family-event': addFamilyEvent(); break;
+    case 'clear-time': {
+      var tid = target.getAttribute('data-target') || '';
+      var tel = tid ? document.getElementById(tid) : null;
+      if(tel) tel.value = '';
+      break;
+    }
     /* 🎂 생일·기념일 관리 (#v25) */
     case 'open-ann-manager': ANN_EDIT_ID = ''; openAnniversaryManager(); break;
     case 'ann-edit': ANN_EDIT_ID = target.getAttribute('data-id') || ''; openAnniversaryManager(); break;
