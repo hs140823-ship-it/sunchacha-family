@@ -4749,10 +4749,16 @@ body.mode-kid .home-more{display:none}
 .cal-cell.other{background:transparent}
 .cal-day{border-top-color:rgba(120,150,190,.22)}
 .cal-ev{border-color:rgba(255,255,255,.9);align-items:center}
-.cal-ev-body{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px}
-.cal-ev-body b{flex:1 1 auto;min-width:0}
-.cal-ev-body small{flex:1 1 100%;margin-top:1px}
+.cal-ev-body{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
+.cal-ev-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.cal-ev-title-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;min-width:0}
+.cal-ev-range{font-size:11px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 auto;margin-left:2px}
+.cal-ev-body b{flex:0 1 auto;min-width:0}
+.cal-ev-body small{flex:0 0 auto;margin-top:0}
 .cal-ev-time{align-self:center;margin:0;flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat));border:var(--time-bd,0);border-radius:999px;padding:1px 7px}
+.cal-ev-time.blank{visibility:hidden}
+.cal-ev-main.is-range{align-items:center;text-align:center}
+.cal-ev-main.is-range .cal-ev-title-row{justify-content:center}
 .cal-ev-del{width:24px;height:24px;border-radius:8px}
 .fam-form{background:rgba(255,255,255,.76);border-color:rgba(120,150,190,.24)}
 .stamp-panel,#rewardLogBox{background:rgba(255,255,255,.72);border-radius:16px}
@@ -18558,9 +18564,12 @@ function calEventSortRank(e){
   if(!e) return 9;
   var t = String(e.title || '');
   if(calEventKindOf(e) || /생일|기념일|제사|기일/.test(t)) return 0;
-  if(String(e.time || '').trim()) return 1;
-  if(/방학/.test(t)) return 3;
-  return 2;
+  var hasTime = !!String(e.time || '').trim();
+  var isRange = !!calEventEnd(e);
+  if(!hasTime && !isRange && !/방학/.test(t)) return 1;
+  if(hasTime) return 2;
+  if(/방학/.test(t)) return 4;
+  return 3;
 }
 function calTimeMinutes(s){
   var str = String(s || '').trim();
@@ -18893,21 +18902,33 @@ function renderFamCalDay(sel){
     h += '<ul class="cal-events">' + list.map(function(e){
       var cat = calCatOf(e.category);
       var who = calWhoOf(e.who);
-      var meta = [];
       var endD = calEventEnd(e);
-      if(endD) meta.push(calRangeLabel(e.date, endD));
-      if(e.note) meta.push(e.note);
+      var rangeStr = endD ? calRangeLabel(e.date, endD) : '';
+      var noteStr = e.note ? String(e.note) : '';
       /* 🎂 생일·기념일·제사는 종류 색을 그대로 — 생일 괄호가 분홍으로 덮이지 않게 (#14167) */
       var annK = calEventKindOf(e);
+      var isRangeCenter = !!(endD && !e.time && !annK);
+      var timeSlotHtml = e.time
+        ? '<em class="cal-ev-time">' + esc(e.time) + '</em>'
+        : ((annK === 'birth' || annK === 'anniv')
+            ? '<em class="cal-ev-time">Special</em>'
+            : (annK === 'memorial'
+                ? '<em class="cal-ev-time">Memorial</em>'
+                : (isRangeCenter ? '' : '<em class="cal-ev-time blank" aria-hidden="true">00:00</em>')));
       return '<li class="cal-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
         ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '"' +
         ' data-id="' + esc(e.id) + '">' +
         '<span class="cal-ev-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
         '<span class="cal-ev-body">' +
-          (e.time ? '<em class="cal-ev-time">' + esc(e.time) + '</em>' : ((annK === 'birth' || annK === 'anniv') ? '<em class="cal-ev-time">Special</em>' : (annK === 'memorial' ? '<em class="cal-ev-time">Memorial</em>' : ''))) +
-          (e.emoji ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
-          '<b>' + esc(e.title) + '</b>' +
-          (meta.length ? '<small>' + meta.map(esc).join(' · ') + '</small>' : '') +
+          timeSlotHtml +
+          '<span class="cal-ev-main' + (isRangeCenter ? ' is-range' : '') + '">' +
+            '<span class="cal-ev-title-row">' +
+              (e.emoji ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
+              '<b>' + esc(e.title) + '</b>' +
+              (rangeStr ? '<span class="cal-ev-range">' + esc(rangeStr) + '</span>' : '') +
+            '</span>' +
+            (noteStr ? '<small>' + esc(noteStr) + '</small>' : '') +
+          '</span>' +
         '</span>' +
         (isParentMode()
           ? '<button type="button" class="cal-ev-del cal-ev-edit" data-action="edit-family-event" data-id="' + esc(e.id) + '" aria-label="' + esc(e.title) + ' 일정 고치기">✏️</button>' +
