@@ -4938,16 +4938,16 @@ body.mode-kid .home-more{display:none}
   margin-top:calc(var(--used-lanes,0) * var(--cal-lane));z-index:3;pointer-events:none}
 /* 알약이 둘일 때 — 서로 테두리가 겹치지 않게 이모지·이름을 한 줄에 나란히 놓고 높이를 줄인다 (#13187) */
 #famCalGrid .cal-chips.multi{gap:1.5px}
-#famCalGrid .cal-chips.multi .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+#famCalGrid .cal-chips.multi .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   flex:0 1 auto;min-height:0;padding:1.5px 2px;border-left-width:2px;border-right-width:2px}
-#famCalGrid .cal-chips.multi .cal-chip i{font-size:8.5px;line-height:1}
-#famCalGrid .cal-chips.multi .cal-chip b{font-size:7px;line-height:1.08;text-align:center;letter-spacing:-.05em;-webkit-line-clamp:2}
-#famCalGrid .cal-chips.triple .cal-chip{flex-direction:row;align-items:center;justify-content:center;gap:2px;padding:1px 2px}
+#famCalGrid .cal-chips.multi .cal-chip i{font-size:8.5px;line-height:1.05}
+#famCalGrid .cal-chips.multi .cal-chip b{font-size:7px;line-height:1.16;text-align:center;letter-spacing:-.02em;-webkit-line-clamp:2}
+#famCalGrid .cal-chips.triple .cal-chip{flex-direction:row;align-items:center;justify-content:center;gap:2.5px;padding:1.5px 2px}
 #famCalGrid .cal-chips.triple .cal-chip i{font-size:7.5px;line-height:1}
-#famCalGrid .cal-chips.triple .cal-chip b{font-size:6.8px;line-height:1.05;-webkit-line-clamp:1;text-align:left}
-#famCalGrid .cal-chips.triple .cal-chip.ann.birth{flex-direction:column;gap:0;padding:1px 2px}
-#famCalGrid .cal-chips.triple .cal-chip.ann.birth b{-webkit-line-clamp:2;text-align:center}
-#famCalGrid .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+#famCalGrid .cal-chips.triple .cal-chip b{font-size:7px;line-height:1.12;letter-spacing:-.02em;-webkit-line-clamp:1;text-align:left}
+#famCalGrid .cal-chips.triple .cal-chip.ann.birth{flex-direction:column;gap:1.5px;padding:2px 2px}
+#famCalGrid .cal-chips.triple .cal-chip.ann.birth b{line-height:1.18;letter-spacing:-.02em;-webkit-line-clamp:2;text-align:center}
+#famCalGrid .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;
   width:calc(100% - 4px);max-width:calc(100% - 4px);min-width:0;padding:2px 2px 3px;border-radius:6px;
   background:var(--cat-fill,var(--cat-soft,#FDEDF3));color:var(--ev-fg,var(--cat,#D9537E));overflow:hidden;text-align:center;
   box-shadow:0 0 0 1px rgba(255,255,255,.9);
@@ -4964,7 +4964,7 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-chip.ann.memorial{background:#F1F2F4;color:#4B5563;
   border-left-color:#6B7280;border-right-color:#6B7280}
 #famCalGrid .cal-chip i{font-style:normal;font-size:10px;line-height:1.05}
-#famCalGrid .cal-chip b{max-width:100%;font-size:8.5px;font-weight:900;line-height:1.12;letter-spacing:-.04em;
+#famCalGrid .cal-chip b{max-width:100%;font-size:8.5px;font-weight:900;line-height:1.22;letter-spacing:-.02em;
   word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #famCalGrid .cal-chip-more{font-style:normal;font-size:7px;font-weight:900;color:#7A8CA3;line-height:1}
 @media (max-width:430px){
@@ -19032,9 +19032,10 @@ function calEventMatchesFilter(e, f){
   return cats.indexOf(f) >= 0;
 }
 function calEventWhoBadgeHtml(e){
-  if(calEventKindOf(e) === 'anniv'){
-    return personIconHtml('all') + ' 가족';
-  }
+  var annK = calEventKindOf(e);
+  if(annK === 'birth') return personIconHtml('all') + ' 생일';
+  if(annK === 'memorial') return personIconHtml('all') + ' 제사';
+  if(annK === 'anniv') return personIconHtml('all') + ' 기념';
   var cats = calEventCats(e);
   if(cats.length <= 1){
     var who = calWhoOf(e && e.who);
