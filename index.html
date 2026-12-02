@@ -1294,7 +1294,7 @@ body.mode-kid .cal-tools{display:none !important}
 .cal-today-tag{font-style:normal;font-size:10px;font-weight:900;color:var(--wday-tink);background:var(--wday-t1);border:1px solid var(--wday-tline);border-radius:999px;padding:1px 7px}
 .cal-events{display:flex;flex-direction:column;gap:6px}
 .cal-ev{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-left:4px solid var(--cat);border-radius:12px;background:var(--cat-soft)}
-.cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--cat);background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;flex:0 0 auto}
+.cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--ev-fg,var(--cat));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;flex:0 0 auto}
 .cal-ev-badge:has(.ev-who-row),.home-ev .he-badge:has(.ev-who-row){display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:3px 7px 3px 4px;line-height:1.15}
 .ev-who-row{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cal-ev-badge .pv-av{width:16px;height:16px}
@@ -4606,7 +4606,7 @@ body[data-face="jiwoo"] .hh-art{justify-content:flex-end}
 .home-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .home-ev{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 9px;border-radius:12px;
   background:var(--cat-soft,#F4F8FD);border:1px solid rgba(255,255,255,.85);border-left:3px solid var(--cat,#9AB4D0);border-right:3px solid var(--cat,#9AB4D0)}
-.he-badge{font-size:10px;font-weight:900;color:var(--cat,#9AB4D0);background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.he-badge{font-size:10px;font-weight:900;color:var(--ev-fg,var(--cat,#9AB4D0));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 /* 사람 태그 아이콘 (#3739) */
 .pv-av{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle;flex:0 0 auto;background:#fff}
 .pv-ico{font-size:12px;line-height:1;vertical-align:middle}
@@ -4901,7 +4901,7 @@ body.mode-kid .home-more{display:none}
 /* 이어지는 일정 — 양쪽 ( ) 테두리를 두른 매끄러운 하이라이트 바 (#13266)
    주(週) 경계에서 잘린 조각은 이어진 쪽 테두리를 비워 한 줄로 죽 이어지게 한다 */
 #famCalGrid .cal-band{display:flex;align-items:center;justify-content:center;align-self:center;height:10px;margin:0 1px;
-  padding:0 3px;border-radius:4px;background:var(--cat-fill,var(--cat-soft));color:var(--cat);
+  padding:0 3px;border-radius:4px;background:var(--cat-fill,var(--cat-soft));color:var(--ev-fg,var(--cat));
   box-shadow:inset 2px 0 0 var(--cat),inset -2px 0 0 var(--cat),0 0 0 1px rgba(255,255,255,.9);
   pointer-events:none;z-index:2;min-width:0;overflow:hidden}
 #famCalGrid .cal-band.cont-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;
@@ -4944,7 +4944,7 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-chips.multi .cal-chip b{font-size:7.5px;line-height:1.05;text-align:left;letter-spacing:-.05em}
 #famCalGrid .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   width:calc(100% - 4px);max-width:calc(100% - 4px);min-width:0;padding:2px 2px 3px;border-radius:6px;
-  background:var(--cat-fill,var(--cat-soft,#FDEDF3));color:var(--cat,#D9537E);overflow:hidden;text-align:center;
+  background:var(--cat-fill,var(--cat-soft,#FDEDF3));color:var(--ev-fg,var(--cat,#D9537E));overflow:hidden;text-align:center;
   box-shadow:0 0 0 1px rgba(255,255,255,.9);
   /* 양쪽 끝 괄호 테두리 — 홈 「오늘의 일정」 강조 카드처럼 (#13066) */
   border-left:2.5px solid var(--cat,#D9537E);border-right:2.5px solid var(--cat,#D9537E)}
@@ -19166,7 +19166,7 @@ var EV_COLORS = [
   { v:'',       label:'기본 (누구 색)' },
   { v:'blue',   label:'💙 파랑',  cat:'#3B82F6', soft:'#DBEAFE' },
   { v:'pink',   label:'🩷 분홍',  cat:'#EC4899', soft:'#FCE7F3' },
-  { v:'yellow', label:'💛 노랑',  cat:'#111827', soft:'#FFFF00' },
+  { v:'yellow', label:'💛 노랑',  cat:'#FFD54F', soft:'#FFFF80' },
   { v:'green',  label:'💚 초록',  cat:'#10B981', soft:'#D1FAE5' },
   { v:'purple', label:'💜 보라',  cat:'#8B5CF6', soft:'#EDE9FE' },
   { v:'orange', label:'🧡 주황',  cat:'#F97316', soft:'#FFEDD5' },
@@ -19182,7 +19182,7 @@ function evColorCss(ev){
   var c = ev && ev.color ? String(ev.color) : '';
   for(var i = 0; i < EV_COLORS.length; i++){
     if(EV_COLORS[i].v === c && EV_COLORS[i].cat){
-      var extra = (c === 'yellow') ? '--time-bg:#FFFF00;--time-fg:#111827;--time-bd:1.5px solid #111827;' : '';
+      var extra = (c === 'yellow') ? '--time-bg:#FFD54F;--time-fg:#111827;--ev-fg:#111827;' : '';
       return '--cat:' + EV_COLORS[i].cat + ';--cat-soft:' + EV_COLORS[i].soft + ';--cat-fill:' + EV_COLORS[i].soft + ';' + extra;
     }
   }
