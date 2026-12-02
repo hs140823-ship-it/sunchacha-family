@@ -4027,6 +4027,8 @@ body.mode-parent .ac-ro-hint{display:none}
 /* 🎂 생일 괄호·이름표는 진빨강으로 확실히 (#14167) */
 .home-ev.ann-birth,.cal-ev.ann-birth{--cat:#EF4444;--cat-soft:#FEE2E2}
 .home-ev.ann-birth .he-badge{color:#DC2626}
+.home-ev[class*="ann-"]{padding-left:10px;padding-right:12px}
+.home-ev[class*="ann-"] .he-emo{margin-left:2px;margin-right:4px}
 .home-ev .he-badge{
   font-size:9.5px;font-weight:900;color:var(--ev-fg,var(--cat));
   background:#F8FAFC;border-radius:999px;padding:1px 7px;flex:0 0 auto;
@@ -18902,7 +18904,7 @@ function renderFamCalDay(sel){
         ' data-id="' + esc(e.id) + '">' +
         '<span class="cal-ev-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
         '<span class="cal-ev-body">' +
-          (e.time ? '<em class="cal-ev-time">' + esc(e.time) + '</em>' : '') +
+          (e.time ? '<em class="cal-ev-time">' + esc(e.time) + '</em>' : ((annK === 'birth' || annK === 'anniv') ? '<em class="cal-ev-time">Special</em>' : (annK === 'memorial' ? '<em class="cal-ev-time">Memorial</em>' : ''))) +
           (e.emoji ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
           '<b>' + esc(e.title) + '</b>' +
           (meta.length ? '<small>' + meta.map(esc).join(' · ') + '</small>' : '') +
@@ -20382,7 +20384,7 @@ function renderHome(){
         return '<div class="home-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
           ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '">' +
           '<span class="he-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
-          (e.time ? '<span class="he-time">' + esc(e.time) + '</span>' : '') +
+          (e.time ? '<span class="he-time">' + esc(e.time) + '</span>' : ((annK === 'birth' || annK === 'anniv') ? '<span class="he-time">Special</span>' : (annK === 'memorial' ? '<span class="he-time">Memorial</span>' : ''))) +
           (e.emoji ? '<span class="he-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
           '<b>' + esc(e.title) + '</b>' +
           (calEventEnd(e) ? '<span class="he-note">' + esc(calRangeLabel(e.date, calEventEnd(e))) + '</span>' : '') +
