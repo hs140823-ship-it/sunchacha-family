@@ -4947,11 +4947,12 @@ body.mode-kid .home-more{display:none}
 #famCalGrid .cal-band.one{justify-content:flex-start;padding:0 3px}
 /* 🎂 생일·기념일 · 🏫 단일 행사 — 이어지는 일정(위/아래 레인)을 피해 가운데에 배치 (#v36) */
 #famCalGrid .cal-chips{position:absolute;left:0;right:0;
-  top:calc(var(--cal-dateh) + var(--top-lanes,0) * var(--cal-lane) + 2px);
+  top:calc(var(--cal-dateh) + var(--top-lanes,0) * var(--cal-lane) + 3px);
   bottom:calc(10px + var(--bot-lanes,0) * var(--cal-lane));
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;
   min-height:0;overflow:hidden;padding-bottom:0;
   margin-top:0;z-index:4;pointer-events:none}
+#famCalGrid .cal-chips.has-top-lanes{justify-content:flex-start}
 /* 알약이 둘일 때 — 서로 테두리가 겹치지 않게 이모지·이름을 한 줄에 나란히 놓고 높이를 줄인다 (#13187) */
 #famCalGrid .cal-chips.multi{gap:1.5px}
 #famCalGrid .cal-chips.multi .cal-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -18889,7 +18890,7 @@ function renderFamilyCalendar(){
         ' style="grid-column:' + (c + 1) + ';grid-row:1/-1" aria-pressed="' + (dk === sel ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">' +
         '<span class="cal-head-line"><span class="cal-date">' + d + '</span>' +
           (hol ? '<span class="cal-hol">' + esc(hol.length > 7 ? '대체공휴일' : hol) + '</span>' : '') + '</span>' +
-        (cellChips[dk] && cellChips[dk].length ? '<span class="cal-chips' + (cellChips[dk].length > 1 ? ' multi' : '') + (cellChips[dk].length >= 3 ? ' triple' : '') + '" style="--used-lanes:' + (lanesUsed[wk] || 0) + ';--top-lanes:' + topLanes + ';--bot-lanes:' + botLanes + '">' +
+        (cellChips[dk] && cellChips[dk].length ? '<span class="cal-chips' + (cellChips[dk].length > 1 ? ' multi' : '') + (cellChips[dk].length >= 3 ? ' triple' : '') + (topLanes > 0 ? ' has-top-lanes' : '') + '" style="--used-lanes:' + (lanesUsed[wk] || 0) + ';--top-lanes:' + topLanes + ';--bot-lanes:' + botLanes + '">' +
           cellChips[dk].slice(0, 3).map(calChipHtml).join('') +
           (cellChips[dk].length > 3 ? '<em class="cal-chip-more">+' + (cellChips[dk].length - 3) + '</em>' : '') + '</span>' : '') +
         (dots.length ? '<span class="cal-dots">' + dots.slice(0, 4).map(function(e){ return '<i class="cal-dot cal-c-' + e.category + '" style="' + evColorCss(e) + '"></i>'; }).join('') +
