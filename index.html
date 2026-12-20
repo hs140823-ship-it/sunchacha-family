@@ -6277,7 +6277,10 @@ var DEFAULT_FAMILY = [
   { id:'fam_bathroom',  label:'화장실',         desc:'욕실 청소 · 변기·욕조·샤워부스',    icon:'🚿', reward:1000 },
   /* 🗑️ 쓰레기 */
   { id:'fam_recycling', label:'분리수거',       desc:'분리수거 정리하고 함께 배출하기',   icon:'♻️', reward:500 },
-  { id:'fam_trash',     label:'쓰레기',         desc:'집 쓰레기 정리 및 배출하기',        icon:'🗑️', reward:500 }
+  { id:'fam_trash',     label:'쓰레기',         desc:'집 쓰레기 정리 및 배출하기',        icon:'🗑️', reward:500 },
+  /* 💛 심부름 · 효도 */
+  { id:'fam_errand',    label:'가족 심부름',    desc:'가족 부탁 멋지게 들어주기',          icon:'🛍️', reward:500 },
+  { id:'fam_massage',   label:'가족 안마',      desc:'어깨·다리 꾹꾹 주물러 주기',        icon:'💆', reward:500 }
 ];
 /* FAMILY TEAM 운영 규칙: 주중·주말 언제든, 주간 최대 6회 선택, 주간 최대 3,000원 (#1800 · #5305 · #v27) */
 var FAMILY_WEEK_MAX = 3000;   /* 가족 미션 용돈 주간 상한 (평소) */
@@ -6290,7 +6293,7 @@ function familyWeekCap(wk){
   return FAMILY_WEEK_MAX;
 }
 /* 미션 목록 세대 — 저장된 기록에 빠진 기본 미션을 한 번만 채워 넣는다 (#2773) */
-var FAMILY_SEED_VERSION = 'v5'; /* v5: 「가족 공용 수건 접기」 추가 (#v29) · v4: 겹치던 「가족 수저…」 미션 정리 · KITCHEN/WASH 설명·보상 (#5265 · #5291) */
+var FAMILY_SEED_VERSION = 'v6'; /* v6: 「가족 심부름」·「가족 안마」 추가 · v5: 「가족 공용 수건 접기」 추가 (#v29) */
 /* 항목 이름 세대 — 저장된 항목 이름을 한 번만 새 이름으로 바꾼다 (#2792 · #2817) */
 var LABEL_SEED_VERSION = 'v5'; /* v5: 물통·필통 정리 (#5360 · #5384) · v4: 「먹은 자리 정리」 아이콘 🍽️ (#4590) */
 /* MY SPACE 목록 세대 — 저장된 목록을 지혜님이 정한 11가지로 한 번만 맞춘다 (#v29) */
@@ -6396,20 +6399,16 @@ function miniJobCatDef(key){
    · FAMILY(함께·스스로)의 집안일도 100원 미니알바로 함께 들어 있다 (중복 참여 가능) */
 var VACATION_MINI_JOBS_DEFAULT = [
   /* 🧺 정리 */
-  { id:'vac_parcel',   cat:'organize', icon:'📦', label:'택배 상자 접기',       desc:'택배 상자 접어 지정 장소에 놓기',            amount:100 },
-  { id:'vac_chair',    cat:'organize', icon:'🪑', label:'식탁 의자 정렬',       desc:'식탁 의자 제자리로 정렬하기',              amount:100 },
-  { id:'vac_basket',   cat:'organize', icon:'🛍️', label:'장바구니 정리',        desc:'장바구니 접어 제자리에 놓기',              amount:100 },
   { id:'vac_shoes',    cat:'organize', icon:'👟', label:'신발 정리',             desc:'가족 신발 가지런히 정리하기',            amount:100 },
-  { id:'vac_shared',   cat:'organize', icon:'🧸', label:'공용 물건 정리',        desc:'거실에 흩어진 가족 물건 제자리로 정리하기',  amount:100 },
-  { id:'vac_dining',   cat:'organize', icon:'🥣', label:'식탁 물건 정리',        desc:'식탁 위 가족 물건 제자리로 옮기기',         amount:100 },
+  { id:'vac_chair',    cat:'organize', icon:'🪑', label:'식탁 의자 정렬',       desc:'식탁 의자 제자리로 정렬하기',              amount:100 },
   { id:'vac_cushion',  cat:'organize', icon:'🛋️', label:'소파 쿠션 정리',       desc:'소파 쿠션 털고 가지런히 정리하기',        amount:100 },
   { id:'vac_bedding',  cat:'organize', icon:'🛏️', label:'가족 침구 정리',       desc:'거실·안방 가족 침구 정리하기',             amount:100 },
+  { id:'vac_shared',   cat:'organize', icon:'🧸', label:'공용 물건 정리',        desc:'거실에 흩어진 가족 물건 제자리로 정리하기',  amount:100 },
   { id:'fam_room',     cat:'organize', icon:'🛋️', label:'방 정리',             desc:'거실·공용 공간 함께 정리하기',            amount:100 },
   /* 🧹 청소 */
   { id:'vac_entry',    cat:'clean',    icon:'🧹', label:'현관 쓸기',             desc:'현관 주변 가볍게 쓸기',                  amount:100 },
-  { id:'vac_window',   cat:'clean',    icon:'🪟', label:'창틀 닦기',             desc:'방·거실 창틀 먼지 닦기',                  amount:100 },
-  { id:'vac_door',     cat:'clean',    icon:'🚪', label:'현관 중문 닦기',        desc:'현관 중문·문틀 닦기',                    amount:100 },
   { id:'vac_undertable', cat:'clean',  icon:'🧹', label:'식사 후 식탁 밑 닦기',  desc:'식사 후 식탁 밑 바닥 닦기',              amount:100 },
+  { id:'vac_window_door', cat:'clean', icon:'🪟', label:'창틀·중문 닦기',        desc:'창틀 먼지·현관 중문 닦기',                amount:100 },
   { id:'fam_cleaning', cat:'clean',    icon:'🧹', label:'청소기',               desc:'청소기 · 바닥 정리하기',                 amount:100 },
   { id:'fam_mop',      cat:'clean',    icon:'🪣', label:'물걸레',               desc:'바닥 닦기 · 걸레질하기',                 amount:100 },
   { id:'fam_bathroom', cat:'clean',    icon:'🚿', label:'화장실',               desc:'욕실 청소 · 변기·욕조·샤워부스',          amount:100 },
@@ -6421,32 +6420,35 @@ var VACATION_MINI_JOBS_DEFAULT = [
   { id:'fam_towel',    cat:'laundry',  icon:'🧺', label:'가족 공용 수건 접기',   desc:'가족 공용 수건 접어 정리하기',            amount:100 },
   /* 🍳 주방 */
   { id:'mini_table',   cat:'kitchen',  icon:'🍽️', label:'식사 후 식탁 닦기',    desc:'식사 후 식탁 깨끗하게 닦기',              amount:100 },
-  { id:'mini_cup',     cat:'kitchen',  icon:'🥛', label:'물컵·수저 챙기기',     desc:'식탁 물컵·수저 챙겨 정리하기',            amount:100 },
+  { id:'mini_cup',     cat:'kitchen',  icon:'🥣', label:'식탁 정리하기',        desc:'먹은 그릇·물컵·수저 정리하기',            amount:100 },
   { id:'fam_kitchen',  cat:'kitchen',  icon:'🍽️', label:'식사 준비',            desc:'가족 수저·젓가락·물컵 준비해주기',         amount:100 },
   { id:'fam_cooking',  cat:'kitchen',  icon:'🍳', label:'요리 돕기',            desc:'가족 식사 또는 간식 함께 만들기',          amount:100 },
   { id:'fam_wash',     cat:'kitchen',  icon:'🫧', label:'설거지',               desc:'식탁 정리 · 설거지하기',                 amount:100 },
   /* 🛒 심부름 */
+  { id:'mini_errand',  cat:'errand',   icon:'🛍️', label:'가족 심부름',          desc:'가족 부탁 멋지게 들어주기',               amount:100 },
+  { id:'fam_grocery',  cat:'errand',   icon:'🛒', label:'장보기 돕기',          desc:'장보기 및 장 본 물건 정리하기',           amount:100 },
   { id:'vac_plant',    cat:'errand',   icon:'🪴', label:'공용 화분 물주기',      desc:'거실·배란다 공용 화분 물주기',            amount:100 },
   { id:'vac_tissue',   cat:'errand',   icon:'🧻', label:'휴지 보충',            desc:'화장실·거실 휴지 보충하기',              amount:100 },
   { id:'vac_soap',     cat:'errand',   icon:'🧼', label:'비누 보충',            desc:'손세정·비누·치약 채워 두기',              amount:100 },
   { id:'vac_wipes',    cat:'errand',   icon:'🧴', label:'물티슈 보충',          desc:'물티슈·물티슈 케이스 채워 두기',          amount:100 },
-  { id:'vac_handle',   cat:'errand',   icon:'🧽', label:'문 손잡이 닦기',        desc:'방·화장실 문 손잡이 닦기',                amount:100 },
-  { id:'fam_grocery',  cat:'errand',   icon:'🛒', label:'장보기 돕기',          desc:'장보기 및 장 본 물건 정리하기',           amount:100 },
   /* 🌟 기타 */
-  { id:'mini_shopping', cat:'etc',     icon:'🛒', label:'함께 장보기',          desc:'가족 장보기를 함께 도와요!',              amount:100 },
-  { id:'mini_gift',     cat:'etc',     icon:'🎁', label:'생일 선물 고르기',     desc:'가족의 생일 선물을 함께 골라요!',          amount:100 },
-  { id:'mini_parcel',   cat:'etc',     icon:'📦', label:'현관 택배 가져오기',   desc:'현관 앞 택배를 가족에게 가져다줘요!',      amount:100 },
+  { id:'mini_massage', cat:'etc',      icon:'💆', label:'가족 안마',            desc:'어깨·다리 꾹꾹 주물러 주기',             amount:100 },
+  { id:'mini_parcel',  cat:'etc',      icon:'📦', label:'현관 택배 가져오기',   desc:'현관 앞 택배를 가족에게 가져다줘요!',      amount:100 },
+  { id:'vac_parcel',   cat:'etc',      icon:'📦', label:'택배 상자 접기',       desc:'택배 상자 접어 지정 장소에 놓기',         amount:100 },
+  { id:'vac_handle',   cat:'etc',      icon:'🧽', label:'문 손잡이 닦기',        desc:'방·화장실 문 손잡이 닦기',                amount:100 },
+  { id:'mini_gift',    cat:'etc',      icon:'🎁', label:'생일 선물 고르기',     desc:'가족의 생일 선물을 함께 골라요!',          amount:100 },
   { id:'fam_recycling', cat:'etc',     icon:'♻️', label:'분리수거',            desc:'분리수거 정리하고 함께 배출하기',          amount:100 },
-  { id:'fam_trash',     cat:'etc',     icon:'🗑️', label:'쓰레기',              desc:'집 쓰레기 정리 및 배출하기',              amount:100 }
+  { id:'fam_trash',    cat:'etc',      icon:'🗑️', label:'쓰레기',              desc:'집 쓰레기 정리 및 배출하기',              amount:100 }
 ];
-/* 미니알바 목록 세대 — 6개 분류로 한 번만 새로 맞춘다 (#v35) */
-var MINI_JOB_SEED_VERSION = 'v3';
+/* 미니알바 목록 세대 — v4: 가족 심부름·안마 추가 및 중복 정리 */
+var MINI_JOB_SEED_VERSION = 'v4';
 var MINI_JOB_OLD_LABELS = [
   '신발 정리','식탁 닦기','휴지 채우기','식물 물주기','의자 정리','작은 쓰레기통 비우기',
   '수건 정리','식탁 세팅','세면대 정리','택배 정리','현관 쓸기','공용 물건 정리','식탁 물건 정리',
   '가족 공용 수건 접기','공용 화분 물주기','휴지 보충','식탁 의자 정렬','택배 상자 접기',
   '가족 식사 수저 놓기','가족 물컵 준비','창문 닦기','창틀 닦기','현관 중문 닦기','식사 후 식탁 밑 닦기','물티슈 보충',
-  '비누 보충','문 손잡이 닦기','장바구니 접기','소파 쿠션 정리','가족 침구 정리'
+  '비누 보충','문 손잡이 닦기','장바구니 접기','소파 쿠션 정리','가족 침구 정리',
+  '장바구니 정리','함께 장보기','물컵·수저 챙기기'
 ];
 var MINI_JOB_RENAME = {
   '수건 정리':'가족 공용 수건 접기',
