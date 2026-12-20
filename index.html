@@ -3399,6 +3399,8 @@ body.mode-viewer .rl-form{display:none !important}
 .rgd-cell.next{border-color:rgba(148,124,214,.65);box-shadow:0 10px 20px -16px rgba(91,63,166,.9)}
 .rgd-cell-next{margin-top:2px;padding:1px 7px;border-radius:999px;background:#7C5CD6;color:#fff;
   font-size:8px;font-weight:900;white-space:nowrap}
+.rgd-cell-done{margin-top:2px;padding:1px 7px;border-radius:999px;background:#2F9E5B;color:#fff;
+  font-size:8px;font-weight:900;white-space:nowrap;letter-spacing:.03em}
 /* 🎟️ 1,000개 FUN PASS — 가로 전체 폭 · 골드/퍼플 피날레 (#v30) */
 .rgd-cell.funpass{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 8px;
   padding:11px 12px;text-align:center;
@@ -6900,8 +6902,8 @@ var ACADEMY_SEED = {
       ]
     },
     '2027-01': {
-      label: '겨울방학 특강',
-      school: { 1:'특강', 2:'특강', 3:'특강', 4:'특강', 5:'특강' },
+      label: '겨울방학',
+      school: { 1:'방학', 2:'방학', 3:'방학', 4:'방학', 5:'방학' },
       entries: [
         /* 월 · 수 — 올림피아드 수학 (신내 데시앙 정문 앞 16:19 학원차) */
         [1,'14:00','15:00','예진피아노','J타워 4층'],
@@ -6988,8 +6990,8 @@ var ACADEMY_SEED = {
       ]
     },
     '2027-01': {
-      label: '겨울방학 특강',
-      school: { 1:'특강', 2:'특강', 3:'특강', 4:'특강', 5:'특강' },
+      label: '겨울방학',
+      school: { 1:'방학', 2:'방학', 3:'방학', 4:'방학', 5:'방학' },
       entries: [
         /* 월 · 수 — 올림피아드 수학 */
         [1,'14:00','15:00','예진피아노','J타워 4층'],
@@ -9545,6 +9547,30 @@ function applyRemoteFamily(data){
     var next = normalize((data.state && typeof data.state === 'object') ? data.state : data);
     /* 💯 100점 지급 상태 병합 — 다른 기기의 오래된 스냅샷이 지급을 되돌리지 않게 (#v35) */
     next.hundredRequests = mergeHundredRequests(state.hundredRequests, next.hundredRequests);
+    /* ⭐ 펀미션 도장·선택 보호 — 다른 기기가 옛 상태로 문서를 덮어써도 방금 찍은 도장이 사라지지 않게 */
+    var needRepush = false;
+    ['seonwoo', 'jiwoo'].forEach(function(kk){
+      var lDays = state.kids && state.kids[kk] && state.kids[kk].days;
+      var rDays = next.kids && next.kids[kk] && next.kids[kk].days;
+      if(!lDays || !rDays) return;
+      Object.keys(lDays).forEach(function(dk){
+        var ld = lDays[dk];
+        if(!ld) return;
+        var lAt = Number(ld.bonusAt) || 0;
+        var rd = rDays[dk];
+        var rAt = Number(rd && rd.bonusAt) || 0;
+        var lHasBonus = !!(ld.bonus && Object.keys(ld.bonus).length);
+        var rHasBonus = !!(rd && rd.bonus && Object.keys(rd.bonus).length);
+        if((lAt > rAt) || (lAt === 0 && rAt === 0 && dk === dayKey() && lHasBonus && !rHasBonus)){
+          if(!rd) rd = rDays[dk] = { basic:{}, self:{}, team:{}, spaceStamps:0, basicLast:'', extra:{ text:'', done:false } };
+          rd.bonus = ld.bonus ? JSON.parse(JSON.stringify(ld.bonus)) : undefined;
+          if(!rd.bonus) delete rd.bonus;
+          if(Array.isArray(ld.funSel)) rd.funSel = ld.funSel.slice();
+          if(lAt) rd.bonusAt = lAt;
+          needRepush = true;
+        }
+      });
+    });
     /* 보고 있는 아이 탭은 기기마다 다를 수 있으니 이 화면의 선택을 지킨다 */
     if(!isKidMode() && (keepCurrent === 'seonwoo' || keepCurrent === 'jiwoo')) next.current = keepCurrent;
     /* 6탭(#1550): 지금 보고 있는 탭도 기기마다 다르니 이 화면의 선택을 지킨다 */
@@ -9568,6 +9594,7 @@ function applyRemoteFamily(data){
   }finally{
     SYNC.applyingRemote = false;
   }
+  if(needRepush) queueSyncPush();
 }
 /* 💯 100점 요청 병합 — 같은 id 는 더 최근에 바뀐 상태(statusAt)를 남긴다 (#v35)
    · 예전 저장본은 지급 완료(approved)가 우선
@@ -10060,6 +10087,9 @@ function studyTaskActiveOn(t, key){
   var dow = fromKey(dk).getDay();
   if(rep === 'weekdays') return dow >= 1 && dow <= 5;
   var days = (t && Array.isArray(t.days)) ? t.days.map(Number) : [];
+  if(days.length && isStudyWeekend(dk)){
+    return days.indexOf(5) >= 0 || days.indexOf(6) >= 0 || days.indexOf(0) >= 0;
+  }
   return days.indexOf(dow) >= 0;
 }
 function studyTasksActive(kidKey, key){
@@ -10152,7 +10182,9 @@ function studyRepeatBadge(t){
   if(rep === 'weekdays') return '<span class="sb-repeat">주중</span>';
   if(rep === 'once') return '<span class="sb-repeat once">1회</span>';
   if(rep === 'custom'){
-    var days = (t.days || []).map(Number).sort();
+    var order = [1,2,3,4,5,6,0];
+    var days = (t.days || []).map(Number).filter(function(d){ return order.indexOf(d) >= 0; })
+      .sort(function(a, b){ return order.indexOf(a) - order.indexOf(b); });
     return '<span class="sb-repeat">' + days.map(function(d){ return WEEK[d]; }).join('·') + '</span>';
   }
   return '';
@@ -10949,6 +10981,11 @@ function normalize(raw){
           });
           if(Object.keys(rd).length) days[k].bonus = rd;
         }
+        if(Number(d.bonusAt) > 0) days[k].bonusAt = Number(d.bonusAt);
+        if(Array.isArray(d.funSel)){
+          var rfs = d.funSel.filter(function(fk){ return typeof fk === 'string' && /^[\w:-]{1,24}$/.test(fk); });
+          if(rfs.length) days[k].funSel = rfs;
+        }
         /* ☀️ 아침 습관 3가지 완료 시각 · 오전 100원 · 취소 표시도 그대로 살린다 (#13408) */
         if(/^\d{2}:\d{2}$/.test(String(d.morningAt || ''))) days[k].morningAt = String(d.morningAt);
         if(Number(d.morningMoney) > 0) days[k].morningMoney = 1;
@@ -11023,8 +11060,14 @@ function normalize(raw){
     var tUsedCycle = tLegacy ? -1 : num(tSrc.usedCycle, -1, -1, 100000);
     s.kids[kd.key] = {
       self: self,
-      /* 📚 매일 공부 항목 — 엄마가 넣은 것만 */
-      studyTasks: studyTasks.map(function(t){ return { id:t.id, label:t.label, icon:t.icon, cat:t.cat }; }),
+      /* 📚 매일 공부 항목 — 엄마가 넣은 것만 (반복 요일 정보 포함) */
+      studyTasks: studyTasks.map(function(t){
+        var out = { id:t.id, label:t.label, icon:t.icon, cat:t.cat };
+        if(t.repeat) out.repeat = t.repeat;
+        if(Array.isArray(t.days)) out.days = t.days.slice();
+        if(t.onceDate) out.onceDate = t.onceDate;
+        return out;
+      }),
       /* 🔀 꾹 눌러 바꾼 매일 공부 순서 — 목록에 없는 id 는 뒤로 붙는다 (#6285) */
       basicOrder: cleanBasicOrderFor(src.basicOrder, studyTasks),
       days: days,
@@ -11625,6 +11668,7 @@ function funToggleDone(id){
   if(d.bonus[id]) return;              /* 이미 찍힌 도장은 한 번 눌러도 풀리지 않는다 */
   var stampsBefore = totalStamps(kidKey);
   d.bonus[id] = true;
+  d.bonusAt = Date.now();
   saveState();
   renderAll();
   chime('task');
@@ -11641,6 +11685,7 @@ function funUndoDone(id){
   var d = ensureDay(kidKey, key);
   if(!d.bonus || !d.bonus[id]) return false;
   delete d.bonus[id];
+  d.bonusAt = Date.now();
   saveState();
   renderAll();
   toast('⭐ ' + bonusLabelOf(id, kidKey) + ' 도장을 취소했어요');
@@ -11657,7 +11702,7 @@ function setFunFilter(cat){
 }
 function funSelect(id){
   if(!canCheck()) return;
-  var kidKey = state.current, key = funKeyNow();
+  var kidKey = scopedKidKey(), key = funKeyNow();
   var sel = funSelOf(kidKey, key);
   if(sel.indexOf(id) >= 0) return;
   var maxSel = funMaxFor(key, state.current);
@@ -11670,7 +11715,7 @@ function funSelect(id){
 }
 function funUnselect(id){
   if(!canCheck()) return;
-  var kidKey = state.current, key = funKeyNow();
+  var kidKey = scopedKidKey(), key = funKeyNow();
   var run = function(){
     var sel = funSelOf(kidKey, key).filter(function(k){ return k !== id; });
     funSetSel(kidKey, key, sel);
@@ -14824,6 +14869,7 @@ function rewardGuideCellHtml(r, pos, next, used, fpCount){
       '<span class="rgd-cell-st">' + (r.kind === 'funpass' ? numFmt(r.stamp) + '개 달성 시!' : numFmt(r.stamp) + '개') + '</span>' +
       '<b class="rgd-cell-val" style="display:inline-flex;align-items:center;gap:3px;justify-content:center">' + value + '</b>' +
       (sub ? '<small class="rgd-cell-sub">' + sub + '</small>' : '') +
+      (reached && !used ? '<span class="rgd-cell-done">CLEAR!</span>' : '') +
       (isNext ? '<span class="rgd-cell-next">다음 목표 <span aria-hidden="true">›</span></span>' : '') +
     '</div>';
 }
@@ -19903,7 +19949,7 @@ function schoolDismissalOf(kidKey, mk, day){
     var last = ttLastFilledPeriod(kidKey, day);
     if(last) leg = last + '교시';
   }
-  if(!leg) return null;
+  if(!leg || leg === '방학') return null;
   return { label: leg, time: schoolEndOf(leg, kidKey), after: false, text: schoolText(leg, kidKey) + ' 하교' };
 }
 /* 학교 시간표를 고치면 달별 「N교시」 하교 시간도 함께 맞춘다 —
