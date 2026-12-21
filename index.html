@@ -5885,7 +5885,12 @@ body.mode-kid .home-more{display:none}
         <!-- 📅 미니알바 목록 — 6개 분류 · 100원 미니알바 (#12925) -->
         <div class="vac-box" id="vacationMiniJobsBox">
           <div class="mjl-head" style="justify-content:space-between;align-items:center"><b><span aria-hidden="true">🪙</span> 100원 미니알바 목록</b>
-            <span class="vac-badge on" id="vacationBadge" style="margin-left:auto">오늘 0건  +0원</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;margin-left:auto">
+              <span class="vac-badge on" id="vacationBadge">오늘 0건  +0원</span>
+              <span class="fam-add-tools" data-parent-only="1">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="vac-add">＋ 추가</button>
+              </span>
+            </span>
           </div>
           <div class="mjb-cats" id="miniCatChips" role="group" aria-label="미니알바 분류"></div>
           <p class="vac-order-hint" data-parent-only="1">✋ 카드를 꾹 누르면 순서를 바꿀 수 있어요</p>
@@ -6693,7 +6698,7 @@ function vacationJobModal(id){
   if(!isParentMode()) return;
   var job = id ? vacationJobOf(id) : null;
   VAC_EDIT_ID = job ? job.id : '';
-  ITEM_EDIT_ICON = (job && job.icon) || '🌴';
+  ITEM_EDIT_ICON = (job && job.icon) || '🪙';
   ITEM_EDIT_MANUAL = false;
   VAC_EDIT_CAT = miniJobCatDef(job ? job.cat : VAC_CAT).key;
   openModal(
