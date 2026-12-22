@@ -5669,6 +5669,7 @@ body.mode-kid .home-more{display:none}
         <div class="study-quick-tools" id="studyQuickTools" data-parent-only="1" style="margin:8px 0 6px;justify-content:flex-start">
           <button type="button" class="nohw-toggle" id="studyNoHwBtn" data-action="toggle-no-homework" data-parent-only="1" aria-pressed="false">🌤️ 오늘은 숙제 없는 날</button>
           <button type="button" class="btn btn-ghost btn-sm" data-action="add-study" data-cat="school" data-parent-only="1" id="studyAddBtn">＋ 공부 항목 추가</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="toggle-study-all" data-parent-only="1" id="studyShowAllBtn" aria-pressed="false">📅 전체 요일</button>
         </div>
 
         <div class="nohw-card" id="studyNoHwCard" hidden>
@@ -10129,12 +10130,13 @@ function basicOrderOf(kidKey){
   return cleanBasicOrder(k ? k.basicOrder : null, kidKey);
 }
 /* 한 분류(cat) 안의 항목 — 저장된 순서대로 */
+var STUDY_SHOW_ALL = false;
 function studyTasksInCat(kidKey, cat){
   var c = studyCatDef(cat) ? cat : 'school';
   var all = basicOrderOf(kidKey).map(function(id){ return studyTaskOf(kidKey, id); })
     .filter(function(t){ return !!t && (t.cat || 'school') === c; });
-  /* 엄마 화면은 오늘 하지 않는 숙제도 함께 보여 준다 (배지로 표시) */
-  if(isParentMode()) return all;
+  /* 기본은 엄마·아이 화면 모두 오늘 요일 숙제만 표시 · 엄마 화면에서 '전체 요일'을 켜면 다른 요일도 함께 표시 */
+  if(isParentMode() && STUDY_SHOW_ALL) return all;
   return all.filter(function(t){ return studyTaskActiveOn(t, studyKeyNow()); });
 }
 var STUDY_REPEAT = { repeat:'daily', days:[1,2,3,4,5] };
@@ -13815,6 +13817,13 @@ function renderMissions(){
      · 엄마 화면: 세 분류 모두 + 분류별 ＋ 추가 버튼 (전체 선택 시 선우·지우 모두 표시)
      · 아이 화면: 엄마가 항목을 넣은 분류만, 모두 비었으면 안내 한 줄 */
   var showAllKids = isParent && editScopeNow() === 'all';
+  var showAllBtn = $('#studyShowAllBtn');
+  if(showAllBtn){
+    showAllBtn.setAttribute('aria-pressed', STUDY_SHOW_ALL ? 'true' : 'false');
+    showAllBtn.style.background = STUDY_SHOW_ALL ? '#EEF2FF' : '';
+    showAllBtn.style.borderColor = STUDY_SHOW_ALL ? '#818CF8' : '';
+    showAllBtn.style.color = STUDY_SHOW_ALL ? '#4338CA' : '';
+  }
   var shownCats = 0;
   STUDY_CATS.forEach(function(c){
     var rowPairs = [];
@@ -23546,6 +23555,11 @@ document.addEventListener('click', function(e){
       paintSelfJobCatPick();
       break;
     /* 📚 매일 공부 3분류 — 엄마가 직접 넣고 고치고 지운다 (#study) */
+    case 'toggle-study-all':
+      if(!isParentMode()) break;
+      STUDY_SHOW_ALL = !STUDY_SHOW_ALL;
+      renderAll();
+      break;
     case 'add-study': addStudyModal(target.getAttribute('data-cat') || 'school'); break;
     case 'study-preset': setStudyPreset(target.getAttribute('data-preset') || 'daily'); break;
     case 'study-day': toggleStudyDay(target.getAttribute('data-day')); break;
