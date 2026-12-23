@@ -11025,8 +11025,18 @@ function normalize(raw){
     Object.keys(days).forEach(function(k){
       if(k >= nowStudyKey) return;
       var dd = days[k];
-      if(typeof dd.basicClear === 'boolean') return;
-      dd.basicClear = basicDoneWith(legacyDoneTasks, dd.basic, undefined);
+      if(!dd) return;
+      var dayTasks = legacyDoneTasks.filter(function(t){ return studyTaskActiveOn(t, k); });
+      if(typeof dd.basicClear === 'boolean'){
+        /* 과거 버그로 다른 요일 숙제(예: 금·토·일 일기)까지 합산해 false로 굳어버린 날 복구
+           — 엄마가 취소한 날은 d.basic 체크도 같이 지워지므로 영향 없음 */
+        if(!kidNoHw[k] && dd.basicClear === false && dayTasks.length && basicDoneWith(dayTasks, dd.basic, undefined)){
+          dd.basicClear = true;
+          NORMALIZE_DIRTY = true;
+        }
+        return;
+      }
+      dd.basicClear = basicDoneWith(dayTasks, dd.basic, undefined);
     });
     /* 🌤️ 예전에 「숙제 없는 날」을 완료로 굳혀 둔 기록을 되돌린다 (#16686) */
     Object.keys(days).forEach(function(k){
@@ -11464,7 +11474,8 @@ function freezeStudyHistory(kidKey, prevTasks){
     var d = kid.days[dk];
     if(!d) return;
     if(typeof d.basicClear === 'boolean') return;
-    d.basicClear = basicDoneWith(prevTasks, d.basic, undefined);
+    var dayTasks = (prevTasks || []).filter(function(t){ return studyTaskActiveOn(t, dk); });
+    d.basicClear = basicDoneWith(dayTasks, d.basic, undefined);
   });
 }
 function basicCount(kidKey, key){
@@ -21736,7 +21747,7 @@ function deleteStudy(id, kidHint){
         var kid = state.kids[k];
         if(!kid) return;
         var tasks = studyTasksOf(k);
-        freezeStudyHistory(k, tasks.map(function(t){ return { id:t.id }; }));
+        freezeStudyHistory(k, tasks.map(function(t){ return { id:t.id, repeat:t.repeat, days:(t.days ? t.days.slice() : undefined), onceDate:t.onceDate }; }));
         var hitId = null;
         tasks.forEach(function(t){ if(!hitId && t.id === id) hitId = t.id; });
         if(!hitId){
