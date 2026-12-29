@@ -1881,7 +1881,9 @@ body.mode-kid .brand-sub{color:#A08B74}
 .set-field input{min-height:38px;border-radius:10px}
 .time-input-row{display:flex;gap:6px;align-items:center}
 .time-input-row input[type=time]{flex:1 1 auto;min-width:0}
-.fam-time-row .time-clear-btn{padding:0 8px;min-width:30px;font-size:12px}
+.fam-form-row.fam-time-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.fam-time-row .set-field{min-width:0;width:100%}
+.fam-date-row input[type=date],.fam-time-row input[type=time]{width:100%;min-width:0;height:38px;min-height:38px;box-sizing:border-box;text-align:center}
 .time-clear-btn{flex:0 0 auto;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(15,23,42,.12);
   background:#F8FAFC;color:var(--ink-2);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
 .time-clear-btn:active{background:#E2E8F0}
@@ -4640,7 +4642,7 @@ body[data-face="jiwoo"] .hh-art{justify-content:flex-end}
 #homeEvents.compact .he-emo{flex:0 0 18px}
 #homeEvents.compact .he-badge{flex:0 0 60px}
 #homeEvents.compact .he-time{flex:0 0 62px}
-.he-range{margin-left:auto;padding-left:6px;font-size:10.5px;font-weight:700;color:#5C7089;white-space:nowrap;flex:0 0 70px;width:70px;min-width:70px;box-sizing:border-box;text-align:left;font-variant-numeric:tabular-nums}
+.he-range{margin-left:auto;padding-left:4px;padding-right:2px;font-size:10.5px;font-weight:700;color:#5C7089;white-space:nowrap;flex:0 0 74px;width:74px;min-width:74px;box-sizing:border-box;text-align:left;font-variant-numeric:tabular-nums}
 #homeEvents.compact .home-list{gap:4px}
 .home-empty{font-size:11.5px;font-weight:700;color:#7A8DA4;padding:10px 2px;text-align:center}
 /* ---------- 🌱 아침 습관 · 📘 오늘의 학습 · 💚 건강 루틴 (#v25) ---------- */
@@ -4769,10 +4771,10 @@ body.mode-kid .home-more{display:none}
 .cal-ev-body{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
 .cal-ev-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
 .cal-ev-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;width:100%;min-width:0}
-.cal-ev-range{font-size:11px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 72px;width:72px;min-width:72px;box-sizing:border-box;text-align:left;margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums}
+.cal-ev-range{font-size:10.5px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 78px;width:78px;min-width:78px;box-sizing:border-box;text-align:left;margin-left:auto;padding-left:4px;padding-right:4px;font-variant-numeric:tabular-nums}
 .cal-ev-body b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal-ev-body small{flex:0 0 auto;margin-top:0}
-.cal-ev-main.has-emo:not(.is-range) small{padding-left:23px}
+.cal-ev-main.has-emo small{padding-left:23px}
 .cal-ev-time{display:inline-flex;align-items:center;justify-content:center;width:62px;min-width:62px;box-sizing:border-box;text-align:center;align-self:center;margin:0;flex:0 0 62px;white-space:nowrap;font-style:normal;font-size:10px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat));border:var(--time-bd,0);border-radius:999px;padding:2px 4px}
 .cal-ev-time.blank{visibility:hidden}
 .cal-ev-main.is-range{align-items:flex-start;text-align:left}
@@ -5397,8 +5399,8 @@ body.mode-kid .home-more{display:none}
           <label class="set-field">종료일<input type="date" id="famEvEnd" aria-label="일정 종료일 (선택 · 비우면 하루)"></label>
         </div>
         <div class="fam-form-row fam-date-row fam-time-row">
-          <label class="set-field">가는 날 시간<span class="time-input-row"><input type="time" id="famEvTime" aria-label="시작일(가는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="famEvTime" aria-label="가는 날 시간 지우기">✕</button></span></label>
-          <label class="set-field">오는 날 시간<span class="time-input-row"><input type="time" id="famEvEndTime" aria-label="종료일(오는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="famEvEndTime" aria-label="오는 날 시간 지우기">✕</button></span></label>
+          <label class="set-field">가는 날 시간<input type="time" id="famEvTime" aria-label="시작일(가는 날) 시간 (선택)"></label>
+          <label class="set-field">오는 날 시간<input type="time" id="famEvEndTime" aria-label="종료일(오는 날) 시간 (선택)"></label>
         </div>
         <div class="fam-form-row fam-date-row">
           <label class="set-field">표시 방식<select id="famEvDisp" aria-label="달력 표시 방식"></select></label>
@@ -19073,8 +19075,16 @@ function renderFamCalDay(sel){
             : (annK === 'memorial'
                 ? '<em class="cal-ev-time">Memorial</em>'
                 : (isRangeCenter ? '' : '<em class="cal-ev-time blank" aria-hidden="true">00:00</em>')));
+      var rowTitle = String(e.title || '');
       var rowEmo = e.emoji || '';
-      if(!rowEmo && /개학|방학|종업|입학|종강|졸업/.test(String(e.title || ''))) rowEmo = '🏫';
+      if(!rowEmo){
+        var leadM = rowTitle.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u);
+        if(leadM){
+          rowEmo = leadM[1].trim();
+          rowTitle = rowTitle.slice(leadM[0].length);
+        }
+      }
+      if(!rowEmo && /개학|방학|종업|입학|종강|졸업/.test(rowTitle)) rowEmo = '🏫';
       return '<li class="cal-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
         ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '"' +
         ' data-id="' + esc(e.id) + '">' +
@@ -19084,7 +19094,7 @@ function renderFamCalDay(sel){
           '<span class="cal-ev-main' + (isRangeCenter ? ' is-range' : '') + (rowEmo ? ' has-emo' : '') + '">' +
             '<span class="cal-ev-title-row">' +
               (rowEmo ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(rowEmo) + '</span>' : '<span class="cal-ev-emo" aria-hidden="true"></span>') +
-              '<b>' + esc(e.title) + '</b>' +
+              '<b>' + esc(rowTitle) + '</b>' +
               (rangeStr ? '<span class="cal-ev-range">' + esc(rangeStr) + '</span>' : '') +
             '</span>' +
             (noteStr ? '<small>' + esc(noteStr) + '</small>' : '') +
@@ -19430,7 +19440,7 @@ function pickFamPerson(cat, who){
 }
 /* 표시 방식 고르기 — 추가 폼과 수정 모달이 같은 목록을 쓴다 (#v24) */
 var EV_DISP_OPTIONS = [
-  { v:'auto',   label:'자동 (이어지는 일정·행사는 형광펜)' },
+  { v:'auto',   label:'자동 (이어지는 형광펜)' },
   { v:'bar',    label:'형광펜 바' },
   { v:'dot',    label:'점' },
   { v:'summer', label:'방학 바탕 · 여름' },
@@ -19543,8 +19553,8 @@ function editFamilyEvent(id){
         '<label class="set-field">종료일<input type="date" id="evEditEnd" value="' + esc(calEventEnd(ev)) + '" aria-label="일정 종료일 (선택)"></label>' +
       '</div>' +
       '<div class="fam-form-row fam-date-row fam-time-row">' +
-        '<label class="set-field">가는 날 시간<span class="time-input-row"><input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="시작일(가는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="evEditTime" aria-label="가는 날 시간 지우기">✕</button></span></label>' +
-        '<label class="set-field">오는 날 시간<span class="time-input-row"><input type="time" id="evEditEndTime" value="' + esc(ev.endTime || '') + '" aria-label="종료일(오는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="evEditEndTime" aria-label="오는 날 시간 지우기">✕</button></span></label>' +
+        '<label class="set-field">가는 날 시간<input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="시작일(가는 날) 시간 (선택)"></label>' +
+        '<label class="set-field">오는 날 시간<input type="time" id="evEditEndTime" value="' + esc(ev.endTime || '') + '" aria-label="종료일(오는 날) 시간 (선택)"></label>' +
       '</div>' +
       '<div class="fam-form-row fam-date-row">' +
         '<label class="set-field">표시 방식<select id="evEditDisp" aria-label="달력 표시 방식">' + evDispOptionsHtml(ev.disp || 'auto') + '</select></label>' +
@@ -20586,14 +20596,22 @@ function renderHome(){
         }else{
           shownTime = e.time || '';
         }
+        var rowTitle = String(e.title || '');
         var rowEmo = e.emoji || '';
-        if(!rowEmo && /개학|방학|종업|입학|종강|졸업/.test(String(e.title || ''))) rowEmo = '🏫';
+        if(!rowEmo){
+          var leadM = rowTitle.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*/u);
+          if(leadM){
+            rowEmo = leadM[1].trim();
+            rowTitle = rowTitle.slice(leadM[0].length);
+          }
+        }
+        if(!rowEmo && /개학|방학|종업|입학|종강|졸업/.test(rowTitle)) rowEmo = '🏫';
         return '<div class="home-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
           ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '">' +
           '<span class="he-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
           (shownTime ? '<span class="he-time">' + esc(shownTime) + '</span>' : ((annK === 'birth' || annK === 'anniv') ? '<span class="he-time">Special</span>' : (annK === 'memorial' ? '<span class="he-time">Memorial</span>' : ''))) +
           '<span class="he-emo" aria-hidden="true">' + (rowEmo ? esc(rowEmo) : '') + '</span>' +
-          '<b>' + esc(e.title) + '</b>' +
+          '<b>' + esc(rowTitle) + '</b>' +
           (e.note ? '<span class="he-note">' + esc(e.note) + '</span>' : '') +
           (endD ? '<span class="he-range">' + esc(calRangeLabel(e.date, endD)) + '</span>' : '') +
         '</div>';
