@@ -1185,7 +1185,7 @@ details.ac-add[open] summary{margin-bottom:9px}
 .ev-icon-free{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:900;color:var(--muted)}
 .ev-icon-free input{width:44px;min-height:30px;text-align:center;font-size:14px;padding:2px}
 .cal-ev-emo{display:inline-flex;align-items:center;justify-content:center;width:18px;flex:0 0 18px;font-size:13px;line-height:1}
-.he-emo{font-size:12px;line-height:1}
+.he-emo{display:inline-flex;align-items:center;justify-content:center;width:18px;min-width:18px;flex:0 0 18px;font-size:12px;line-height:1}
 /* 아이 항목 이모지 고르기 (#4604) */
 .icon-pick-wrap{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
 .icon-pick-label{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:.02em}
@@ -1297,6 +1297,12 @@ body.mode-kid .cal-tools{display:none !important}
 .cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--ev-fg,var(--cat));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 6px 2px 3px;white-space:nowrap;flex:0 0 60px;width:60px;min-width:60px;box-sizing:border-box;justify-content:flex-start}
 .cal-ev-badge:has(.ev-who-row),.home-ev .he-badge:has(.ev-who-row){display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:3px 6px 3px 4px;line-height:1.15;box-sizing:border-box}
 .ev-who-row{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cal-ev-badge:has(.ev-who-stack),.home-ev .he-badge:has(.ev-who-stack){display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;padding:2px 4px;line-height:1.05;box-sizing:border-box}
+.ev-who-stack{display:flex;flex-direction:column;align-items:center;gap:1.5px;width:100%;min-width:0}
+.ev-who-icos{display:inline-flex;align-items:center;justify-content:center}
+.ev-who-icos .pv-av{width:15px;height:15px;border:1px solid #fff;box-sizing:border-box}
+.ev-who-icos .pv-av + .pv-av{margin-left:-4px}
+.ev-who-names{font-size:8.5px;font-weight:900;letter-spacing:-.04em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cal-ev-badge .pv-av{width:16px;height:16px}
 .cal-ev b{font-size:13px;font-weight:800;color:#1E293B}
 /* 같은 날 일정을 사람별 줄로 차곡차곡 (#3769) */
@@ -4036,7 +4042,7 @@ body.mode-parent .ac-ro-hint{display:none}
 .home-ev.ann-birth,.cal-ev.ann-birth{--cat:#EF4444;--cat-soft:#FEE2E2}
 .home-ev.ann-birth .he-badge{color:#DC2626}
 .home-ev[class*="ann-"]{padding-left:10px;padding-right:12px}
-.home-ev[class*="ann-"] .he-emo{margin-left:2px;margin-right:4px}
+.home-ev[class*="ann-"] .he-emo{margin:0}
 .home-ev .he-badge{
   font-size:9.5px;font-weight:900;color:var(--ev-fg,var(--cat));
   background:#F8FAFC;border-radius:999px;padding:1px 7px;flex:0 0 auto;
@@ -4616,13 +4622,13 @@ body[data-face="jiwoo"] .hh-art{justify-content:flex-end}
 .home-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .home-ev{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 9px;border-radius:12px;
   background:var(--cat-soft,#F4F8FD);border:1px solid rgba(255,255,255,.85);border-left:3px solid var(--cat,#9AB4D0);border-right:3px solid var(--cat,#9AB4D0)}
-.he-badge{font-size:10px;font-weight:900;color:var(--ev-fg,var(--cat,#9AB4D0));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.he-badge{font-size:10px;font-weight:900;color:var(--ev-fg,var(--cat,#9AB4D0));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 6px 2px 3px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;width:60px;min-width:60px;flex:0 0 60px;box-sizing:border-box}
 /* 사람 태그 아이콘 (#3739) */
 .pv-av{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle;flex:0 0 auto;background:#fff}
 .pv-ico{font-size:12px;line-height:1;vertical-align:middle}
 .he-badge .pv-av{width:16px;height:16px}
 /* ⏰ 시간 배지 — 달력 카드처럼 진한 배경 + 흰 굵은 글씨 (#v27) */
-.he-time{font-size:10px;font-weight:900;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat,#E55353));border-radius:999px;padding:2px 8px;border:var(--time-bd,0);white-space:nowrap}
+.he-time{display:inline-flex;align-items:center;justify-content:center;width:62px;min-width:62px;flex:0 0 62px;box-sizing:border-box;text-align:center;font-size:10px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat,#E55353));border-radius:999px;padding:2px 4px;border:var(--time-bd,0);white-space:nowrap}
 .home-ev b{font-size:14.5px;font-weight:700;color:#1E293B;letter-spacing:-.01em}
 /* 제목 옆에 메모를 이어 붙이고 카드 안은 가운데 정렬 (#v27) */
 .he-note{font-size:11px;font-weight:700;color:#5C7089;flex:0 1 auto;text-align:center}
@@ -4631,7 +4637,10 @@ body[data-face="jiwoo"] .hh-art{justify-content:flex-end}
 #homeEvents.compact .home-ev{flex-wrap:nowrap;padding:8px 10px;gap:6px;border-radius:10px;justify-content:flex-start;text-align:left}
 #homeEvents.compact .home-ev b{font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #homeEvents.compact .he-note{font-size:10.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#homeEvents.compact .he-emo,#homeEvents.compact .he-badge,#homeEvents.compact .he-time{flex:0 0 auto}
+#homeEvents.compact .he-emo{flex:0 0 18px}
+#homeEvents.compact .he-badge{flex:0 0 60px}
+#homeEvents.compact .he-time{flex:0 0 62px}
+.he-range{margin-left:auto;padding-left:6px;font-size:10.5px;font-weight:700;color:#5C7089;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums}
 #homeEvents.compact .home-list{gap:4px}
 .home-empty{font-size:11.5px;font-weight:700;color:#7A8DA4;padding:10px 2px;text-align:center}
 /* ---------- 🌱 아침 습관 · 📘 오늘의 학습 · 💚 건강 루틴 (#v25) ---------- */
@@ -19215,10 +19224,15 @@ function calEventWhoBadgeHtml(e){
     var who = calWhoOf(e && e.who);
     return personIconHtml(e && e.who) + ' ' + esc(who.label);
   }
-  return cats.map(function(c){
-    var def = calCatOf(c);
-    return '<span class="ev-who-row">' + personIconHtml(def.who || c) + ' ' + esc(def.label) + '</span>';
-  }).join('');
+  return '<span class="ev-who-stack">' +
+    '<span class="ev-who-icos">' + cats.slice(0, 4).map(function(c){
+      var def = calCatOf(c);
+      return personIconHtml(def.who || c);
+    }).join('') + '</span>' +
+    '<span class="ev-who-names">' + cats.map(function(c){
+      return esc(calCatOf(c).label);
+    }).join('·') + '</span>' +
+  '</span>';
 }
 function renderFamPills(){
   var box = $('#famEvPills');
@@ -20564,14 +20578,24 @@ function renderHome(){
       evBox.innerHTML = list.map(function(e){
         /* 🎂 생일 괄호는 진빨강 — 아이 카테고리 핑크에 덮이지 않게 (#14167) */
         var annK = calEventKindOf(e);
+        var endD = calEventEnd(e);
+        var shownTime = '';
+        if(endD){
+          if(today === e.date) shownTime = e.time || '';
+          else if(today === endD) shownTime = e.endTime || '';
+        }else{
+          shownTime = e.time || '';
+        }
+        var rowEmo = e.emoji || '';
+        if(!rowEmo && /개학|방학|종업|입학|종강|졸업/.test(String(e.title || ''))) rowEmo = '🏫';
         return '<div class="home-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
           ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '">' +
           '<span class="he-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
-          (e.time ? '<span class="he-time">' + esc(e.time) + '</span>' : ((annK === 'birth' || annK === 'anniv') ? '<span class="he-time">Special</span>' : (annK === 'memorial' ? '<span class="he-time">Memorial</span>' : ''))) +
-          (e.emoji ? '<span class="he-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
+          (shownTime ? '<span class="he-time">' + esc(shownTime) + '</span>' : ((annK === 'birth' || annK === 'anniv') ? '<span class="he-time">Special</span>' : (annK === 'memorial' ? '<span class="he-time">Memorial</span>' : ''))) +
+          '<span class="he-emo" aria-hidden="true">' + (rowEmo ? esc(rowEmo) : '') + '</span>' +
           '<b>' + esc(e.title) + '</b>' +
-          (calEventEnd(e) ? '<span class="he-note">' + esc(calRangeLabel(e.date, calEventEnd(e))) + '</span>' : '') +
           (e.note ? '<span class="he-note">' + esc(e.note) + '</span>' : '') +
+          (endD ? '<span class="he-range">' + esc(calRangeLabel(e.date, endD)) + '</span>' : '') +
         '</div>';
       }).join('');
     }
