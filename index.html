@@ -1184,7 +1184,7 @@ details.ac-add[open] summary{margin-bottom:9px}
 .ev-icon-chip.on{border-color:var(--face);background:var(--face-soft)}
 .ev-icon-free{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:900;color:var(--muted)}
 .ev-icon-free input{width:44px;min-height:30px;text-align:center;font-size:14px;padding:2px}
-.cal-ev-emo{font-size:13px;line-height:1}
+.cal-ev-emo{display:inline-flex;align-items:center;justify-content:center;width:18px;flex:0 0 18px;font-size:13px;line-height:1}
 .he-emo{font-size:12px;line-height:1}
 /* 아이 항목 이모지 고르기 (#4604) */
 .icon-pick-wrap{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
@@ -1294,8 +1294,8 @@ body.mode-kid .cal-tools{display:none !important}
 .cal-today-tag{font-style:normal;font-size:10px;font-weight:900;color:var(--wday-tink);background:var(--wday-t1);border:1px solid var(--wday-tline);border-radius:999px;padding:1px 7px}
 .cal-events{display:flex;flex-direction:column;gap:6px}
 .cal-ev{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-left:4px solid var(--cat);border-radius:12px;background:var(--cat-soft)}
-.cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--ev-fg,var(--cat));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 8px 2px 3px;white-space:nowrap;flex:0 0 auto}
-.cal-ev-badge:has(.ev-who-row),.home-ev .he-badge:has(.ev-who-row){display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:3px 7px 3px 4px;line-height:1.15}
+.cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--ev-fg,var(--cat));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 6px 2px 3px;white-space:nowrap;flex:0 0 60px;width:60px;min-width:60px;box-sizing:border-box;justify-content:flex-start}
+.cal-ev-badge:has(.ev-who-row),.home-ev .he-badge:has(.ev-who-row){display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:3px 6px 3px 4px;line-height:1.15;box-sizing:border-box}
 .ev-who-row{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cal-ev-badge .pv-av{width:16px;height:16px}
 .cal-ev b{font-size:13px;font-weight:800;color:#1E293B}
@@ -1875,6 +1875,7 @@ body.mode-kid .brand-sub{color:#A08B74}
 .set-field input{min-height:38px;border-radius:10px}
 .time-input-row{display:flex;gap:6px;align-items:center}
 .time-input-row input[type=time]{flex:1 1 auto;min-width:0}
+.fam-time-row .time-clear-btn{padding:0 8px;min-width:30px;font-size:12px}
 .time-clear-btn{flex:0 0 auto;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(15,23,42,.12);
   background:#F8FAFC;color:var(--ink-2);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
 .time-clear-btn:active{background:#E2E8F0}
@@ -4758,15 +4759,15 @@ body.mode-kid .home-more{display:none}
 .cal-ev{border-color:rgba(255,255,255,.9);align-items:center}
 .cal-ev-body{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
 .cal-ev-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
-.cal-ev-title-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;min-width:0}
-.cal-ev-range{font-size:11px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 auto;margin-left:2px}
-.cal-ev-body b{flex:0 1 auto;min-width:0}
+.cal-ev-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;width:100%;min-width:0}
+.cal-ev-range{font-size:11px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 auto;margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums}
+.cal-ev-body b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal-ev-body small{flex:0 0 auto;margin-top:0}
-.cal-ev-main.has-emo:not(.is-range) small{padding-left:21px}
-.cal-ev-time{align-self:center;margin:0;flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat));border:var(--time-bd,0);border-radius:999px;padding:1px 7px}
+.cal-ev-main.has-emo:not(.is-range) small{padding-left:23px}
+.cal-ev-time{display:inline-flex;align-items:center;justify-content:center;min-width:52px;box-sizing:border-box;text-align:center;align-self:center;margin:0;flex:0 0 52px;font-style:normal;font-size:10px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--time-fg,#fff);background:var(--time-bg,var(--cat));border:var(--time-bd,0);border-radius:999px;padding:2px 7px}
 .cal-ev-time.blank{visibility:hidden}
-.cal-ev-main.is-range{align-items:center;text-align:center}
-.cal-ev-main.is-range .cal-ev-title-row{justify-content:center}
+.cal-ev-main.is-range{align-items:flex-start;text-align:left}
+.cal-ev-main.is-range .cal-ev-title-row{justify-content:flex-start}
 .cal-ev-del{width:24px;height:24px;border-radius:8px}
 .fam-form{background:rgba(255,255,255,.76);border-color:rgba(120,150,190,.24)}
 .stamp-panel,#rewardLogBox{background:rgba(255,255,255,.72);border-radius:16px}
@@ -5386,7 +5387,10 @@ body.mode-kid .home-more{display:none}
           <label class="set-field">시작일<input type="date" id="famEvDate" aria-label="일정 시작일"></label>
           <label class="set-field">종료일<input type="date" id="famEvEnd" aria-label="일정 종료일 (선택 · 비우면 하루)"></label>
         </div>
-        <label class="set-field">시간<span class="time-input-row"><input type="time" id="famEvTime" aria-label="일정 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="famEvTime">✕ 지우기</button></span></label>
+        <div class="fam-form-row fam-date-row fam-time-row">
+          <label class="set-field">가는 날 시간<span class="time-input-row"><input type="time" id="famEvTime" aria-label="시작일(가는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="famEvTime" aria-label="가는 날 시간 지우기">✕</button></span></label>
+          <label class="set-field">오는 날 시간<span class="time-input-row"><input type="time" id="famEvEndTime" aria-label="종료일(오는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="famEvEndTime" aria-label="오는 날 시간 지우기">✕</button></span></label>
+        </div>
         <div class="fam-form-row fam-date-row">
           <label class="set-field">표시 방식<select id="famEvDisp" aria-label="달력 표시 방식"></select></label>
           <label class="set-field" id="famEvColorWrap" hidden>형광펜 색상<select id="famEvColor" aria-label="일정 색상"></select></label>
@@ -10489,6 +10493,7 @@ function normalize(raw){
           end: endDate,
           disp: CAL_DISP_VALUES.indexOf(e.disp) >= 0 ? e.disp : '',
           time: cleanEventTime(e.time),
+          endTime: endDate ? cleanEventTime(e.endTime) : '',
           emoji: (typeof e.emoji === 'string') ? e.emoji.slice(0, 4) : '',
           title: evTitle,
           who: who,
@@ -18920,7 +18925,7 @@ function renderFamilyCalendar(){
     var LANE_ROWS_BY_CHIPS = {
       0: [2, 3, 4, 6, 7, 8], /* 123456 */
       1: [2, 3, 7, 8, 4, 6], /* 125634 */
-      2: [2, 8, 3, 7, 4, 6], /* 162534 */
+      2: [2, 3, 7, 8, 4, 6], /* 125634 */
       3: [2, 3, 4, 6, 7, 8]  /* 123456 */
     };
     var laneRows = LANE_ROWS_BY_CHIPS[maxChipsInWeek] || LANE_ROWS_BY_CHIPS[0];
@@ -19044,23 +19049,32 @@ function renderFamCalDay(sel){
       var noteStr = e.note ? String(e.note) : '';
       /* 🎂 생일·기념일·제사는 종류 색을 그대로 — 생일 괄호가 분홍으로 덮이지 않게 (#14167) */
       var annK = calEventKindOf(e);
-      var isRangeCenter = !!(endD && !e.time && !annK);
-      var timeSlotHtml = e.time
-        ? '<em class="cal-ev-time">' + esc(e.time) + '</em>'
+      var shownTime = '';
+      if(endD){
+        if(sel === e.date) shownTime = e.time || '';
+        else if(sel === endD) shownTime = e.endTime || '';
+      }else{
+        shownTime = e.time || '';
+      }
+      var isRangeCenter = !!(endD && !shownTime && !annK);
+      var timeSlotHtml = shownTime
+        ? '<em class="cal-ev-time">' + esc(shownTime) + '</em>'
         : ((annK === 'birth' || annK === 'anniv')
             ? '<em class="cal-ev-time">Special</em>'
             : (annK === 'memorial'
                 ? '<em class="cal-ev-time">Memorial</em>'
                 : (isRangeCenter ? '' : '<em class="cal-ev-time blank" aria-hidden="true">00:00</em>')));
+      var rowEmo = e.emoji || '';
+      if(!rowEmo && /개학|방학|종업|입학|종강|졸업/.test(String(e.title || ''))) rowEmo = '🏫';
       return '<li class="cal-ev cal-c-' + e.category + (annK ? ' ann-' + annK : '') + '"' +
         ' style="' + (annK ? '--cat:' + (annK === 'birth' ? '#EF4444' : annColorOf(annK)) + ';--cat-soft:' + (annK === 'birth' ? '#FEE2E2' : annSoftOf(annK)) + ';' + (annK === 'anniv' ? '--ev-fg:#111827;--time-bg:#FFD54F;--time-fg:#111827;' : (annK === 'birth' ? '--ev-fg:#DC2626;' : '')) : evColorCss(e)) + '"' +
         ' data-id="' + esc(e.id) + '">' +
         '<span class="cal-ev-badge">' + calEventWhoBadgeHtml(e) + '</span>' +
         '<span class="cal-ev-body">' +
           timeSlotHtml +
-          '<span class="cal-ev-main' + (isRangeCenter ? ' is-range' : '') + (e.emoji ? ' has-emo' : '') + '">' +
+          '<span class="cal-ev-main' + (isRangeCenter ? ' is-range' : '') + (rowEmo ? ' has-emo' : '') + '">' +
             '<span class="cal-ev-title-row">' +
-              (e.emoji ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(e.emoji) + '</span>' : '') +
+              (rowEmo ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(rowEmo) + '</span>' : '<span class="cal-ev-emo" aria-hidden="true"></span>') +
               '<b>' + esc(e.title) + '</b>' +
               (rangeStr ? '<span class="cal-ev-range">' + esc(rangeStr) + '</span>' : '') +
             '</span>' +
@@ -19227,7 +19241,7 @@ var EV_ICONS = [
   ['🧘','운동'], ['🏥','병원'], ['🔭','천문대'], ['💇','미용실'], ['🦷','치과'],
   ['🎂','생일'], ['🏫','학교'], ['🍽️','외식'], ['🏃','운동회'], ['🧺','소풍'], ['🎒','체험학습'],
   ['🩺','건강검진'], ['💐','기념일'], ['👓','안과'], ['👫','친구'], ['🍻','회식'], ['📌','마감'],
-  ['🏊','수영'], ['⛷️','스키']
+  ['🏊','수영'], ['⛷️','스키'], ['🚄','기차'], ['🚌','버스'], ['🏠','집'], ['🎭','뮤지컬'], ['📝','메모']
 ];
 var EV_ADD_ICON = '';
 var EV_EDIT_ICON = '';
@@ -19291,8 +19305,12 @@ var EV_ICON_HINTS = [
   [/커피|카페|스타벅스/, '☕️'],
   [/쇼핑|백화점|아울렛|장보기/, '🛍️'],
   [/놀이동산|놀이공원|에버랜드|롯데월드|테마파크/, '🎡'],
+  [/뮤지컬|연극|공연|오페라|발레|콘서트/, '🎭'],
   [/영화|영화관|극장/, '🍿'],
   [/해외|출국|비행기|공항/, '✈️'],
+  [/기차|열차|ktx|srt|itx|새마을|무궁화/i, '🚄'],
+  [/버스|고속버스|시외버스|리무진|셔틀/, '🚌'],
+  [/집|귀가|자택|우리집|친정|시댁/, '🏠'],
   [/여행|캠핑|출장|드라이브/, '🚘'],
   [/운동|필라테스|헬스|태권|축구|복싱|요가/, '🧘'],
   [/치과/, '🦷'],
@@ -19310,6 +19328,7 @@ var EV_ICON_HINTS = [
   [/외식|식사|저녁|점심|밥/, '🍽️'],
   [/친구|모임|약속/, '👫'],
   [/회식|술|맥주|와인/, '🍻'],
+  [/메모|서류|작성|기록|일기|신청서|필기/, '📝'],
   [/마감|제출|접수/, '📌'],
   [/수영|생존수영/, '🏊'],
   [/스키|눈썰매|보드/, '⛷️'],
@@ -19416,7 +19435,7 @@ function evDispValue(el){
 }
 function addFamilyEvent(){
   if(!isParentMode()) return;
-  var dateEl = $('#famEvDate'), titleEl = $('#famEvTitle'), timeEl = $('#famEvTime');
+  var dateEl = $('#famEvDate'), titleEl = $('#famEvTitle'), timeEl = $('#famEvTime'), endTimeEl = $('#famEvEndTime');
   var whoEl = $('#famEvWho'), catEl = $('#famEvCat'), noteEl = $('#famEvNote');
   var endEl = $('#famEvEnd'), dispEl = $('#famEvDisp');
   var date = dateEl ? String(dateEl.value || '').trim() : '';
@@ -19442,6 +19461,7 @@ function addFamilyEvent(){
     disp: (disp === 'auto') ? '' : disp,
     color: color,
     time: cleanEventTime(timeEl ? timeEl.value : ''),
+    endTime: end ? cleanEventTime(endTimeEl ? endTimeEl.value : '') : '',
     emoji: emo || EV_ADD_ICON || '',
     title: title.slice(0, 30),
     who: whoOk ? whoKey : cat.who,
@@ -19459,6 +19479,7 @@ function addFamilyEvent(){
   if(titleEl) titleEl.value = '';
   if(noteEl) noteEl.value = '';
   if(timeEl) timeEl.value = '';
+  if(endTimeEl) endTimeEl.value = '';
   if(endEl) endEl.value = '';
   if(dispEl) dispEl.value = 'auto';
   if(colEl) colEl.value = '';
@@ -19507,7 +19528,10 @@ function editFamilyEvent(id){
         '<label class="set-field">시작일<input type="date" id="evEditDate" value="' + esc(ev.date) + '" aria-label="일정 시작일"></label>' +
         '<label class="set-field">종료일<input type="date" id="evEditEnd" value="' + esc(calEventEnd(ev)) + '" aria-label="일정 종료일 (선택)"></label>' +
       '</div>' +
-      '<label class="set-field">시간<span class="time-input-row"><input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="일정 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="evEditTime">✕ 지우기</button></span></label>' +
+      '<div class="fam-form-row fam-date-row fam-time-row">' +
+        '<label class="set-field">가는 날 시간<span class="time-input-row"><input type="time" id="evEditTime" value="' + esc(ev.time || '') + '" aria-label="시작일(가는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="evEditTime" aria-label="가는 날 시간 지우기">✕</button></span></label>' +
+        '<label class="set-field">오는 날 시간<span class="time-input-row"><input type="time" id="evEditEndTime" value="' + esc(ev.endTime || '') + '" aria-label="종료일(오는 날) 시간 (선택)"><button type="button" class="time-clear-btn" data-action="clear-time" data-target="evEditEndTime" aria-label="오는 날 시간 지우기">✕</button></span></label>' +
+      '</div>' +
       '<div class="fam-form-row fam-date-row">' +
         '<label class="set-field">표시 방식<select id="evEditDisp" aria-label="달력 표시 방식">' + evDispOptionsHtml(ev.disp || 'auto') + '</select></label>' +
         '<label class="set-field" id="evEditColorWrap"' + (EV_EDIT.cats.length < 2 && !ev.color ? ' hidden' : '') + '>형광펜 색상<select id="evEditColor" aria-label="일정 색상">' + evColorOptionsHtml(ev.color || '') + '</select></label>' +
@@ -19526,7 +19550,7 @@ function saveFamilyEventEdit(id){
   if(!isParentMode()) return;
   var ev = familyEvents().filter(function(x){ return x.id === id; })[0];
   if(!ev) return;
-  var titleEl = $('#evEditTitle'), dateEl = $('#evEditDate'), timeEl = $('#evEditTime'), noteEl = $('#evEditNote');
+  var titleEl = $('#evEditTitle'), dateEl = $('#evEditDate'), timeEl = $('#evEditTime'), endTimeEl = $('#evEditEndTime'), noteEl = $('#evEditNote');
   var endEl = $('#evEditEnd'), dispEl = $('#evEditDisp'), colEl = $('#evEditColor');
   var title = titleEl ? String(titleEl.value || '').trim() : '';
   if(!title){ toast('일정 이름을 넣어 주세요'); return; }
@@ -19543,6 +19567,7 @@ function saveFamilyEventEdit(id){
   ev.disp = (disp === 'auto') ? '' : disp;
   ev.color = colEl ? String(colEl.value || '') : '';
   ev.time = cleanEventTime(timeEl ? timeEl.value : '');
+  ev.endTime = end ? cleanEventTime(endTimeEl ? endTimeEl.value : '') : '';
   var emoEl = $('#evEditEmojiFree');
   var emoTyped = emoEl ? String(emoEl.value || '').trim().slice(0, 4) : '';
   ev.emoji = emoTyped || EV_EDIT_ICON || '';
