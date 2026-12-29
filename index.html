@@ -19095,9 +19095,11 @@ function renderFamCalDay(sel){
             '<span class="cal-ev-title-row">' +
               (rowEmo ? '<span class="cal-ev-emo" aria-hidden="true">' + esc(rowEmo) + '</span>' : '<span class="cal-ev-emo" aria-hidden="true"></span>') +
               '<b>' + esc(rowTitle) + '</b>' +
-              (rangeStr ? '<span class="cal-ev-range">' + esc(rangeStr) + '</span>' : '') +
+              ((rangeStr && !shownTime) ? '<span class="cal-ev-range">' + esc(rangeStr) + '</span>' : '') +
             '</span>' +
-            (noteStr ? '<small>' + esc(noteStr) + '</small>' : '') +
+            ((noteStr || (rangeStr && shownTime))
+              ? '<small>' + esc(noteStr) + (noteStr && rangeStr && shownTime ? ' · ' : '') + ((rangeStr && shownTime) ? esc(rangeStr) : '') + '</small>'
+              : '') +
           '</span>' +
         '</span>' +
         (isParentMode()
