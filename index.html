@@ -1297,12 +1297,12 @@ body.mode-kid .cal-tools{display:none !important}
 .cal-ev-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.01em;color:var(--ev-fg,var(--cat));background:rgba(255,255,255,.78);border-radius:999px;padding:2px 6px 2px 3px;white-space:nowrap;flex:0 0 60px;width:60px;min-width:60px;box-sizing:border-box;justify-content:flex-start}
 .cal-ev-badge:has(.ev-who-row),.home-ev .he-badge:has(.ev-who-row){display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:3px 6px 3px 4px;line-height:1.15;box-sizing:border-box}
 .ev-who-row{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.cal-ev-badge:has(.ev-who-stack),.home-ev .he-badge:has(.ev-who-stack){display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;padding:2px 4px;line-height:1.05;box-sizing:border-box}
-.ev-who-stack{display:flex;flex-direction:column;align-items:center;gap:1.5px;width:100%;min-width:0}
-.ev-who-icos{display:inline-flex;align-items:center;justify-content:center}
-.ev-who-icos .pv-av{width:15px;height:15px;border:1px solid #fff;box-sizing:border-box}
+.cal-ev-badge:has(.ev-who-stack),.home-ev .he-badge:has(.ev-who-stack){display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:10px;padding:1.5px 3px;line-height:1;box-sizing:border-box}
+.ev-who-stack{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;min-width:0}
+.ev-who-icos{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ev-who-icos .pv-av{width:13.5px;height:13.5px;border:1px solid #fff;box-sizing:border-box}
 .ev-who-icos .pv-av + .pv-av{margin-left:-4px}
-.ev-who-names{font-size:8.5px;font-weight:900;letter-spacing:-.04em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ev-who-names{font-size:7.5px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .cal-ev-badge .pv-av{width:16px;height:16px}
 .cal-ev b{font-size:13px;font-weight:800;color:#1E293B}
 /* 같은 날 일정을 사람별 줄로 차곡차곡 (#3769) */
@@ -4640,7 +4640,7 @@ body[data-face="jiwoo"] .hh-art{justify-content:flex-end}
 #homeEvents.compact .he-emo{flex:0 0 18px}
 #homeEvents.compact .he-badge{flex:0 0 60px}
 #homeEvents.compact .he-time{flex:0 0 62px}
-.he-range{margin-left:auto;padding-left:6px;font-size:10.5px;font-weight:700;color:#5C7089;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.he-range{margin-left:auto;padding-left:6px;font-size:10.5px;font-weight:700;color:#5C7089;white-space:nowrap;flex:0 0 70px;width:70px;min-width:70px;box-sizing:border-box;text-align:left;font-variant-numeric:tabular-nums}
 #homeEvents.compact .home-list{gap:4px}
 .home-empty{font-size:11.5px;font-weight:700;color:#7A8DA4;padding:10px 2px;text-align:center}
 /* ---------- 🌱 아침 습관 · 📘 오늘의 학습 · 💚 건강 루틴 (#v25) ---------- */
@@ -4769,7 +4769,7 @@ body.mode-kid .home-more{display:none}
 .cal-ev-body{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
 .cal-ev-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
 .cal-ev-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;width:100%;min-width:0}
-.cal-ev-range{font-size:11px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 auto;margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums}
+.cal-ev-range{font-size:11px;font-weight:700;color:var(--ink-2);opacity:.78;white-space:nowrap;flex:0 0 72px;width:72px;min-width:72px;box-sizing:border-box;text-align:left;margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums}
 .cal-ev-body b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal-ev-body small{flex:0 0 auto;margin-top:0}
 .cal-ev-main.has-emo:not(.is-range) small{padding-left:23px}
